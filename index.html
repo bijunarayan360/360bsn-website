@@ -428,7 +428,8 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .r .hero-ic{display:none!important}
 }
 
-.cn-filter{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 2px}
+.cn-filter{display:flex;flex-wrap:nowrap;gap:4px;padding:12px 20px 2px}
+.cn-filter button{flex:1 1 auto!important;font-size:11px!important;padding:6px 6px!important;text-align:center;white-space:nowrap}
 .cn-filter::-webkit-scrollbar{display:none}
 .cn-filter button{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:500;line-height:1.2;padding:6px 10px;border-radius:999px;border:1px solid #DDF2F6;background:#FFFFFF;color:#374B4F;cursor:pointer}
 .cn-filter button.on{background:#0F6475;border-color:#0F6475;color:#FFFFFF}
@@ -521,9 +522,9 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .r .sol-hl .sol-top b{font-size:18px}
 .r .sol-hl .sol-top small{display:none}
 }
-.cn-ph{aspect-ratio:auto!important;height:clamp(170px,calc(100vh - 470px),420px)}
+.cn-ph{aspect-ratio:auto!important;height:clamp(200px,calc(100vh - 410px),440px)}
 #cn-panel{overflow-y:auto!important;overscroll-behavior:contain}
-@media (max-width:760px){.cn-ph{height:clamp(160px,calc(90vh - 500px),380px)}.cn-filter button{font-size:11px;padding:5px 9px}.cn-head b{font-size:18px}.cn-head{padding:14px 14px 10px 18px}}
+@media (max-width:760px){.cn-ph{height:clamp(200px,calc(90vh - 430px),400px)}.cn-filter{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px 2px}.cn-filter button{font-size:11.5px!important;padding:7px 4px!important}.cn-head b{font-size:18px}.cn-head{padding:14px 14px 10px 18px}}
 </style>
 <style id="v2-css">
 /* top banner */
@@ -4471,7 +4472,7 @@ DC.page('confirmation', Component);
     { key: 'growth', rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['SEO & ads', 'Video & photo', 'Websites', 'AI'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
     { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO, Legal & Advisory', tags: ['PRO services', 'Business plans', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' }
   ];
-  var FILTERS = [['all', 'All specialists'], ['setup', 'Company Setup'], ['tax', 'Tax & Accounts'], ['bank', 'Banking & Finance'], ['property', 'Real Estate'], ['marketing', 'Digital Marketing'], ['tech', 'Technology'], ['pro', 'PRO & Legal'], ['adv', 'Advisory']];
+  var FILTERS = [['all', 'All'], ['tax', 'Accounting'], ['bank', 'Banking'], ['setup', 'Biz Setup'], ['growth', 'Marketing'], ['property', 'Real Estate']];
   var FMAP = { marketing: 'growth', tech: 'growth', pro: 'advisory', adv: 'advisory' };
   function avatar(m) {
     if (m.photo) return m.photo;
@@ -4513,16 +4514,11 @@ DC.page('confirmation', Component);
   }
   /* star rating: set rating (e.g. 4.9) and reviews (e.g. 120) in TEAM above with real figures */
   function stars(m) {
-    var wrap = el('div', 'cn-stars'), r = typeof m.rating === 'number' ? m.rating : 0;
-    var row = el('span', 'cn-st'); row.setAttribute('aria-hidden', 'true');
-    for (var i = 1; i <= 5; i++) {
-      var f = Math.max(0, Math.min(1, r - (i - 1)));
-      var sEl = el('i'); sEl.style.setProperty('--f', (f * 100) + '%'); row.appendChild(sEl);
-    }
-    wrap.appendChild(row);
-    var txt = typeof m.rating === 'number' ? m.rating.toFixed(1) + (m.reviews ? ' · ' + m.reviews + ' reviews' : '') : '[rating] ([reviews] reviews)';
-    var t = el('small', null, txt); wrap.appendChild(t);
-    wrap.setAttribute('aria-label', typeof m.rating === 'number' ? 'Rated ' + m.rating.toFixed(1) + ' out of 5' : 'Rating to be added');
+    if (typeof m.rating !== 'number') return null;          // shown only once a real rating is added in TEAM
+    var wrap = el('div', 'cn-stars'), row = el('span', 'cn-st');
+    for (var i = 1; i <= 5; i++) { var f = Math.max(0, Math.min(1, m.rating - (i - 1))); var sEl = el('i'); sEl.style.setProperty('--f', (f * 100) + '%'); row.appendChild(sEl); }
+    wrap.appendChild(row); wrap.appendChild(el('small', null, m.rating.toFixed(1)));
+    wrap.setAttribute('aria-label', 'Rated ' + m.rating.toFixed(1) + ' out of 5');
     return wrap;
   }
   var timer = null, idle = null, paused = false, cur = 0, busy = false, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4588,7 +4584,7 @@ DC.page('confirmation', Component);
       card.appendChild(ph);
       var body = el('div', 'cn-body');
       var nm = el('div', 'cn-nm'); nm.appendChild(el('b', null, m.name)); nm.appendChild(el('span', null, m.role + ' specialist'));
-      body.appendChild(nm); body.appendChild(stars(m));
+      body.appendChild(nm); var st = stars(m); if (st) body.appendChild(st);
       var tg = el('div', 'cn-tags'); m.tags.forEach(function (t) { tg.appendChild(el('span', null, t)); }); body.appendChild(tg);
       var ac = el('div', 'cn-acts');
       var om = el('a', 'wa'); om.href = '#' + m.book[0]; om.innerHTML = ICON.vid + 'Online meeting';
