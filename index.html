@@ -411,7 +411,7 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .cn-head div{flex:1;min-width:0}
 .cn-head b{display:block;font-family:Outfit,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.3px}
 .cn-head p{margin:3px 0 0;font-size:13px;color:#556468}
-.cn-head,.cn-filter{flex-shrink:0}
+.cn-head,.cn-filter,.cn-list{flex-shrink:0}
 .r .hero-sub{font-size:13.5px!important;line-height:1.5}
 .r .hero-btns{gap:8px!important}
 .r .hero-cta{padding:9px 16px!important;font-size:13px!important}
@@ -432,18 +432,31 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .cn-filter::-webkit-scrollbar{display:none}
 .cn-filter button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid #DDF2F6;background:#FFFFFF;color:#374B4F;cursor:pointer}
 .cn-filter button.on{background:#0F6475;border-color:#0F6475;color:#FFFFFF}
-.cn-list{overflow-y:auto;padding:12px 20px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:760px){.cn-list{grid-template-columns:1fr;padding:10px 14px 18px}.cn-filter{padding:12px 14px 4px}}
-.cn-card{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:20px;background:#FFFFFF;border:1px solid #E4F4F8;box-shadow:0 16px 32px -30px rgba(15,100,117,.5);animation:ai-in .3s ease both}
-.cn-card.hl{border-color:#6BE3FB;box-shadow:0 0 0 3px rgba(107,227,251,.18)}
-.cn-top{display:flex;gap:12px;align-items:center}
-.cn-ph{position:relative;flex:0 0 64px;height:64px}
-.cn-ph img{width:64px;height:64px;border-radius:18px;object-fit:cover;display:block}
-.cn-ph i{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#22A55B;border:3px solid #FFFFFF}
+.cn-list{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 20px 8px;scroll-padding:0 20px;overscroll-behavior-x:contain}
+.cn-list::-webkit-scrollbar{display:none}
+@media (max-width:760px){.cn-list{padding:12px 14px 8px;scroll-padding:0 14px}.cn-filter{padding:12px 14px 4px}}
+.cn-card{flex:0 0 268px;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:22px;background:#FFFFFF;border:1px solid #E4F4F8;box-shadow:0 18px 36px -30px rgba(15,100,117,.55);overflow:hidden;animation:ai-in .3s ease both}
+@media (max-width:760px){.cn-card{flex-basis:78%}}
+.cn-card.hl{border-color:#6BE3FB;box-shadow:0 0 0 3px rgba(107,227,251,.22)}
+.cn-ph{position:relative;aspect-ratio:4/4.3;background:#EEF9FC}
+.cn-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cn-badge{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11px;font-weight:600;color:#152023;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.cn-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#22A55B;box-shadow:0 0 0 3px rgba(34,165,91,.18)}
+.cn-body{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
 .cn-nm{min-width:0}
-.cn-nm b{display:block;font-family:Outfit,sans-serif;font-size:16px;font-weight:600;line-height:1.2}
+.cn-nm b{display:block;font-family:Outfit,sans-serif;font-size:17px;font-weight:600;line-height:1.2}
 .cn-nm span{display:block;font-size:12.5px;color:#25A1BA;font-weight:600;margin-top:2px}
-.cn-nm small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#22A55B;margin-top:3px;font-weight:500}
+.cn-stars{display:flex;align-items:center;gap:8px}
+.cn-st{display:flex;gap:2px}
+.cn-st i{--f:0%;width:15px;height:15px;display:block;background:linear-gradient(90deg,#F5A623 var(--f),#DDEBEE var(--f));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cn-stars small{font-size:11.5px;color:#556468;font-weight:500;white-space:nowrap}
+.cn-acts a{white-space:nowrap}.cn-acts a.wa{font-size:12.5px;gap:5px}
+.cn-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 20px 16px;flex-shrink:0}
+.cn-arr{width:34px;height:34px;border-radius:50%;border:1px solid #DDF2F6;background:#FFFFFF;color:#0F6475;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cn-arr:hover{border-color:#6BE3FB}
+.cn-dots{display:flex;gap:6px}
+.cn-dots button{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#CEECF2;cursor:pointer;transition:width .3s,background .3s}
+.cn-dots button.on{width:22px;background:#25A1BA}
 .cn-tags{display:flex;flex-wrap:wrap;gap:5px}
 .cn-tags span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#EEF9FC;color:#18798D;font-weight:500}
 .cn-acts{display:flex;gap:6px}
@@ -4442,12 +4455,12 @@ DC.page('confirmation', Component);
   var PHONE = '971585851360';
   // photo: put an image URL here (e.g. 'img/consultant-setup.jpg'); empty uses the placeholder avatar.
   var TEAM = [
-    { key: 'setup', name: '[Consultant name]', role: 'Business Setup & Visas', tags: ['Free zone', 'Mainland', 'Offshore', 'Visas'], book: ['business-setup', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
-    { key: 'tax', name: '[Consultant name]', role: 'Accounting & Tax', tags: ['VAT', 'Corporate Tax', 'Bookkeeping'], book: ['accounting-tax', 'enquire'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
-    { key: 'bank', name: '[Consultant name]', role: 'Banking & Finance', tags: ['Bank accounts', 'Business loans', 'Mortgages'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
-    { key: 'property', name: '[Consultant name]', role: 'Real Estate', tags: ['Buy & sell', 'Investment', 'Leasing'], book: ['real-estate', 'book'], photo: '', c1: '#8FEAFC', c2: '#1E93AA' },
-    { key: 'growth', name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['SEO & ads', 'Video & photo', 'Websites', 'AI'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
-    { key: 'advisory', name: '[Consultant name]', role: 'PRO, Legal & Advisory', tags: ['PRO services', 'Business plans', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' }
+    { key: 'setup', rating: null, reviews: null, name: '[Consultant name]', role: 'Business Setup & Visas', tags: ['Free zone', 'Mainland', 'Offshore', 'Visas'], book: ['business-setup', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
+    { key: 'tax', rating: null, reviews: null, name: '[Consultant name]', role: 'Accounting & Tax', tags: ['VAT', 'Corporate Tax', 'Bookkeeping'], book: ['accounting-tax', 'enquire'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
+    { key: 'bank', rating: null, reviews: null, name: '[Consultant name]', role: 'Banking & Finance', tags: ['Bank accounts', 'Business loans', 'Mortgages'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
+    { key: 'property', rating: null, reviews: null, name: '[Consultant name]', role: 'Real Estate', tags: ['Buy & sell', 'Investment', 'Leasing'], book: ['real-estate', 'book'], photo: '', c1: '#8FEAFC', c2: '#1E93AA' },
+    { key: 'growth', rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['SEO & ads', 'Video & photo', 'Websites', 'AI'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
+    { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO, Legal & Advisory', tags: ['PRO services', 'Business plans', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' }
   ];
   var FILTERS = [['all', 'All specialists'], ['setup', 'Company setup'], ['tax', 'Tax'], ['bank', 'Banking'], ['property', 'Real estate'], ['growth', 'Marketing & tech'], ['advisory', 'PRO & advisory']];
   function avatar(m) {
@@ -4468,7 +4481,7 @@ DC.page('confirmation', Component);
     scrim = el('div'); scrim.id = 'cn-scrim'; scrim.addEventListener('click', close);
     panel = el('div'); panel.id = 'cn-panel';
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'cn-title');
-    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p>Choose a specialist — talk on WhatsApp, call, or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list"></div>';
+    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p>Choose a specialist — talk on WhatsApp, call, or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list" tabindex="0" aria-label="Consultants"></div><div class="cn-nav"><button type="button" class="cn-arr" data-cn-prev aria-label="Previous consultant"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><div class="cn-dots"></div><button type="button" class="cn-arr" data-cn-next aria-label="Next consultant"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>';
     document.body.appendChild(scrim); document.body.appendChild(panel);
     list = panel.querySelector('.cn-list'); filt = panel.querySelector('.cn-filter');
     FILTERS.forEach(function (f) {
@@ -4477,39 +4490,94 @@ DC.page('confirmation', Component);
       filt.appendChild(b);
     });
     panel.querySelector('[data-cn-close]').addEventListener('click', close);
+    panel.querySelector('[data-cn-prev]').addEventListener('click', function () { hold(); go(index() - 1); });
+    panel.querySelector('[data-cn-next]').addEventListener('click', function () { hold(); go(index() + 1); });
+    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(function (ev) { list.addEventListener(ev, hold, { passive: true }); });
+    list.addEventListener('mouseenter', function () { paused = true; clearTimeout(idle); });
+    list.addEventListener('mouseleave', function () { hold(); });
+    var st; list.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(dots, 60); }, { passive: true });
+    window.addEventListener('resize', function () { if (panel.classList.contains('open')) dots(); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
+  /* star rating: set rating (e.g. 4.9) and reviews (e.g. 120) in TEAM above with real figures */
+  function stars(m) {
+    var wrap = el('div', 'cn-stars'), r = typeof m.rating === 'number' ? m.rating : 0;
+    var row = el('span', 'cn-st'); row.setAttribute('aria-hidden', 'true');
+    for (var i = 1; i <= 5; i++) {
+      var f = Math.max(0, Math.min(1, r - (i - 1)));
+      var sEl = el('i'); sEl.style.setProperty('--f', (f * 100) + '%'); row.appendChild(sEl);
+    }
+    wrap.appendChild(row);
+    var txt = typeof m.rating === 'number' ? m.rating.toFixed(1) + (m.reviews ? ' · ' + m.reviews + ' reviews' : '') : '[rating] ([reviews] reviews)';
+    var t = el('small', null, txt); wrap.appendChild(t);
+    wrap.setAttribute('aria-label', typeof m.rating === 'number' ? 'Rated ' + m.rating.toFixed(1) + ' out of 5' : 'Rating to be added');
+    return wrap;
+  }
+  var timer = null, idle = null, paused = false, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cards() { return list ? list.querySelectorAll('.cn-card') : []; }
+  function step() { var c = cards()[0]; return c ? c.getBoundingClientRect().width + 14 : 280; }
+  function index() { return Math.round(list.scrollLeft / step()); }
+  function go(i) {
+    var n = cards().length; if (!n) return;
+    var perView = Math.max(1, Math.round(list.clientWidth / step()));
+    var last = Math.max(0, n - perView);
+    if (i > last) i = 0; if (i < 0) i = last;
+    list.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function dots() {
+    var d = panel.querySelector('.cn-dots'); if (!d) return;
+    var n = cards().length, perView = Math.max(1, Math.round(list.clientWidth / step())), pages = Math.max(1, n - perView + 1), cur = Math.min(index(), pages - 1);
+    if (d.children.length !== pages) {
+      d.innerHTML = '';
+      for (var i = 0; i < pages; i++) (function (k) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show consultant ' + (k + 1)); b.addEventListener('click', function () { hold(); go(k); }); d.appendChild(b); })(i);
+    }
+    Array.prototype.forEach.call(d.children, function (b, i) { b.classList.toggle('on', i === cur); });
+    panel.querySelector('.cn-nav').style.display = pages > 1 ? '' : 'none';
+  }
+  function auto() {
+    clearInterval(timer);
+    if (reduce) return;
+    timer = setInterval(function () { if (!paused && panel.classList.contains('open')) go(index() + 1); }, 3200);
+  }
+  function hold() { paused = true; clearTimeout(idle); idle = setTimeout(function () { paused = false; }, 5000); }
   function render() {
     Array.prototype.forEach.call(filt.children, function (b) { var on = b.dataset.k === current; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     list.innerHTML = '';
     TEAM.filter(function (m) { return current === 'all' || m.key === current; }).forEach(function (m) {
       var card = el('div', 'cn-card' + (m.key === highlight ? ' hl' : ''));
-      var top = el('div', 'cn-top'), ph = el('div', 'cn-ph'), img = el('img');
-      img.src = avatar(m); img.alt = m.name + ', ' + m.role; ph.appendChild(img); ph.appendChild(el('i'));
+      var ph = el('div', 'cn-ph'), img = el('img');
+      img.src = avatar(m); img.alt = m.name + ', ' + m.role; img.loading = 'lazy'; ph.appendChild(img);
+      ph.appendChild(el('span', 'cn-badge', 'Available now'));
+      card.appendChild(ph);
+      var body = el('div', 'cn-body');
       var nm = el('div', 'cn-nm'); nm.appendChild(el('b', null, m.name)); nm.appendChild(el('span', null, m.role + ' specialist'));
-      var st = el('small', null, '● Available now'); nm.appendChild(st);
-      top.appendChild(ph); top.appendChild(nm); card.appendChild(top);
-      var tg = el('div', 'cn-tags'); m.tags.forEach(function (t) { tg.appendChild(el('span', null, t)); }); card.appendChild(tg);
+      body.appendChild(nm); body.appendChild(stars(m));
+      var tg = el('div', 'cn-tags'); m.tags.forEach(function (t) { tg.appendChild(el('span', null, t)); }); body.appendChild(tg);
       var ac = el('div', 'cn-acts');
       var wa = el('a', 'wa'); wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent('Hi 360, I would like to consult your ' + m.role + ' specialist.'); wa.target = '_blank'; wa.rel = 'noopener'; wa.innerHTML = ICON.wa + 'Consult now';
       var call = el('a', 'ic'); call.href = 'tel:+' + PHONE; call.setAttribute('aria-label', 'Call'); call.innerHTML = ICON.call;
       var bk = el('a'); bk.href = '#' + m.book[0]; bk.innerHTML = ICON.cal + 'Book';
       bk.addEventListener('click', function (e) { e.preventDefault(); close(); if (window.Ask360 && window.Ask360.go) window.Ask360.go(m.book[0], m.book[1]); else location.hash = m.book[0]; });
-      ac.appendChild(wa); ac.appendChild(call); ac.appendChild(bk); card.appendChild(ac);
+      ac.appendChild(wa); ac.appendChild(call); ac.appendChild(bk); body.appendChild(ac);
+      card.appendChild(body);
       list.appendChild(card);
     });
+    list.scrollLeft = 0;
+    setTimeout(dots, 30);
   }
   function open(key) {
     build(); hideToast(true);
     highlight = key && key !== 'all' ? key : ''; current = 'all';
     render(); panel.classList.add('open'); scrim.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
+    paused = false; auto();
     setTimeout(function () {
-      var h = list.querySelector('.hl'); if (h) h.scrollIntoView({ block: 'nearest' });
+      var h = list.querySelector('.hl');
+      if (h) { hold(); go(Array.prototype.indexOf.call(cards(), h)); }
       var c = panel.querySelector('[data-cn-close]'); if (c) c.focus();
-    }, 40);
+    }, 60);
   }
-  function close() { if (!panel) return; panel.classList.remove('open'); scrim.classList.remove('open'); document.documentElement.style.overflow = ''; }
+  function close() { if (!panel) return; clearInterval(timer); panel.classList.remove('open'); scrim.classList.remove('open'); document.documentElement.style.overflow = ''; }
   window.Consult360 = { open: open, close: close };
 
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-consult]'); if (b) open(b.getAttribute('data-consult')); });
