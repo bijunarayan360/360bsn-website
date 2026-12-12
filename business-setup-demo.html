@@ -107,6 +107,10 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.4px;marg
 .zinc{grid-column:1/-1;padding:12px 14px;border-radius:14px;background:#F4F6FB}
 .zinc ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
 .zinc p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.stypes{display:flex;flex-wrap:wrap;gap:6px}
+.sdesc{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--tint);font-size:13.5px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+.sdesc b{color:var(--ink)}
+.form textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;resize:vertical}
 .vhint{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
 .fine{margin:8px 0 0;font-size:11.5px;color:var(--soft);line-height:1.45}
 
@@ -311,11 +315,11 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
             <span class="from">Dubai LLC from <strong>AED 22,095</strong></span>
           </button>
           <button class="route" data-route="os">
-            <span class="tag">EXPERT</span>
-            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
-            <b>Offshore / Holding</b>
-            <p>Holding and asset-protection structures, advised case by case.</p>
-            <span class="from">Book a <strong>free call</strong></span>
+            <span class="tag">CONSULTATION</span>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 9l-6 4M12 9l6 4M4 13h4v4H4zM16 13h4v4h-4zM10 17h4v4h-4zM12 9v8"/></svg></span>
+            <b>Special structures</b>
+            <p>Branch, subsidiary, holding, foundation, trust, foreign branch, structuring.</p>
+            <span class="from">Book a <strong>free consultation</strong></span>
           </button>
         </div>
         <div class="finder">Not sure which one fits? <button data-finder>Help me choose</button></div>
@@ -359,15 +363,20 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
 
       <!-- STEP 2: OFFSHORE -->
       <div class="body hide" data-step="2" data-for="os">
-        <p class="q">Talk to an offshore specialist</p>
-        <p class="qs">Offshore structures depend on your goals — we'll advise first, then quote.</p>
+        <p class="q">Special structures — talk to a specialist</p>
+        <p class="qs">These need advice on jurisdiction, ownership and tax before we quote. Pick what you need and book a free consultation.</p>
+        <div class="stypes" id="stypes"></div>
+        <div class="sdesc" id="sdesc"></div>
+        <div class="divider"></div>
         <div class="form">
-          <input placeholder="Full name"><input placeholder="Mobile / WhatsApp" value="+971 ">
-          <input class="full" placeholder="Email">
-          <select class="full"><option>Purpose: Holding company</option><option>Asset protection</option><option>Property ownership</option><option>Other</option></select>
+          <input placeholder="Full name" aria-label="Full name"><input placeholder="Mobile / WhatsApp" value="+971 " aria-label="Mobile">
+          <input placeholder="Email" aria-label="Email"><input placeholder="Company (if existing)" aria-label="Company">
+          <select class="full" aria-label="Preferred jurisdiction"><option>Preferred jurisdiction: Not sure yet</option><option>Mainland</option><option>Free zone</option><option>ADGM</option><option>DIFC</option><option>Offshore (RAK ICC / JAFZA)</option></select>
+          <div class="full"><span class="flab">Meet by</span><div class="chips" data-chips="meet"><button class="chip on" data-v="Video call">Video call</button><button class="chip" data-v="Office visit">Office visit</button><button class="chip" data-v="Phone call">Phone call</button></div></div>
+          <textarea class="full" rows="3" placeholder="Tell us briefly what you want to achieve" aria-label="Message"></textarea>
         </div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-book>Book a free call</button><button class="btn2" data-back>Back</button></div>
-        <p class="qs hide" id="osDone" style="margin-top:12px;color:var(--ok);font-weight:600">Request sent — a specialist will call you today.</p>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-book>Book free consultation</button><button class="btn2" data-back>Back</button></div>
+        <div class="me hide" id="osDone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="osDoneTxt">Request sent — a specialist will contact you within one working day.</span></div>
       </div>
 
       <!-- STEP 3 -->
@@ -424,8 +433,9 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
       <div class="panel">
         <h3>Your order</h3>
         <div id="sumLines"><p class="empty">Choose a route to start.</p></div>
-        <div class="stotal"><span>Total <small style="color:var(--muted)">incl. VAT</small></span><strong id="sumTotal">AED 0</strong></div>
-        <div class="next"><p>After you pay</p><ol><li>Consultant calls you within 1 working day</li><li>Upload documents in your portal</li><li>We handle approvals, licence &amp; visas</li></ol></div>
+        <div class="stotal" id="stotal"><span>Total <small style="color:var(--muted)">incl. VAT</small></span><strong id="sumTotal">AED 0</strong></div>
+        <div class="next" id="nextBox"><p>After you pay</p><ol><li>Consultant calls you within 1 working day</li><li>Upload documents in your portal</li><li>We handle approvals, licence &amp; visas</li></ol></div>
+        <div class="next hide" id="nextOs"><p>After you book</p><ol><li>Free consultation with a specialist</li><li>Written proposal with structure and fees</li><li>Approve online and we start the setup</li></ol></div>
         <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg>Secure payment by Network International · VAT invoice instantly</div>
         <div class="expert"><span class="av"></span><div><b>Questions before you buy?</b>A setup specialist is available now</div><a href="#">Consult now</a></div>
       </div>
@@ -504,8 +514,23 @@ var ZONES=[
   price:function(v,a){if(v>3)return null;if(v===0)return 35484;return 43780+(v-1)*(2973+450+330)},
   inc:['Company registration, AOA, licence','Establishment card','Flexi desk (up to 3 visas)','2-year residency visa (Jumpstart package)'],
   note:'0 visas = Basic Biz package. 1 visa = Jumpstart package. 4+ visas need a serviced office and are quoted.'},
- {id:'shams',n:'SHAMS',em:'Sharjah',lg:'SHAMS',best:'',tags:['Media & creative'],quote:true,price:function(){return null},inc:[],note:''},
- {id:'rakez',n:'RAKEZ',em:'Ras Al Khaimah',lg:'RAKEZ',best:'',tags:['Trading & industrial'],quote:true,price:function(){return null},inc:[],note:''}];
+ {id:'shams',n:'SHAMS (Sharjah Media City)',em:'Sharjah',lg:'SHAMS',best:'Media & creative',tags:['Up to 5 activities','Digital setup'],
+  price:function(v,a){if(v===0)return a==='E-commerce'?5750:6875;return v>3?null:[0,14300,18465,22595][v]},
+  inc:['Licence (Media package for media & e-commerce, Standard package for others)','Establishment card (with the first visa)','Residence visas, medical & Emirates ID'],
+  note:'Indicative prices from published 2026 guides — to be confirmed against the SHAMS price list. 4+ visas quoted.'},
+ {id:'rakez',n:'RAKEZ',em:'Ras Al Khaimah',lg:'RAKEZ',best:'Same renewal price',tags:['Up to 10 activities','Up to 50 shareholders','Co-working access'],
+  price:function(v,a){return v===0?6000:14000+(v-1)*4000},
+  inc:['Licence with up to 10 mixed activities','Up to 50 shareholders','1 UAE residence visa (all-inclusive package)','Up to 3 more visas at AED 4,000 each','20% off dependant visas'],
+  note:'RAKEZ published offers: Biz Starter AED 6,000 (no visa) and all-inclusive AED 14,000 with 1 visa. Same renewal price guaranteed.'}];
+var STRUCT=[
+ ['branch','Branch licence','Open a branch of your UAE company in another emirate, mainland or free zone.'],
+ ['subsidiary','Subsidiary','A new UAE company owned by your existing local or overseas company.'],
+ ['holding','Holding company','A company that holds shares, property or IP of your other companies.'],
+ ['foundation','Foundation','Asset protection and succession planning, e.g. ADGM or DIFC foundations.'],
+ ['structuring','Structuring','Restructure group ownership, shareholdings and Corporate Tax position.'],
+ ['foreign','Foreign branch','A UAE branch of your company that is registered outside the UAE.'],
+ ['trust','Trust','Trust arrangements for family wealth, succession and asset protection.'],
+ ['offshore','Offshore company','RAK ICC or JAFZA offshore entities for holding and international business.']];
 var ADDONS=[
  {id:'bank',n:'Business bank account',d:'Bank matched, documents prepared',p:2500,rec:1},
  {id:'vat',n:'VAT registration',d:'FTA registration and TRN',p:1200,rec:1},
@@ -515,7 +540,7 @@ var ADDONS=[
  {id:'web',n:'Business website',d:'Mobile-ready company website',p:3500}];
 /* Dubai mainland LLC — from CF - Estimation (DET sheet); includes the 360 service fee */
 var DET={base:761+161+1800+541+168+12700+486+890+2000+200,foreign:2000,partnerOut:2388,partnerIn:3064,emp1Out:4952,emp1In:5628,empNOut:6982,empNIn:7658};
-var S={step:1,route:null,act:'Services',visas:1,zone:null,sort:'price',em:'Dubai',loc:'out',pv:1,ev:0,tn:'local',add:{bank:true,vat:true},signed:false,open:null};
+var S={stype:'holding',meet:'Video call',step:1,route:null,act:'Services',visas:1,zone:null,sort:'price',em:'Dubai',loc:'out',pv:1,ev:0,tn:'local',add:{bank:true,vat:true},signed:false,open:null};
 var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
 function fmt(n){return 'AED '+Math.round(n).toLocaleString('en-US')}
 function zprice(z){return z.price(S.visas,S.act)}
@@ -537,7 +562,8 @@ function renderZones(){
   $('#vhint').textContent=S.visas>=4?'Need more than 4 visas? Talk to an expert — larger packages are quoted.':'Up to 4 visas online. Need more? Talk to an expert.';
 }
 function renderAddons(){$('#addons').innerHTML=ADDONS.map(function(a){var on=!!S.add[a.id];return '<button class="addon'+(on?' on':'')+'" data-add="'+a.id+'"><span class="box">'+(on?'✓':'')+'</span><span><b>'+a.n+(a.rec?'<span class="rec">POPULAR</span>':'')+'</b><small>'+a.d+'</small></span><em>'+fmt(a.p)+'</em></button>'}).join('')}
-function renderSum(){var t=totals();var h='';if(!t.lines.length){h='<p class="empty">'+(S.route?'Choose your package to see the price.':'Choose a route to start.')+'</p>'}else{t.lines.forEach(function(l){h+='<div class="sline"><span>'+l[0]+'</span><b>'+fmt(l[1])+'</b></div>'+(l[2]?'<div class="sline sub"><span>'+l[2]+'</span></div>':'')});if(t.vat)h+='<div class="sline"><span>VAT 5% on 360 services</span><b>'+fmt(t.vat)+'</b></div>';h+='<p class="fine">Package prices are free zone / government fees as published by the authority. Final fees are confirmed at approval.</p>'}
+function renderSum(){var t=totals();var h='';if(!t.lines.length){h='<p class="empty">'+(S.route==='os'?'Special structures are priced after a free consultation.':S.route?'Choose your package to see the price.':'Choose a route to start.')+'</p>'}else{t.lines.forEach(function(l){h+='<div class="sline"><span>'+l[0]+'</span><b>'+fmt(l[1])+'</b></div>'+(l[2]?'<div class="sline sub"><span>'+l[2]+'</span></div>':'')});if(t.vat)h+='<div class="sline"><span>VAT 5% on 360 services</span><b>'+fmt(t.vat)+'</b></div>';h+='<p class="fine">Package prices are free zone / government fees as published by the authority. Final fees are confirmed at approval.</p>'}
+  var os=S.route==='os';$('#stotal').classList.toggle('hide',os);$('#nextBox').classList.toggle('hide',os);$('#nextOs').classList.toggle('hide',!os);
   $('#sumLines').innerHTML=h;$('#sumTotal').textContent=fmt(t.total);$('#mbarTotal').textContent=fmt(t.total);
   if(S.route==='ml'&&S.step===2){var mp=mlprice();$('#mlTotal').textContent=mp==null?'On request':fmt(mp);$('#mlOther').classList.toggle('hide',mp!=null)}}
 function canNext(){if(S.step===1)return !!S.route&&S.route!=='os';if(S.step===2)return S.route==='fz'?(!!S.zone&&zprice(ZONES.filter(function(x){return x.id===S.zone})[0])!=null):(S.route==='ml'&&mlprice()!=null);if(S.step===3)return true;if(S.step===4)return S.signed&&$('#agree').checked;return false}
@@ -555,6 +581,7 @@ function render(){
   $('#mbarLbl').textContent=S.step===5?'Paid':'Your order · step '+Math.min(S.step,4)+' of 4';
   document.querySelector('.mbar').classList.toggle('hide',S.step===5||(S.step===2&&S.route==='os'));
   if(S.step===2&&S.route==='fz')renderZones();
+  if(S.step===2&&S.route==='os'){$('#stypes').innerHTML=STRUCT.map(function(x){return '<button class="chip'+(S.stype===x[0]?' on':'')+'" data-stype="'+x[0]+'">'+x[1]+'</button>'}).join('');var d=STRUCT.filter(function(x){return x[0]===S.stype})[0];$('#sdesc').innerHTML='<b>'+d[1]+'</b><span>'+d[2]+'</span>'}
   if(S.step===3)renderAddons();
   if(S.step===4){var p=pkg();$('#revPkg').innerHTML=p?'<b>'+p.name+'</b><br>'+p.sub:'—';var ad=ADDONS.filter(function(a){return S.add[a.id]}).map(function(a){return a.n});$('#revAdd').textContent=ad.length?ad.join(', '):'None';
     $('#gate').classList.toggle('hide',S.signed);$('#me').classList.toggle('hide',!S.signed);$('#payBox').classList.toggle('hide',!S.signed)}
@@ -579,7 +606,8 @@ document.addEventListener('click',function(e){
   if(t.parentNode&&t.parentNode.matches&&t.parentNode.matches('[data-chips]')){var k=t.parentNode.getAttribute('data-chips'),v=t.getAttribute('data-v');S[k]=(k==='term')?+v:v;$$('button',t.parentNode).forEach(function(x){x.classList.toggle('on',x===t)});render();return}
   if(t.matches('[data-signin]')){S.signed=true;render();return}
   if(t.matches('[data-email]')){t.textContent='Quote sent ✓';return}
-  if(t.matches('[data-book]')){$('#osDone').classList.remove('hide');return}
+  if(t.matches('[data-stype]')){S.stype=t.getAttribute('data-stype');render();return}
+  if(t.matches('[data-book]')){var d=STRUCT.filter(function(x){return x[0]===S.stype})[0];$('#osDoneTxt').textContent=d[1]+' consultation requested ('+S.meet+') — a specialist will contact you within one working day.';$('#osDone').classList.remove('hide');t.textContent='Requested ✓';return}
   if(t.matches('[data-finder]')){$('#finder').classList.add('open');return}
   if(t.matches('[data-fclose]')){$('#finder').classList.remove('open');return}
   if(t.parentNode&&t.parentNode.matches&&t.parentNode.matches('[data-f]')){$$('button',t.parentNode).forEach(function(x){x.classList.toggle('on',x===t)});finder();return}
@@ -588,7 +616,7 @@ document.addEventListener('click',function(e){
 $('#agree').addEventListener('change',render);
 function finder(){var g=function(k){var o=$('[data-f="'+k+'"] .on');return o?o.getAttribute('data-v'):null};var c=g('cust'),s=g('shop'),h=g('hold');
   if(!c||!s||!h)return;var r,txt;
-  if(h==='y'){r='os';txt='<b>Offshore / Holding</b> suits holding assets or shares. A specialist will advise you.'}
+  if(h==='y'){r='os';txt='<b>Special structures</b> — a holding company, foundation or trust suits holding assets or shares. A specialist will advise you.'}
   else if(c==='uae'||s==='y'){r='ml';txt='<b>Mainland company</b> — you can trade anywhere in the UAE, including with government, and have a shop or warehouse.'}
   else{r='fz';txt='<b>Free zone company</b> — best for international, online and service businesses. You can buy it online now.'}
   $('#fres').innerHTML=txt;$('#fres').classList.add('show');var b=$('#fgo');b.setAttribute('data-r',r);b.classList.remove('hide')}

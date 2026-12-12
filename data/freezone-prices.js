@@ -30,8 +30,10 @@ window.FZ_DATA = {
     renewalUpfront: { 0: 4888, 1: 9900, 2: 13950, 3: 17550, 4: 21150 },
     office12sqm: 19600, activities: 'Up to 10 mix & match', shareholders: 'Unlimited', office: 'Lease agreement included',
     note: 'All-inclusive visa packages (security approval, e-channel, establishment card, entry permit, medical, EID). Medical insurance ~AED 670 per visa.' },
-  shams: { name: 'SHAMS', emirate: 'Sharjah', updated: false, note: 'No price file yet' },
-  rakez: { name: 'RAKEZ', emirate: 'Ras Al Khaimah', updated: false, note: 'Presentation has no prices' },
+  shams: { name: 'SHAMS (Sharjah Media City)', emirate: 'Sharjah', updated: false, source: 'Published 2026 guides (avyanco.com, binderr.com) — confirm with SHAMS price list',
+    packages: { 0: 6875, 1: 14300, 2: 18465, 3: 22595 }, mediaPackage0Visa: 5750, note: 'Indicative; 4+ visas quoted' },
+  rakez: { name: 'RAKEZ', emirate: 'Ras Al Khaimah', updated: true, source: 'rakez.com offers (Dec 2026): Biz Starter AED 6,000; SME all-inclusive AED 14,000 with 1 visa; up to 3 more visas AED 4,000 each',
+    packages: { 0: 6000, 1: 14000, 2: 18000, 3: 22000, 4: 26000 }, activities: 'Up to 10', shareholders: 'Up to 50', note: 'Same renewal price guaranteed; 20% off dependant visas' },
   /* reference only (not in the comparison yet) */
   srtip: { name: 'SRTIP', emirate: 'Sharjah', licence: { 0: 5500, 1: 7000, 2: 8000, 3: 9000 }, estCard3y: 1500, eChannel: 2575, preApproval: 600, visa: 2950, statusChange: 600, eid: 370, medical: 340, insurance: 470 },
   uaq: { name: 'UAQ Free Trade Zone', emirate: 'Umm Al Quwain', source: 'UAQ package brochure 02-2025',
