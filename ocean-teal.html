@@ -325,7 +325,9 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .no-speech .ai-mic{display:none}
 .ai-send{border:0;background:linear-gradient(140deg,#25A1BA,#0F6475);color:#FFFFFF;box-shadow:0 10px 20px -12px rgba(15,100,117,.8)}
 .ai-send:disabled{opacity:.45;cursor:default}
-.ai-chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.ai-chips{margin-top:12px;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chips button{flex:0 0 auto}
 .ai-chips button,.ai-sug button{font:inherit;font-size:12.5px;font-weight:500;color:#374B4F;padding:7px 12px;border-radius:999px;border:1px solid #DDF2F6;background:rgba(255,255,255,.85);cursor:pointer;white-space:nowrap}
 .ai-chips button:hover,.ai-sug button:hover{border-color:#A8EFFD;color:#1E93AA;background:#FFFFFF}
 @container page (max-width: 760px){
@@ -613,6 +615,9 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .r .ft-bot{padding:12px 24px 20px}
 .r:has(.tabbar) .ft-bot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+.ai-chips .cs{display:none}
+@container page (max-width: 760px){.ai-chips{gap:5px;overflow:visible!important;margin-right:0!important;padding-right:0!important}.ai-chips button{flex:1 1 auto!important;font-size:11.5px!important;padding:6px 8px!important}.ai-chips .cl{display:none}.ai-chips .cs{display:inline}}
+@container page (max-width: 380px){.ai-chips{gap:4px}.ai-chips button{font-size:10.5px!important;padding:6px 5px!important}}
 </style>
 <style id="marquee-css">
 /* Popular solutions: continuous rotation to the left */
@@ -684,10 +689,10 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 </form>
 </div>
 <div class="ai-chips">
-<button type="button" data-ai-prompt="How do I set up a free zone company in Dubai?">Start a company</button>
-<button type="button" data-ai-prompt="Do I need to register for VAT and Corporate Tax?">VAT &amp; Corporate Tax</button>
-<button type="button" data-ai-prompt="Help me open a business bank account">Open a bank account</button>
-<button type="button" data-ai-prompt="I need a website and digital marketing for my business">Website &amp; marketing</button>
+<button type="button" data-ai-prompt="How do I set up a free zone company in Dubai?"><span class="cl">Start a company</span><span class="cs">New company</span></button>
+<button type="button" data-ai-prompt="Do I need to register for VAT and Corporate Tax?"><span class="cl">VAT &amp; Corporate Tax</span><span class="cs">VAT &amp; Tax</span></button>
+<button type="button" data-ai-prompt="Help me open a business bank account"><span class="cl">Open a bank account</span><span class="cs">Bank account</span></button>
+<button type="button" data-ai-prompt="I need a website for my business">Website</button>
 </div>
 </div>
 <div class="hero-btns" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
