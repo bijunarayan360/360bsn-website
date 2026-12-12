@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Setup — buy online (demo) · 360 Business Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#151923;--ink2:#363E50;--muted:#545A68;--soft:#838CA0;
+  --blue:#2150BE;--deep:#0C2C78;--blue2:#6795FF;--blue3:#A6C1FF;
+  --tint:#EEF2FC;--tint2:#E5ECFC;--line:#DFE7FA;--line2:#E4EAF8;--bg:#FAFBFE;
+  --ok:#1F8A4C;--okbg:#E8F6EE;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.4px;margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+.demo-flag{background:var(--deep);color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
+.demo-flag b{color:var(--blue3)}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:10px;padding:16px 0}
+.logo{font-family:Outfit,sans-serif;font-weight:700;font-size:30px;letter-spacing:-1px;margin-right:auto}
+.crumb{font-size:13px;color:var(--muted);margin-right:14px}
+.crumb b{color:var(--ink)}
+.icon-btn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+
+/* hero + builder */
+.top{position:relative;padding:8px 0 40px}
+.top::before{content:"";position:absolute;inset:-80px 0 0 0;z-index:-1;background:radial-gradient(700px 380px at 92% 0%,rgba(166,193,255,.55),rgba(166,193,255,0) 65%),linear-gradient(150deg,#FAFCFF,#ECF1FD 55%,#E2EAFC)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:6px 0 20px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue);background:var(--tint);padding:5px 12px;border-radius:999px}
+.head h1{font-size:clamp(32px,4vw,50px);line-height:1.04;margin-top:12px}
+.head h1 span{color:var(--blue)}
+.head p{margin:10px 0 0;color:var(--muted);max-width:560px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust i{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
+
+.builder{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 60px -44px rgba(8,34,96,.45);overflow:hidden}
+.steps{display:flex;gap:0;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,#fff,#FAFBFE)}
+.step{flex:1;display:flex;align-items:center;gap:10px;padding:16px 18px;font-size:13.5px;font-weight:600;color:var(--soft);border:0;background:transparent;text-align:left;position:relative}
+.step .n{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.step.on{color:var(--ink)}
+.step.on .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.done{color:var(--ink2)}
+.step.done .n{background:var(--tint);border-color:var(--tint);color:var(--blue)}
+.step.on::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:3px;border-radius:3px;background:var(--blue)}
+.step:disabled{cursor:default}
+.body{padding:24px}
+.q{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;margin:0 0 4px}
+.qs{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+
+/* route cards */
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route{position:relative;text-align:left;padding:18px;border-radius:20px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.route:hover{border-color:var(--blue3);transform:translateY(-2px)}
+.route.sel{border-color:var(--blue);box-shadow:0 0 0 4px rgba(33,80,190,.12)}
+.route .ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,#F4F7FE,#E5ECFC);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.route b{font-size:16px}
+.route p{margin:0;font-size:13px;color:var(--muted)}
+.route .from{margin-top:auto;font-size:13px;color:var(--ink2)}
+.route .from strong{font-family:Outfit,sans-serif;font-size:18px;color:var(--ink)}
+.tag{position:absolute;top:14px;right:14px;font-size:9.5px;font-weight:700;letter-spacing:.6px;padding:4px 8px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.tag.dark{background:var(--deep);color:#fff}
+.finder{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--tint);font-size:13.5px}
+.finder button{margin-left:auto;border:0;background:#fff;color:var(--blue);font-weight:600;padding:8px 14px;border-radius:999px}
+
+/* inputs */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label,.flab{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:500}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.stepper button{width:40px;height:40px;border:0;background:#fff;font-size:18px;color:var(--blue)}
+.stepper span{min-width:44px;text-align:center;font-weight:700}
+.divider{height:1px;background:var(--line2);margin:20px 0}
+
+/* zone list */
+.zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.zbar small{color:var(--muted)}
+.sort{display:flex;gap:6px}
+.zones{display:flex;flex-direction:column;gap:10px}
+.zone{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:#fff;transition:border-color .2s}
+.zone.sel{border-color:var(--blue);background:#F7F9FF}
+.zlogo{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--deep);font-family:Outfit,sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.zinfo b{font-size:15px}
+.zinfo .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.zinfo .meta span{font-size:11.5px;padding:3px 8px;border-radius:999px;background:#F4F6FB;color:var(--ink2)}
+.zinfo .meta span.best{background:var(--okbg);color:var(--ok);font-weight:600}
+.zprice{text-align:right}
+.zprice strong{display:block;font-family:Outfit,sans-serif;font-size:20px;white-space:nowrap}
+.zprice small{color:var(--muted);font-size:11.5px}
+.pick{min-width:96px;height:40px;border-radius:999px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:600;font-size:13.5px}
+.zone.sel .pick{background:var(--blue);color:#fff}
+
+/* add-ons */
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.addon{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:#fff;text-align:left}
+.addon.on{border-color:var(--blue);background:#F7F9FF}
+.box{flex:0 0 22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;margin-top:1px}
+.addon.on .box{background:var(--blue);border-color:var(--blue)}
+.addon b{display:block;font-size:14px}
+.addon small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.addon em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.rec{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.5px;color:var(--ok);background:var(--okbg);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+/* footer nav of builder */
+.bfoot{display:flex;align-items:center;gap:10px;padding:16px 24px;border-top:1px solid var(--line2);background:#FAFBFE}
+.bfoot .note{font-size:12.5px;color:var(--muted);margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(140deg,var(--blue),var(--deep));color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 14px 28px -16px rgba(12,44,120,.7)}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--deep);font-weight:600;font-size:14.5px}
+
+/* summary */
+.sum{position:sticky;top:16px}
+.sum .panel{padding:20px}
+.sum h3{font-size:18px;margin-bottom:14px}
+.sline{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;color:var(--ink2)}
+.sline.sub{color:var(--muted);font-size:12.5px;padding-left:12px}
+.sline b{color:var(--ink);font-weight:600;white-space:nowrap}
+.stotal{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line2);margin-top:10px;padding-top:12px}
+.stotal strong{font-family:Outfit,sans-serif;font-size:28px}
+.empty{color:var(--soft);font-size:13.5px;padding:10px 0}
+.next{margin-top:16px;padding:14px;border-radius:16px;background:var(--tint)}
+.next p{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.next ol{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.next li{margin:3px 0}
+.secure{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}
+.expert{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,var(--blue2),var(--deep));flex:0 0 38px;position:relative}
+.av::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#22A55B;border:2px solid #fff}
+.expert div{font-size:12.5px;color:var(--muted);line-height:1.35}
+.expert b{display:block;color:var(--ink);font-size:13.5px}
+.expert a{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue);white-space:nowrap}
+
+/* review */
+.rev{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rcard{padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff}
+.rcard p{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.rcard div{font-size:14px;color:var(--ink2)}
+.rcard a{font-size:12.5px;font-weight:600;color:var(--blue)}
+.gate{margin-top:14px;padding:18px;border-radius:20px;border:1.5px dashed var(--blue3);background:#F7F9FF}
+.gate b{font-size:15px}
+.gate p{margin:4px 0 12px;font-size:13.5px;color:var(--muted)}
+.gate .row{display:flex;gap:10px;flex-wrap:wrap}
+.me{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:600;margin-top:14px}
+.paym{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.paym span{padding:8px 12px;border-radius:12px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--ink2)}
+.agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
+
+/* confirmation */
+.done{text-align:center;padding:10px 4px}
+.done .tick{width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(140deg,var(--blue),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center}
+.done h2{font-size:26px;margin-top:14px}
+.done .ord{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--tint);font-weight:700;font-size:13px;color:var(--deep)}
+.todo{margin:20px auto 0;max-width:560px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.todo div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line)}
+.todo i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 28px}
+.todo span{font-size:13.5px;color:var(--ink2)}
+.todo a{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--blue)}
+
+/* mainland + offshore */
+.quote{margin-top:18px;padding:18px;border-radius:20px;background:linear-gradient(140deg,#1D4195,#082260);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.quote small{display:block;color:rgba(255,255,255,.75);font-size:12.5px}
+.quote strong{font-family:Outfit,sans-serif;font-size:30px}
+.quote .row{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quote .btn{background:#fff;color:var(--deep);box-shadow:none}
+.quote .btn2{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.form .full{grid-column:1/-1}
+
+/* mobile bottom bar */
+.mbar{display:none}
+
+/* below the fold */
+.sec{padding:56px 0 0}
+.sec h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:18px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.how div{padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.how i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.how b{display:block;margin-top:10px}
+.how p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line)}
+.list h3{font-size:18px;margin-bottom:10px}
+.list ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;gap:10px;font-size:14px;color:var(--ink2)}
+.list li::before{content:"✓";flex:0 0 20px;height:20px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.cta{margin:56px 0;padding:28px;border-radius:28px;color:#fff;background:radial-gradient(420px 220px at 100% 0%,rgba(166,193,255,.4),rgba(166,193,255,0) 65%),linear-gradient(140deg,#1D4195,#082260);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:26px}
+.cta p{margin:6px 0 0;color:rgba(255,255,255,.8)}
+.cta .row{margin-left:auto;display:flex;gap:10px}
+.cta .btn{background:#fff;color:var(--deep);box-shadow:none}
+.cta .btn2{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* finder modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,20,60,.35);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mcard{width:min(520px,100%);background:#fff;border-radius:24px;padding:22px;box-shadow:0 40px 80px -30px rgba(8,34,96,.5)}
+.mcard h3{font-size:20px}
+.mq{margin-top:16px}
+.mq p{margin:0 0 8px;font-weight:600;font-size:14px}
+.mres{margin-top:16px;padding:14px;border-radius:16px;background:var(--tint);font-size:14px;display:none}
+.mres.show{display:block}
+
+.hide{display:none!important}
+@media (max-width:1100px){.builder{grid-template-columns:1fr}.sum{position:static}.how{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .crumb{display:none}
+  .routes{grid-template-columns:1fr}
+  .grid2,.addons,.rev,.two,.form{grid-template-columns:1fr}
+  .steps .step span.t{display:none}
+  .step{justify-content:center;padding:14px 8px}
+  .step.on::after{left:8px;right:8px}
+  .body{padding:18px}
+  .zone{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:'l i i' 'p p b';row-gap:10px}
+  .zlogo{grid-area:l}.zinfo{grid-area:i}.zprice{grid-area:p;align-self:center}.pick{grid-area:b}
+  #nextBtn{display:none}
+  .zlogo{width:44px;height:44px;font-size:11px}
+  .zprice{text-align:left}
+  .pick{justify-self:end}
+  .bfoot{padding:14px 18px}
+  .bfoot .note{display:none}
+  .sum{display:none}
+  .how{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(8,34,96,.35)}
+  .mbar small{display:block;color:var(--muted);font-size:11.5px}
+  .mbar strong{font-family:Outfit,sans-serif;font-size:20px}
+  .mbar .btn{margin-left:auto;min-height:44px}
+  body{padding-bottom:84px}
+  .cta .row{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="demo-flag"><b>DEMO</b> · Business Setup redesign — sample prices only, replace with the 360 price list</div>
+
+<div class="top">
+<div class="wrap">
+  <nav class="nav">
+    <span class="logo">360</span>
+    <span class="crumb">Solutions / <b>Business Setup</b></span>
+    <a class="icon-btn" href="#" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 12H6L5 7zM9 7a3 3 0 016 0"/></svg></a>
+    <a class="icon-btn" href="#" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+  </nav>
+
+  <div class="head">
+    <div>
+      <span class="eyebrow">Business Setup · Buy online</span>
+      <h1>Start your UAE company <span>online.</span></h1>
+      <p>Pick your route, choose a package and pay securely. A setup consultant takes it from there.</p>
+    </div>
+    <div class="trust">
+      <span><i>✓</i>3,200+ companies served</span>
+      <span><i>✓</i>Instant VAT invoice</span>
+      <span><i>✓</i>Secure payment</span>
+    </div>
+  </div>
+
+  <div class="builder">
+    <!-- BUILDER -->
+    <div class="panel" id="builder">
+      <div class="steps" role="tablist" aria-label="Purchase steps">
+        <button class="step" data-go="1"><span class="n">1</span><span class="t">Route</span></button>
+        <button class="step" data-go="2"><span class="n">2</span><span class="t">Package</span></button>
+        <button class="step" data-go="3"><span class="n">3</span><span class="t">Add-ons</span></button>
+        <button class="step" data-go="4"><span class="n">4</span><span class="t">Review &amp; pay</span></button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="body" data-step="1">
+        <p class="q">How do you want to set up?</p>
+        <p class="qs">Free zone packages can be bought right now. Mainland gets an instant quote.</p>
+        <div class="routes">
+          <button class="route" data-route="fz">
+            <span class="tag dark">BUY ONLINE</span>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5h6v2M3 13h18"/></svg></span>
+            <b>Free Zone Company</b>
+            <p>Compare 7 free zones and pay online. 100% ownership.</p>
+            <span class="from">from <strong>AED 5,750</strong></span>
+          </button>
+          <button class="route" data-route="ml">
+            <span class="tag">INSTANT QUOTE</span>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h6M9 16h6"/></svg></span>
+            <b>Mainland Company</b>
+            <p>Trade anywhere in the UAE, incl. government. Price on the spot.</p>
+            <span class="from">from <strong>AED 14,900</strong></span>
+          </button>
+          <button class="route" data-route="os">
+            <span class="tag">EXPERT</span>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
+            <b>Offshore / Holding</b>
+            <p>Holding and asset-protection structures, advised case by case.</p>
+            <span class="from">Book a <strong>free call</strong></span>
+          </button>
+        </div>
+        <div class="finder">Not sure which one fits? <button data-finder>Help me choose</button></div>
+      </div>
+
+      <!-- STEP 2: FREE ZONE -->
+      <div class="body hide" data-step="2" data-for="fz">
+        <p class="q">Build your free zone package</p>
+        <p class="qs">Tell us what you need — prices update instantly.</p>
+        <div class="grid2">
+          <div class="field"><label>Business activity</label>
+            <div class="chips" data-chips="act">
+              <button class="chip on" data-v="Services">Services</button><button class="chip" data-v="Consulting">Consulting</button><button class="chip" data-v="Trading">Trading</button><button class="chip" data-v="E-commerce">E-commerce</button>
+            </div></div>
+          <div class="field"><label>Office</label>
+            <div class="chips" data-chips="office">
+              <button class="chip on" data-v="Flexi desk">Flexi desk</button><button class="chip" data-v="Virtual">Virtual</button><button class="chip" data-v="Private office">Private office</button>
+            </div></div>
+          <div class="field"><span class="flab">Visas needed</span>
+            <div class="stepper"><button data-visa="-1" aria-label="Fewer visas">−</button><span id="visaN">1</span><button data-visa="1" aria-label="More visas">+</button></div></div>
+          <div class="field"><span class="flab">Licence term</span>
+            <div class="chips" data-chips="term"><button class="chip on" data-v="1">1 year</button><button class="chip" data-v="2">2 years</button><button class="chip" data-v="3">3 years</button></div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="zbar"><b>Choose your free zone</b><div class="sort"><button class="chip on" data-sort="price">Lowest price</button><button class="chip" data-sort="fast">Fastest</button></div></div>
+        <div class="zones" id="zones"></div>
+      </div>
+
+      <!-- STEP 2: MAINLAND -->
+      <div class="body hide" data-step="2" data-for="ml">
+        <p class="q">Your mainland quote</p>
+        <p class="qs">Choose your options — the price updates on the spot.</p>
+        <div class="grid2">
+          <div class="field"><label>Emirate</label><div class="chips" data-chips="em"><button class="chip on" data-v="Dubai">Dubai</button><button class="chip" data-v="Sharjah">Sharjah</button><button class="chip" data-v="Abu Dhabi">Abu Dhabi</button></div></div>
+          <div class="field"><label>Legal form</label><div class="chips" data-chips="form"><button class="chip on" data-v="LLC">LLC</button><button class="chip" data-v="Sole establishment">Sole establishment</button><button class="chip" data-v="Branch">Branch</button></div></div>
+          <div class="field"><label>Office</label><div class="chips" data-chips="moffice"><button class="chip on" data-v="Virtual">Virtual</button><button class="chip" data-v="Flexi desk">Flexi desk</button><button class="chip" data-v="Office">Office</button></div></div>
+          <div class="field"><span class="flab">Visas needed</span><div class="stepper"><button data-mvisa="-1" aria-label="Fewer visas">−</button><span id="mvisaN">2</span><button data-mvisa="1" aria-label="More visas">+</button></div></div>
+        </div>
+        <div class="quote">
+          <div><small>Your instant quote</small><strong id="mlTotal">AED 0</strong><small>Final fees confirmed after trade-name approval</small></div>
+          <div class="row"><button class="btn" data-next>Continue to buy</button><button class="btn2" data-email>Email me this quote</button></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: OFFSHORE -->
+      <div class="body hide" data-step="2" data-for="os">
+        <p class="q">Talk to an offshore specialist</p>
+        <p class="qs">Offshore structures depend on your goals — we'll advise first, then quote.</p>
+        <div class="form">
+          <input placeholder="Full name"><input placeholder="Mobile / WhatsApp" value="+971 ">
+          <input class="full" placeholder="Email">
+          <select class="full"><option>Purpose: Holding company</option><option>Asset protection</option><option>Property ownership</option><option>Other</option></select>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-book>Book a free call</button><button class="btn2" data-back>Back</button></div>
+        <p class="qs hide" id="osDone" style="margin-top:12px;color:var(--ok);font-weight:600">Request sent — a specialist will call you today.</p>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="body hide" data-step="3">
+        <p class="q">Add what you'll need next</p>
+        <p class="qs">Most new companies add a bank account and VAT registration. Skip anything you don't need.</p>
+        <div class="addons" id="addons"></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="body hide" data-step="4">
+        <p class="q">Review &amp; pay</p>
+        <p class="qs">Check your order, then sign in to pay securely.</p>
+        <div class="rev">
+          <div class="rcard"><p>Company</p><div id="revPkg">—</div><a href="#" data-go="2">Change</a></div>
+          <div class="rcard"><p>Add-ons</p><div id="revAdd">None</div><a href="#" data-go="3">Change</a></div>
+        </div>
+        <div class="gate" id="gate">
+          <b>Sign in to pay</b>
+          <p>Online payment is for registered customers. It keeps your licence, invoices and documents together in your portal.</p>
+          <div class="row"><button class="btn" data-signin>Sign in</button><button class="btn2" data-signin>Create account</button></div>
+        </div>
+        <div class="me hide" id="me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Signed in as sara@acme.ae — details filled in</div>
+        <div class="hide" id="payBox">
+          <div class="paym"><span>Card</span><span>Apple Pay</span><span>Google Pay</span><span>Pay by link</span></div>
+          <label class="agree"><input type="checkbox" id="agree">I agree to the terms of service and refund policy.</label>
+        </div>
+      </div>
+
+      <!-- DONE -->
+      <div class="body hide" data-step="5">
+        <div class="done">
+          <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Payment received. Your company is on its way.</h2>
+          <span class="ord">Order 360-BS-24817</span>
+          <p class="qs" style="margin-top:10px">Your VAT invoice is emailed and sent on WhatsApp. Your setup consultant will call you within one working day.</p>
+          <div class="todo">
+            <div><i>1</i><span>Upload passport copy &amp; photo</span><a href="#">Upload</a></div>
+            <div><i>2</i><span>Choose 3 trade-name options</span><a href="#">Start</a></div>
+            <div><i>3</i><span>Track approvals in your portal</span><a href="#">Open portal</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bfoot" id="bfoot">
+        <span class="note" id="note">Step 1 of 4</span>
+        <button class="btn2" id="backBtn">Back</button>
+        <button class="btn" id="nextBtn">Continue</button>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <aside class="sum">
+      <div class="panel">
+        <h3>Your order</h3>
+        <div id="sumLines"><p class="empty">Choose a route to start.</p></div>
+        <div class="stotal"><span>Total <small style="color:var(--muted)">incl. VAT</small></span><strong id="sumTotal">AED 0</strong></div>
+        <div class="next"><p>After you pay</p><ol><li>Consultant calls you within 1 working day</li><li>Upload documents in your portal</li><li>We handle approvals, licence &amp; visas</li></ol></div>
+        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg>Secure payment by Network International · VAT invoice instantly</div>
+        <div class="expert"><span class="av"></span><div><b>Questions before you buy?</b>A setup specialist is available now</div><a href="#">Consult now</a></div>
+      </div>
+    </aside>
+  </div>
+</div>
+</div>
+
+<!-- BELOW THE FOLD -->
+<div class="wrap">
+  <section class="sec">
+    <h2>How buying online works</h2>
+    <div class="how">
+      <div><i>1</i><b>Choose</b><p>Pick a route and build your package.</p></div>
+      <div><i>2</i><b>Sign in &amp; pay</b><p>Pay securely. Your VAT invoice arrives instantly.</p></div>
+      <div><i>3</i><b>Upload documents</b><p>Passport, photo and trade-name choices in your portal.</p></div>
+      <div><i>4</i><b>Get licensed</b><p>We handle approvals, licence, visas and Emirates ID.</p></div>
+    </div>
+  </section>
+  <section class="sec two">
+    <div class="list"><h3>Every free zone package includes</h3><ul><li>Trade licence and registration</li><li>Visa allocation for your selection</li><li>Office: flexi desk, virtual or private</li><li>Your own setup consultant</li><li>Document and approval tracking in your portal</li></ul></div>
+    <div class="list"><h3>Documents you'll need</h3><ul><li>Passport copy of each shareholder</li><li>Passport-size photo</li><li>UAE entry stamp or visa (if in the UAE)</li><li>Three trade-name options</li><li>No-objection letter (only if you're employed in the UAE)</li></ul></div>
+  </section>
+  <section class="sec">
+    <h2>Questions, answered</h2>
+    <details><summary>Free zone or mainland — which is right for me?</summary><p>Mainland lets you trade anywhere in the UAE, including with government entities. Free zones suit international trade and services with a simpler setup. Use "Help me choose" above, or talk to a specialist.</p></details>
+    <details><summary>What happens after I pay?</summary><p>Your consultant calls you within one working day, you upload documents in your portal, and we handle approvals through to your licence and visas.</p></details>
+    <details><summary>Is the price final?</summary><p>Free zone packages are fixed-price. Mainland quotes use our current price list and are confirmed once your activity and trade name are approved.</p></details>
+    <details><summary>Can I pay by bank transfer or payment link?</summary><p>Yes. After signing in you can pay by card, Apple Pay, Google Pay, or ask for a secure payment link.</p></details>
+  </section>
+  <div class="cta">
+    <div><h2>Prefer to talk it through first?</h2><p>Book a free 15-minute call with a setup expert — online or at our Dubai office.</p></div>
+    <div class="row"><a class="btn" href="#">Consult now</a><a class="btn2" href="#">Book a meeting</a></div>
+  </div>
+</div>
+
+<!-- MOBILE BAR -->
+<div class="mbar"><div><small id="mbarLbl">Your order</small><strong id="mbarTotal">AED 0</strong></div><button class="btn" id="mbarBtn">Continue</button></div>
+
+<!-- FINDER -->
+<div class="modal" id="finder" role="dialog" aria-modal="true" aria-label="Help me choose">
+  <div class="mcard">
+    <h3>Which setup fits you?</h3>
+    <div class="mq"><p>Who will your customers be?</p><div class="chips" data-f="cust"><button class="chip" data-v="uae">UAE businesses &amp; government</button><button class="chip" data-v="intl">International / online</button></div></div>
+    <div class="mq"><p>Do you need a physical shop or warehouse in the UAE?</p><div class="chips" data-f="shop"><button class="chip" data-v="y">Yes</button><button class="chip" data-v="n">No</button></div></div>
+    <div class="mq"><p>Is it mainly to hold assets or shares?</p><div class="chips" data-f="hold"><button class="chip" data-v="y">Yes</button><button class="chip" data-v="n">No</button></div></div>
+    <div class="mres" id="fres"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end"><button class="btn2" data-fclose>Close</button><button class="btn hide" id="fgo">Use this route</button></div>
+  </div>
+</div>
+
+<script>
+/* SAMPLE PRICES for the demo only */
+var ZONES=[
+ {id:'shams',n:'SHAMS',em:'Sharjah',base:5750,visa:3200,days:5,best:'Lowest cost',lg:'SHAMS'},
+ {id:'spc',n:'SPC Free Zone',em:'Sharjah',base:6500,visa:3300,days:4,best:'Fast online setup',lg:'SPC'},
+ {id:'ajman',n:'Ajman Free Zone',em:'Ajman',base:6900,visa:3300,days:5,best:'',lg:'AFZ'},
+ {id:'rakez',n:'RAKEZ',em:'Ras Al Khaimah',base:8500,visa:3500,days:6,best:'Trading & industrial',lg:'RAKEZ'},
+ {id:'meydan',n:'Meydan Free Zone',em:'Dubai',base:12500,visa:3700,days:4,best:'Dubai address',lg:'MFZ'},
+ {id:'ifza',n:'IFZA',em:'Dubai',base:12900,visa:3700,days:5,best:'Most popular',lg:'IFZA'},
+ {id:'dmcc',n:'DMCC',em:'Dubai',base:21000,visa:4000,days:7,best:'Premium',lg:'DMCC'}];
+var OFFICE={'Flexi desk':0,'Virtual':-500,'Private office':9500};
+var ADDONS=[
+ {id:'bank',n:'Business bank account',d:'Bank matched, documents prepared',p:2500,rec:1},
+ {id:'vat',n:'VAT registration',d:'FTA registration and TRN',p:1200,rec:1},
+ {id:'ct',n:'Corporate Tax registration',d:'Mandatory for every company',p:750},
+ {id:'eid',n:'Emirates ID & medical',d:'Typing, medical and biometrics',p:1100},
+ {id:'books',n:'Bookkeeping — first 3 months',d:'Books, reconciliation and P&L',p:2400},
+ {id:'web',n:'Business website',d:'Mobile-ready company website',p:3500}];
+var ML={em:{'Dubai':15000,'Sharjah':11500,'Abu Dhabi':14000},form:{'LLC':0,'Sole establishment':-1500,'Branch':2500},office:{'Virtual':1500,'Flexi desk':4500,'Office':12000},visa:4200,est:1950,svc:3500};
+var S={step:1,route:null,act:'Services',office:'Flexi desk',visas:1,term:1,zone:null,sort:'price',em:'Dubai',form:'LLC',moffice:'Virtual',mvisas:2,add:{bank:true,vat:true},signed:false};
+var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+function fmt(n){return 'AED '+Math.round(n).toLocaleString('en-US')}
+function zprice(z){return (z.base+OFFICE[S.office])*S.term+Math.max(0,S.visas)*z.visa}
+function mlprice(){return ML.em[S.em]+ML.form[S.form]+ML.office[S.moffice]+S.mvisas*ML.visa+(S.mvisas?ML.est:0)+ML.svc}
+function pkg(){ if(S.route==='fz'&&S.zone){var z=ZONES.filter(function(x){return x.id===S.zone})[0];return {name:z.n+' licence',sub:S.term+'-year · '+S.visas+' visa'+(S.visas===1?'':'s')+' · '+S.office,p:zprice(z)}}
+  if(S.route==='ml'&&S.step>=2){return {name:'Mainland '+S.form+' — '+S.em,sub:S.mvisas+' visas · '+S.moffice+' office',p:mlprice()}} return null}
+function totals(){var p=pkg(),sub=p?p.p:0,lines=[];if(p){lines.push([p.name,p.p,p.sub]);ADDONS.forEach(function(a){if(S.add[a.id]&&S.step>=3){sub+=a.p;lines.push([a.n,a.p])}})}var vat=sub*0.05;return {lines:lines,sub:sub,vat:vat,total:sub+vat}}
+
+function renderZones(){var list=ZONES.slice().sort(function(a,b){return S.sort==='fast'?a.days-b.days:zprice(a)-zprice(b)});
+  $('#zones').innerHTML=list.map(function(z){return '<div class="zone'+(S.zone===z.id?' sel':'')+'"><span class="zlogo">'+z.lg+'</span><div class="zinfo"><b>'+z.n+'</b><div class="meta"><span>'+z.em+'</span><span>~'+z.days+' working days</span>'+(z.best?'<span class="best">'+z.best+'</span>':'')+'</div></div><div class="zprice"><strong>'+fmt(zprice(z))+'</strong><small>+ VAT · '+S.term+' yr</small></div><button class="pick" data-zone="'+z.id+'">'+(S.zone===z.id?'Selected':'Select')+'</button></div>'}).join('')}
+function renderAddons(){$('#addons').innerHTML=ADDONS.map(function(a){var on=!!S.add[a.id];return '<button class="addon'+(on?' on':'')+'" data-add="'+a.id+'"><span class="box">'+(on?'✓':'')+'</span><span><b>'+a.n+(a.rec?'<span class="rec">POPULAR</span>':'')+'</b><small>'+a.d+'</small></span><em>'+fmt(a.p)+'</em></button>'}).join('')}
+function renderSum(){var t=totals();var h='';if(!t.lines.length){h='<p class="empty">'+(S.route?'Choose your package to see the price.':'Choose a route to start.')+'</p>'}else{t.lines.forEach(function(l){h+='<div class="sline"><span>'+l[0]+'</span><b>'+fmt(l[1])+'</b></div>'+(l[2]?'<div class="sline sub"><span>'+l[2]+'</span></div>':'')});h+='<div class="sline"><span>VAT 5%</span><b>'+fmt(t.vat)+'</b></div>'}
+  $('#sumLines').innerHTML=h;$('#sumTotal').textContent=fmt(t.total);$('#mbarTotal').textContent=fmt(t.total);
+  if(S.route==='ml'&&S.step===2)$('#mlTotal').textContent=fmt(mlprice()*1.05)}
+function canNext(){if(S.step===1)return !!S.route&&S.route!=='os';if(S.step===2)return S.route==='fz'?!!S.zone:S.route==='ml';if(S.step===3)return true;if(S.step===4)return S.signed&&$('#agree').checked;return false}
+function render(){
+  $$('.body').forEach(function(b){var st=+b.getAttribute('data-step'),f=b.getAttribute('data-for');b.classList.toggle('hide',!(st===S.step&&(!f||f===S.route)))});
+  $$('.step').forEach(function(b){var n=+b.getAttribute('data-go');b.classList.toggle('on',n===S.step);b.classList.toggle('done',n<S.step);b.disabled=n>S.step||S.step===5});
+  $$('.route').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-route')===S.route)});
+  var foot=$('#bfoot');foot.classList.toggle('hide',S.step===5||(S.step===2&&S.route==='os'));
+  $('#backBtn').classList.toggle('hide',S.step===1);
+  var nb=$('#nextBtn'),t=totals();
+  nb.textContent=S.step===4?'Pay '+fmt(t.total):S.step===3?'Review order':'Continue';
+  nb.disabled=!canNext();
+  $('#note').textContent=S.step<5?'Step '+S.step+' of 4':'';
+  $('#mbarBtn').textContent=nb.textContent;$('#mbarBtn').disabled=nb.disabled;
+  $('#mbarLbl').textContent=S.step===5?'Paid':'Your order · step '+Math.min(S.step,4)+' of 4';
+  document.querySelector('.mbar').classList.toggle('hide',S.step===5||(S.step===2&&S.route==='os'));
+  if(S.step===2&&S.route==='fz')renderZones();
+  if(S.step===3)renderAddons();
+  if(S.step===4){var p=pkg();$('#revPkg').innerHTML=p?'<b>'+p.name+'</b><br>'+p.sub:'—';var ad=ADDONS.filter(function(a){return S.add[a.id]}).map(function(a){return a.n});$('#revAdd').textContent=ad.length?ad.join(', '):'None';
+    $('#gate').classList.toggle('hide',S.signed);$('#me').classList.toggle('hide',!S.signed);$('#payBox').classList.toggle('hide',!S.signed)}
+  renderSum();
+}
+function go(n){S.step=n;render();var b=$('#builder');if(b.getBoundingClientRect().top<0)b.scrollIntoView({behavior:'smooth',block:'start'})}
+function next(){if(!canNext())return;if(S.step===4){go(5);return}go(S.step+1)}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,a');if(!t)return;
+  if(t.matches('[data-route]')){S.route=t.getAttribute('data-route');S.zone=null;render();if(S.route==='os')go(2);return}
+  if(t.matches('.step[data-go]')||t.matches('.rcard a[data-go]')){e.preventDefault();var n=+t.getAttribute('data-go');if(n<=S.step)go(n);return}
+  if(t.id==='nextBtn'||t.id==='mbarBtn'||t.matches('[data-next]')){next();return}
+  if(t.id==='backBtn'||t.matches('[data-back]')){go(Math.max(1,S.step-1));return}
+  if(t.matches('[data-zone]')){S.zone=t.getAttribute('data-zone');render();return}
+  if(t.matches('[data-sort]')){S.sort=t.getAttribute('data-sort');$$('[data-sort]').forEach(function(x){x.classList.toggle('on',x===t)});render();return}
+  if(t.matches('[data-add]')){var id=t.getAttribute('data-add');S.add[id]=!S.add[id];render();return}
+  if(t.matches('[data-visa]')){S.visas=Math.max(0,Math.min(6,S.visas+(+t.getAttribute('data-visa'))));$('#visaN').textContent=S.visas;render();return}
+  if(t.matches('[data-mvisa]')){S.mvisas=Math.max(0,Math.min(10,S.mvisas+(+t.getAttribute('data-mvisa'))));$('#mvisaN').textContent=S.mvisas;render();return}
+  if(t.parentNode&&t.parentNode.matches&&t.parentNode.matches('[data-chips]')){var k=t.parentNode.getAttribute('data-chips'),v=t.getAttribute('data-v');S[k]=(k==='term')?+v:v;$$('button',t.parentNode).forEach(function(x){x.classList.toggle('on',x===t)});render();return}
+  if(t.matches('[data-signin]')){S.signed=true;render();return}
+  if(t.matches('[data-email]')){t.textContent='Quote sent ✓';return}
+  if(t.matches('[data-book]')){$('#osDone').classList.remove('hide');return}
+  if(t.matches('[data-finder]')){$('#finder').classList.add('open');return}
+  if(t.matches('[data-fclose]')){$('#finder').classList.remove('open');return}
+  if(t.parentNode&&t.parentNode.matches&&t.parentNode.matches('[data-f]')){$$('button',t.parentNode).forEach(function(x){x.classList.toggle('on',x===t)});finder();return}
+  if(t.id==='fgo'){$('#finder').classList.remove('open');S.route=t.getAttribute('data-r');S.zone=null;go(2);return}
+});
+$('#agree').addEventListener('change',render);
+function finder(){var g=function(k){var o=$('[data-f="'+k+'"] .on');return o?o.getAttribute('data-v'):null};var c=g('cust'),s=g('shop'),h=g('hold');
+  if(!c||!s||!h)return;var r,txt;
+  if(h==='y'){r='os';txt='<b>Offshore / Holding</b> suits holding assets or shares. A specialist will advise you.'}
+  else if(c==='uae'||s==='y'){r='ml';txt='<b>Mainland company</b> — you can trade anywhere in the UAE, including with government, and have a shop or warehouse.'}
+  else{r='fz';txt='<b>Free zone company</b> — best for international, online and service businesses. You can buy it online now.'}
+  $('#fres').innerHTML=txt;$('#fres').classList.add('show');var b=$('#fgo');b.setAttribute('data-r',r);b.classList.remove('hide')}
+render();
+</script>
+</body>
+</html>
