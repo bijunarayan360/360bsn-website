@@ -614,6 +614,14 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .r:has(.tabbar) .ft-bot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 </style>
+<style id="marquee-css">
+/* Popular solutions: continuous rotation to the left */
+.r #shop{overflow:clip}
+.r #shop .shop{display:flex!important;gap:14px!important;width:max-content;margin:0!important;padding:4px 0 10px!important;overflow:visible!important;scroll-snap-type:none!important;will-change:transform}
+.r #shop .shop>div{flex:0 0 330px!important;width:330px;scroll-snap-align:none!important}
+@container page (max-width: 760px){.r #shop .shop>div{flex-basis:270px!important;width:270px}}
+@media (prefers-reduced-motion: reduce){.r #shop{overflow:visible}.r #shop .shop{width:auto;overflow-x:auto!important}}
+</style>
 <style id="cursor-css">
 /* 360 mouse pointer (desktop only) */
 @media (pointer: fine){
@@ -4801,6 +4809,53 @@ DC.page('confirmation', Component);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+</script>
+<script id="marquee-js">
+/* Popular solutions keep rotating slowly to the left; pause while the visitor hovers or touches. */
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 32;                      // pixels per second
+  var off = 0, last = 0, hold = false, holdT = null, track = null;
+  function originals(t) { return Array.prototype.filter.call(t.children, function (c) { return !c.classList.contains('mq-clone'); }); }
+  function ensure(t) {
+    var o = originals(t); if (!o.length) return 0;
+    if (!t.querySelector('.mq-clone')) {
+      o.forEach(function (c) {
+        var k = c.cloneNode(true); k.classList.add('mq-clone'); k.setAttribute('aria-hidden', 'true');
+        k.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = -1; });
+        t.appendChild(k);
+      });
+    }
+    var gap = parseFloat(getComputedStyle(t).columnGap) || 14;
+    var first = o[0], firstClone = t.querySelector('.mq-clone');
+    return firstClone.offsetLeft - first.offsetLeft || (o.length * (first.offsetWidth + gap));
+  }
+  function pause() { hold = true; clearTimeout(holdT); }
+  function resume(ms) { clearTimeout(holdT); holdT = setTimeout(function () { hold = false; }, ms || 0); }
+  function frame(ts) {
+    var t = document.querySelector('#app #shop .shop');
+    if (t !== track) {
+      track = t; off = 0;
+      if (t) {
+        t.addEventListener('mouseenter', pause); t.addEventListener('mouseleave', function () { resume(300); });
+        t.addEventListener('touchstart', pause, { passive: true }); t.addEventListener('touchend', function () { resume(2500); });
+        t.addEventListener('focusin', pause); t.addEventListener('focusout', function () { resume(1000); });
+      }
+    }
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    if (t) {
+      var w = ensure(t);
+      if (w > 0) {
+        if (!hold) off += SPEED * dt;
+        if (off >= w) off -= w;
+        t.style.transform = 'translate3d(' + (-off).toFixed(2) + 'px,0,0)';
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
