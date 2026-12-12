@@ -432,12 +432,17 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .cn-filter::-webkit-scrollbar{display:none}
 .cn-filter button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid #DDF2F6;background:#FFFFFF;color:#374B4F;cursor:pointer}
 .cn-filter button.on{background:#0F6475;border-color:#0F6475;color:#FFFFFF}
-.cn-list{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px 20px 8px;padding:0;overscroll-behavior-x:contain;border-radius:22px}
-.cn-list::-webkit-scrollbar{display:none}
+.cn-list{position:relative;display:grid;margin:14px 20px 8px;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 @media (max-width:760px){.cn-list{margin:12px 14px 8px}.cn-filter{padding:12px 14px 4px}}
-.cn-card{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;border-radius:22px;background:#FFFFFF;border:1px solid #E4F4F8;box-shadow:0 18px 36px -30px rgba(15,100,117,.55);overflow:hidden;animation:ai-in .3s ease both}
-
-.cn-card.hl{border-color:#6BE3FB;box-shadow:0 0 0 3px rgba(107,227,251,.22)}
+.cn-card{grid-area:1/1;display:flex;flex-direction:column;border-radius:22px;background:#FFFFFF;border:1px solid #E4F4F8;overflow:hidden;backface-visibility:hidden;transform-origin:50% 50%;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(100%) rotateY(-38deg) scale(.86);transition:transform 1.3s cubic-bezier(.45,.05,.2,1),opacity 1.3s cubic-bezier(.45,.05,.2,1)}
+.cn-card.cur{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.cn-card.out-left{opacity:0;visibility:visible;transform:translateX(-100%) rotateY(38deg) scale(.86)}
+.cn-card.out-right{opacity:0;visibility:visible;transform:translateX(100%) rotateY(-38deg) scale(.86)}
+.cn-card.in-right{transition:none;visibility:visible;transform:translateX(100%) rotateY(-38deg) scale(.86)}
+.cn-card.in-left{transition:none;visibility:visible;transform:translateX(-100%) rotateY(38deg) scale(.86)}
+.cn-card.hl{border-color:#6BE3FB}
+.cn-next{position:absolute;z-index:3;right:12px;top:calc((100% - 0px) * 0 + 34%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#152023;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.cn-next:hover{background:#FFFFFF;color:#0F6475}
 .cn-ph{position:relative;aspect-ratio:4/3.6;background:#EEF9FC}
 .cn-card{box-shadow:none!important}
 .cn-ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -452,7 +457,7 @@ a{color:#152023;text-decoration:none}a:hover{color:#1E93AA}
 .cn-st i{--f:0%;width:15px;height:15px;display:block;background:linear-gradient(90deg,#F5A623 var(--f),#DDEBEE var(--f));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
 .cn-stars small{font-size:11.5px;color:#556468;font-weight:500;white-space:nowrap}
 .cn-acts a{white-space:nowrap}.cn-acts a.wa{font-size:12.5px;gap:5px}
-.cn-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 20px 16px;flex-shrink:0}
+.cn-nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 20px 18px;flex-shrink:0}
 .cn-arr{width:34px;height:34px;border-radius:50%;border:1px solid #DDF2F6;background:#FFFFFF;color:#0F6475;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .cn-arr:hover{border-color:#6BE3FB}
 .cn-dots{display:flex;gap:6px}
@@ -4473,6 +4478,7 @@ DC.page('confirmation', Component);
   var ICON = {
     wa: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"></path></svg>',
     call: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"></path></svg>',
+    vid: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg>',
     cal: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>',
     x: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>'
   };
@@ -4482,7 +4488,7 @@ DC.page('confirmation', Component);
     scrim = el('div'); scrim.id = 'cn-scrim'; scrim.addEventListener('click', close);
     panel = el('div'); panel.id = 'cn-panel';
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'cn-title');
-    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p>Choose a specialist — talk on WhatsApp, call, or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list" tabindex="0" aria-label="Consultants"></div><div class="cn-nav"><button type="button" class="cn-arr" data-cn-prev aria-label="Previous consultant"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><div class="cn-dots"></div><button type="button" class="cn-arr" data-cn-next aria-label="Next consultant"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>';
+    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p>Choose a specialist — meet online or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list" aria-label="Consultants" aria-roledescription="carousel"><button type="button" class="cn-next" data-cn-next aria-label="Next consultant"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div><div class="cn-nav"><div class="cn-dots"></div></div>';
     document.body.appendChild(scrim); document.body.appendChild(panel);
     list = panel.querySelector('.cn-list'); filt = panel.querySelector('.cn-filter');
     FILTERS.forEach(function (f) {
@@ -4491,14 +4497,14 @@ DC.page('confirmation', Component);
       filt.appendChild(b);
     });
     panel.querySelector('[data-cn-close]').addEventListener('click', close);
-    panel.querySelector('[data-cn-prev]').addEventListener('click', function () { hold(); go(index() - 1); });
-    panel.querySelector('[data-cn-next]').addEventListener('click', function () { hold(); go(index() + 1); });
-    list.addEventListener('click', function (e) { if (e.target.closest('.clone')) { e.preventDefault(); list.scrollLeft = 0; dots(); } });
-    ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(function (ev) { list.addEventListener(ev, hold, { passive: true }); });
+    panel.querySelector('[data-cn-next]').addEventListener('click', function () { hold(); show(cur + 1, 1); });
     list.addEventListener('mouseenter', function () { paused = true; clearTimeout(idle); });
     list.addEventListener('mouseleave', function () { hold(); });
-    var st; list.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(dots, 60); }, { passive: true });
-    window.addEventListener('resize', function () { if (panel.classList.contains('open')) dots(); });
+    list.addEventListener('focusin', hold);
+    var sx = null;
+    list.addEventListener('pointerdown', function (e) { sx = e.clientX; hold(); });
+    list.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (dx < -40) show(cur + 1, 1); else if (dx > 40) show(cur - 1, -1); });
+    list.addEventListener('pointercancel', function () { sx = null; });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   /* star rating: set rating (e.g. 4.9) and reviews (e.g. 120) in TEAM above with real figures */
@@ -4515,43 +4521,65 @@ DC.page('confirmation', Component);
     wrap.setAttribute('aria-label', typeof m.rating === 'number' ? 'Rated ' + m.rating.toFixed(1) + ' out of 5' : 'Rating to be added');
     return wrap;
   }
-  var timer = null, idle = null, paused = false, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null, idle = null, paused = false, cur = 0, busy = false, reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR = 1300;
   function cards() { return list ? list.querySelectorAll('.cn-card') : []; }
-  function real() { return list ? list.querySelectorAll('.cn-card:not(.clone)').length : 0; }
-  function step() { return list.clientWidth; }
-  function index() { return Math.round(list.scrollLeft / Math.max(1, step())); }
-  var snapBack = null;
-  function go(i) {
-    var n = real(); if (n < 2) return;
-    clearTimeout(snapBack);
-    if (i < 0) { list.scrollLeft = n * step(); i = n - 1; }       // from first, step back through the clone
-    if (i > n) i = n;
-    list.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
-    if (i === n) snapBack = setTimeout(function () { list.scrollLeft = 0; dots(); }, 650);   // clone reached: jump to the real first card
+  /* revolving: the current consultant turns away to the left while the next one turns in from the right */
+  function show(i, dir) {
+    var c = cards(), n = c.length; if (n < 2 || busy) return;
+    i = (i % n + n) % n; if (i === cur) return;
+    dir = dir || 1;
+    var oldC = c[cur], newC = c[i];
+    if (reduce) { oldC.className = 'cn-card'; newC.className = 'cn-card cur'; cur = i; dots(); return; }
+    busy = true;
+    newC.className = 'cn-card ' + (dir > 0 ? 'in-right' : 'in-left');
+    void newC.offsetWidth;
+    newC.className = 'cn-card cur';
+    oldC.className = 'cn-card ' + (dir > 0 ? 'out-left' : 'out-right');
+    cur = i; dots();
+    setTimeout(function () { oldC.className = 'cn-card'; busy = false; }, DUR);
   }
   function dots() {
     var d = panel.querySelector('.cn-dots'); if (!d) return;
-    var n = real(), cur = index() % Math.max(1, n);
+    var n = cards().length;
     if (d.children.length !== n) {
       d.innerHTML = '';
-      for (var i = 0; i < n; i++) (function (k) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show consultant ' + (k + 1)); b.addEventListener('click', function () { hold(); go(k); }); d.appendChild(b); })(i);
+      for (var k = 0; k < n; k++) (function (k) { var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show consultant ' + (k + 1)); b.addEventListener('click', function () { hold(); show(k, k > cur ? 1 : -1); }); d.appendChild(b); })(k);
     }
-    Array.prototype.forEach.call(d.children, function (b, i) { b.classList.toggle('on', i === cur); });
-    panel.querySelector('.cn-nav').style.display = n > 1 ? '' : 'none';
+    Array.prototype.forEach.call(d.children, function (b, k) { b.classList.toggle('on', k === cur); });
+    var show2 = n > 1 ? '' : 'none';
+    panel.querySelector('.cn-dots').style.display = show2;
+    panel.querySelector('[data-cn-next]').style.display = show2;
   }
   function auto() {
     clearInterval(timer);
     if (reduce) return;
-    timer = setInterval(function () { if (!paused && panel.classList.contains('open')) go(index() + 1); }, 3500);
+    timer = setInterval(function () { if (!paused && panel.classList.contains('open')) show(cur + 1, 1); }, 4200);
   }
-  function hold() { paused = true; clearTimeout(idle); idle = setTimeout(function () { paused = false; }, 5000); }
+  function hold() { paused = true; clearTimeout(idle); idle = setTimeout(function () { paused = false; }, 6000); }
+  function meeting(m, online) {
+    close();
+    if (window.Ask360 && window.Ask360.go) window.Ask360.go(m.book[0], m.book[1]); else location.hash = m.book[0];
+    if (online) setTimeout(function () {
+      var root = document.getElementById(m.book[1]) || document;
+      var sel = Array.prototype.filter.call(root.querySelectorAll('select'), function (x) { return /video call/i.test(x.textContent); })[0];
+      if (sel) { Array.prototype.forEach.call(sel.options, function (o) { if (/video call/i.test(o.text)) sel.value = o.value; }); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      var note = root.querySelector('textarea');
+      if (note && !note.value) note.value = 'I would like an online meeting with your ' + m.role + ' specialist.';
+    }, 450);
+  }
   function render() {
     Array.prototype.forEach.call(filt.children, function (b) { var on = b.dataset.k === current; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    list.innerHTML = '';
-    TEAM.filter(function (m) { return current === 'all' || m.key === current; }).forEach(function (m) {
-      var card = el('div', 'cn-card' + (m.key === highlight ? ' hl' : ''));
+    list.querySelectorAll('.cn-card').forEach(function (x) { x.remove(); });
+    var arr = TEAM.filter(function (m) { return current === 'all' || m.key === current; });
+    cur = 0; busy = false;
+    arr.forEach(function (m, k) {
+      if (m.key === highlight) cur = k;
+    });
+    arr.forEach(function (m, k) {
+      var card = el('div', 'cn-card' + (k === cur ? ' cur' : ''));
       var ph = el('div', 'cn-ph'), img = el('img');
-      img.src = avatar(m); img.alt = m.name + ', ' + m.role; img.loading = 'lazy'; ph.appendChild(img);
+      img.src = avatar(m); img.alt = m.name + ', ' + m.role; img.draggable = false; ph.appendChild(img);
       ph.appendChild(el('span', 'cn-badge', 'Available now'));
       card.appendChild(ph);
       var body = el('div', 'cn-body');
@@ -4559,30 +4587,24 @@ DC.page('confirmation', Component);
       body.appendChild(nm); body.appendChild(stars(m));
       var tg = el('div', 'cn-tags'); m.tags.forEach(function (t) { tg.appendChild(el('span', null, t)); }); body.appendChild(tg);
       var ac = el('div', 'cn-acts');
-      var wa = el('a', 'wa'); wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent('Hi 360, I would like to consult your ' + m.role + ' specialist.'); wa.target = '_blank'; wa.rel = 'noopener'; wa.innerHTML = ICON.wa + 'Consult now';
-      var call = el('a', 'ic'); call.href = 'tel:+' + PHONE; call.setAttribute('aria-label', 'Call'); call.innerHTML = ICON.call;
+      var om = el('a', 'wa'); om.href = '#' + m.book[0]; om.innerHTML = ICON.vid + 'Online meeting';
+      om.addEventListener('click', function (e) { e.preventDefault(); meeting(m, true); });
       var bk = el('a'); bk.href = '#' + m.book[0]; bk.innerHTML = ICON.cal + 'Book';
-      bk.addEventListener('click', function (e) { e.preventDefault(); close(); if (window.Ask360 && window.Ask360.go) window.Ask360.go(m.book[0], m.book[1]); else location.hash = m.book[0]; });
-      ac.appendChild(wa); ac.appendChild(call); ac.appendChild(bk); body.appendChild(ac);
+      bk.addEventListener('click', function (e) { e.preventDefault(); meeting(m, false); });
+      ac.appendChild(om); ac.appendChild(bk); body.appendChild(ac);
       card.appendChild(body);
-      list.appendChild(card);
+      list.insertBefore(card, list.querySelector('.cn-next'));
     });
-    var first = list.querySelector('.cn-card');
-    if (first && real() > 1) { var cl = first.cloneNode(true); cl.classList.add('clone'); cl.classList.remove('hl'); cl.setAttribute('aria-hidden', 'true'); cl.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = -1; }); list.appendChild(cl); }
-    list.scrollLeft = 0;
-    setTimeout(dots, 30);
+    setTimeout(dots, 10);
   }
   function open(key) {
     build(); hideToast(true);
     highlight = key && key !== 'all' ? key : ''; current = 'all';
     render(); panel.classList.add('open'); scrim.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
-    paused = false; auto();
-    setTimeout(function () {
-      var h = list.querySelector('.hl');
-      if (h) { hold(); go(Array.prototype.indexOf.call(cards(), h)); }
-      var c = panel.querySelector('[data-cn-close]'); if (c) c.focus();
-    }, 60);
+    paused = !!highlight; if (highlight) hold();
+    auto();
+    setTimeout(function () { var c = panel.querySelector('[data-cn-close]'); if (c) c.focus(); }, 60);
   }
   function close() { if (!panel) return; clearInterval(timer); panel.classList.remove('open'); scrim.classList.remove('open'); document.documentElement.style.overflow = ''; }
   window.Consult360 = { open: open, close: close };
