@@ -2,7 +2,7 @@
 
 HTML preview of the new 360 Business Solutions website.
 
-- `index.html` — main site (Ocean Teal)
-- `royal-blue.html` — same site in Royal Blue
+- `index.html` — main site (Royal Blue)
+- `ocean-teal.html` — same site in Ocean Teal
 
-Open either file in a browser. Includes 360 AI chat (scripted preview), Consult now pop-up, menu drawer and scroll motion.
+Open either file in a browser.
