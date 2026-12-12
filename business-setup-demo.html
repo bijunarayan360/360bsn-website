@@ -714,6 +714,12 @@ function finder(){var g=function(k){var o=$('[data-f="'+k+'"] .on');return o?o.g
   else if(c==='uae'||s==='y'){r='ml';txt='<b>Mainland company</b> — you can trade anywhere in the UAE, including with government, and have a shop or warehouse.'}
   else{r='fz';txt='<b>Free zone company</b> — best for international, online and service businesses. You can buy it online now.'}
   $('#fres').innerHTML=txt;$('#fres').classList.add('show');var b=$('#fgo');b.setAttribute('data-r',r);b.classList.remove('hide')}
+(function(){try{var q=new URLSearchParams(location.search),r=q.get('route'),z=q.get('zone'),v=q.get('visas'),a=q.get('act'),st=q.get('stype');
+  if(z&&ZONES.some(function(x){return x.id===z})){S.route='fz';S.zone=z}else if(r&&/^(fz|ml|os)$/.test(r))S.route=r;
+  if(v!=null&&!isNaN(+v))S.visas=Math.max(0,Math.min(4,+v));if(a&&/^(Services|Trading|E-commerce)$/.test(a))S.act=a;
+  if(st&&STRUCT.some(function(x){return x[0]===st})){S.route='os';S.stype=st}
+  if(S.route){S.step=2;$('#visaN').textContent=S.visas;$$('[data-chips=act] button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===S.act)});$$('.route').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-route')===S.route)})}
+  if(q.get('view')==='compare')setTimeout(function(){$('#compare').scrollIntoView()},300);}catch(e){}})();
 render();
 </script>
 </body>
