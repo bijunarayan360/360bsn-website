@@ -428,9 +428,9 @@ a{color:#151923;text-decoration:none}a:hover{color:#1A46AE}
 .r .hero-ic{display:none!important}
 }
 
-.cn-filter{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 20px 4px}
+.cn-filter{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 2px}
 .cn-filter::-webkit-scrollbar{display:none}
-.cn-filter button{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid #DCE4F7;background:#FFFFFF;color:#363E50;cursor:pointer}
+.cn-filter button{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:500;line-height:1.2;padding:6px 10px;border-radius:999px;border:1px solid #DCE4F7;background:#FFFFFF;color:#363E50;cursor:pointer}
 .cn-filter button.on{background:#0C2C78;border-color:#0C2C78;color:#FFFFFF}
 .cn-list{position:relative;display:grid;margin:14px 20px 8px;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 @media (max-width:760px){.cn-list{margin:12px 14px 8px}.cn-filter{padding:12px 14px 4px}}
@@ -445,7 +445,7 @@ a{color:#151923;text-decoration:none}a:hover{color:#1A46AE}
 .cn-next:hover{background:#FFFFFF;color:#0C2C78}
 .cn-ph{position:relative;aspect-ratio:4/3.6;background:#EEF2FC}
 .cn-card{box-shadow:none!important}
-.cn-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cn-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .cn-badge{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11px;font-weight:600;color:#151923;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
 .cn-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#22A55B;box-shadow:0 0 0 3px rgba(34,165,91,.18)}
 .cn-body{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
@@ -521,6 +521,9 @@ a{color:#151923;text-decoration:none}a:hover{color:#1A46AE}
 .r .sol-hl .sol-top b{font-size:18px}
 .r .sol-hl .sol-top small{display:none}
 }
+.cn-ph{aspect-ratio:auto!important;height:clamp(170px,calc(100vh - 470px),420px)}
+#cn-panel{overflow-y:auto!important;overscroll-behavior:contain}
+@media (max-width:760px){.cn-ph{height:clamp(160px,calc(90vh - 500px),380px)}.cn-filter button{font-size:11px;padding:5px 9px}.cn-head b{font-size:18px}.cn-head{padding:14px 14px 10px 18px}}
 </style>
 <style id="v2-css">
 /* top banner */
@@ -4468,7 +4471,8 @@ DC.page('confirmation', Component);
     { key: 'growth', rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['SEO & ads', 'Video & photo', 'Websites', 'AI'], book: ['digital-marketing', 'book'], photo: '', c1: '#5C8AF6', c2: '#0C2C78' },
     { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO, Legal & Advisory', tags: ['PRO services', 'Business plans', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#709BFF', c2: '#153A90' }
   ];
-  var FILTERS = [['all', 'All specialists'], ['setup', 'Company setup'], ['tax', 'Tax'], ['bank', 'Banking'], ['property', 'Real estate'], ['growth', 'Marketing & tech'], ['advisory', 'PRO & advisory']];
+  var FILTERS = [['all', 'All specialists'], ['setup', 'Company Setup'], ['tax', 'Tax & Accounts'], ['bank', 'Banking & Finance'], ['property', 'Real Estate'], ['marketing', 'Digital Marketing'], ['tech', 'Technology'], ['pro', 'PRO & Legal'], ['adv', 'Advisory']];
+  var FMAP = { marketing: 'growth', tech: 'growth', pro: 'advisory', adv: 'advisory' };
   function avatar(m) {
     if (m.photo) return m.photo;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + m.c1 + '"/><stop offset="1" stop-color="' + m.c2 + '"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="25" r="11" fill="#fff" fill-opacity=".92"/><path d="M11 64c2-14 10-20 21-20s19 6 21 20z" fill="#fff" fill-opacity=".92"/></svg>';
@@ -4571,7 +4575,7 @@ DC.page('confirmation', Component);
   function render() {
     Array.prototype.forEach.call(filt.children, function (b) { var on = b.dataset.k === current; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     list.querySelectorAll('.cn-card').forEach(function (x) { x.remove(); });
-    var arr = TEAM.filter(function (m) { return current === 'all' || m.key === current; });
+    var arr = TEAM.filter(function (m) { return current === 'all' || m.key === (FMAP[current] || current); });
     cur = 0; busy = false;
     arr.forEach(function (m, k) {
       if (m.key === highlight) cur = k;
