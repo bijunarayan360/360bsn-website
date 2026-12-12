@@ -101,6 +101,14 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.4px;marg
 .zprice small{color:var(--muted);font-size:11.5px}
 .pick{min-width:96px;height:40px;border-radius:999px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:600;font-size:13.5px}
 .zone.sel .pick{background:var(--blue);color:#fff}
+.pick.ghost{border-color:var(--line);color:var(--ink2)}
+.q2{font-size:15px!important;color:var(--ink2)}
+.more{margin-top:6px;border:0;background:transparent;padding:0;color:var(--blue);font-size:12.5px;font-weight:600}
+.zinc{grid-column:1/-1;padding:12px 14px;border-radius:14px;background:#F4F6FB}
+.zinc ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.zinc p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.vhint{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.fine{margin:8px 0 0;font-size:11.5px;color:var(--soft);line-height:1.45}
 
 /* add-ons */
 .addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -228,7 +236,8 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
   .step{justify-content:center;padding:14px 8px}
   .step.on::after{left:8px;right:8px}
   .body{padding:18px}
-  .zone{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:'l i i' 'p p b';row-gap:10px}
+  .zone{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:'l i i' 'p p b' 'x x x';row-gap:10px}
+  .zinc{grid-area:x!important}
   .zlogo{grid-area:l}.zinfo{grid-area:i}.zprice{grid-area:p;align-self:center}.pick{grid-area:b}
   #nextBtn{display:none}
   .zlogo{width:44px;height:44px;font-size:11px}
@@ -248,7 +257,7 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="demo-flag"><b>DEMO</b> · Business Setup redesign — sample prices only, replace with the 360 price list</div>
+<div class="demo-flag"><b>DEMO</b> · Business Setup redesign — prices from 360's free zone files (Dec 2026); some packages are being updated</div>
 
 <div class="top">
 <div class="wrap">
@@ -291,15 +300,15 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
             <span class="tag dark">BUY ONLINE</span>
             <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5h6v2M3 13h18"/></svg></span>
             <b>Free Zone Company</b>
-            <p>Compare 7 free zones and pay online. 100% ownership.</p>
-            <span class="from">from <strong>AED 5,750</strong></span>
+            <p>Compare 8 free zones and pay online. 100% ownership.</p>
+            <span class="from">from <strong>AED 4,888</strong></span>
           </button>
           <button class="route" data-route="ml">
             <span class="tag">INSTANT QUOTE</span>
             <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 12h6M9 16h6"/></svg></span>
             <b>Mainland Company</b>
             <p>Trade anywhere in the UAE, incl. government. Price on the spot.</p>
-            <span class="from">from <strong>AED 14,900</strong></span>
+            <span class="from">Dubai LLC from <strong>AED 22,095</strong></span>
           </button>
           <button class="route" data-route="os">
             <span class="tag">EXPERT</span>
@@ -315,36 +324,33 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
       <!-- STEP 2: FREE ZONE -->
       <div class="body hide" data-step="2" data-for="fz">
         <p class="q">Build your free zone package</p>
-        <p class="qs">Tell us what you need — prices update instantly.</p>
+        <p class="qs">Choose your activity and visas — every zone's year-1 price updates instantly.</p>
         <div class="grid2">
           <div class="field"><label>Business activity</label>
             <div class="chips" data-chips="act">
-              <button class="chip on" data-v="Services">Services</button><button class="chip" data-v="Consulting">Consulting</button><button class="chip" data-v="Trading">Trading</button><button class="chip" data-v="E-commerce">E-commerce</button>
-            </div></div>
-          <div class="field"><label>Office</label>
-            <div class="chips" data-chips="office">
-              <button class="chip on" data-v="Flexi desk">Flexi desk</button><button class="chip" data-v="Virtual">Virtual</button><button class="chip" data-v="Private office">Private office</button>
+              <button class="chip on" data-v="Services">Services / Consulting</button><button class="chip" data-v="Trading">General Trading</button><button class="chip" data-v="E-commerce">E-commerce</button>
             </div></div>
           <div class="field"><span class="flab">Visas needed</span>
-            <div class="stepper"><button data-visa="-1" aria-label="Fewer visas">−</button><span id="visaN">1</span><button data-visa="1" aria-label="More visas">+</button></div></div>
-          <div class="field"><span class="flab">Licence term</span>
-            <div class="chips" data-chips="term"><button class="chip on" data-v="1">1 year</button><button class="chip" data-v="2">2 years</button><button class="chip" data-v="3">3 years</button></div></div>
+            <div class="stepper"><button data-visa="-1" aria-label="Fewer visas">−</button><span id="visaN">1</span><button data-visa="1" aria-label="More visas">+</button></div>
+            <small class="vhint" id="vhint">Up to 4 visas online. Need more? Talk to an expert.</small></div>
         </div>
         <div class="divider"></div>
-        <div class="zbar"><b>Choose your free zone</b><div class="sort"><button class="chip on" data-sort="price">Lowest price</button><button class="chip" data-sort="fast">Fastest</button></div></div>
+        <div class="zbar"><b>Compare free zones <small style="font-weight:400">· year 1, all-in estimate</small></b><div class="sort"><button class="chip on" data-sort="price">Lowest price</button><button class="chip" data-sort="dubai">Dubai first</button></div></div>
         <div class="zones" id="zones"></div>
       </div>
 
       <!-- STEP 2: MAINLAND -->
       <div class="body hide" data-step="2" data-for="ml">
         <p class="q">Your mainland quote</p>
-        <p class="qs">Choose your options — the price updates on the spot.</p>
+        <p class="qs">Dubai LLC (DET) — the price updates on the spot. Other emirates are quoted by our team.</p>
         <div class="grid2">
           <div class="field"><label>Emirate</label><div class="chips" data-chips="em"><button class="chip on" data-v="Dubai">Dubai</button><button class="chip" data-v="Sharjah">Sharjah</button><button class="chip" data-v="Abu Dhabi">Abu Dhabi</button></div></div>
-          <div class="field"><label>Legal form</label><div class="chips" data-chips="form"><button class="chip on" data-v="LLC">LLC</button><button class="chip" data-v="Sole establishment">Sole establishment</button><button class="chip" data-v="Branch">Branch</button></div></div>
-          <div class="field"><label>Office</label><div class="chips" data-chips="moffice"><button class="chip on" data-v="Virtual">Virtual</button><button class="chip" data-v="Flexi desk">Flexi desk</button><button class="chip" data-v="Office">Office</button></div></div>
-          <div class="field"><span class="flab">Visas needed</span><div class="stepper"><button data-mvisa="-1" aria-label="Fewer visas">−</button><span id="mvisaN">2</span><button data-mvisa="1" aria-label="More visas">+</button></div></div>
+          <div class="field"><label>Where are you now?</label><div class="chips" data-chips="loc"><button class="chip on" data-v="out">Outside the UAE</button><button class="chip" data-v="in">Inside the UAE</button></div></div>
+          <div class="field"><span class="flab">Partner / investor visas</span><div class="stepper"><button data-pv="-1" aria-label="Fewer partner visas">−</button><span id="pvN">1</span><button data-pv="1" aria-label="More partner visas">+</button></div></div>
+          <div class="field"><span class="flab">Employee visas</span><div class="stepper"><button data-ev="-1" aria-label="Fewer employee visas">−</button><span id="evN">0</span><button data-ev="1" aria-label="More employee visas">+</button></div></div>
+          <div class="field"><label>Trade name</label><div class="chips" data-chips="tn"><button class="chip on" data-v="local">Arabic / local</button><button class="chip" data-v="foreign">Foreign name (+AED 2,000)</button></div></div>
         </div>
+        <p class="qs hide" id="mlOther" style="margin-top:14px;color:var(--blue);font-weight:600">Sharjah and Abu Dhabi mainland are quoted by a specialist — tap "Email me this quote" and we'll send it today.</p>
         <div class="quote">
           <div><small>Your instant quote</small><strong id="mlTotal">AED 0</strong><small>Final fees confirmed after trade-name approval</small></div>
           <div class="row"><button class="btn" data-next>Continue to buy</button><button class="btn2" data-email>Email me this quote</button></div>
@@ -440,7 +446,7 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
     </div>
   </section>
   <section class="sec two">
-    <div class="list"><h3>Every free zone package includes</h3><ul><li>Trade licence and registration</li><li>Visa allocation for your selection</li><li>Office: flexi desk, virtual or private</li><li>Your own setup consultant</li><li>Document and approval tracking in your portal</li></ul></div>
+    <div class="list"><h3>Every free zone package includes</h3><ul><li>Trade licence and registration</li><li>Visa processing for your selection: entry permit, medical, Emirates ID</li><li>Office or co-working lease as required by the zone</li><li>Your own setup consultant</li><li>Document and approval tracking in your portal</li></ul></div>
     <div class="list"><h3>Documents you'll need</h3><ul><li>Passport copy of each shareholder</li><li>Passport-size photo</li><li>UAE entry stamp or visa (if in the UAE)</li><li>Three trade-name options</li><li>No-objection letter (only if you're employed in the UAE)</li></ul></div>
   </section>
   <section class="sec">
@@ -472,40 +478,69 @@ details p{margin:8px 0 0;color:var(--muted);font-size:14px}
 </div>
 
 <script>
-/* SAMPLE PRICES for the demo only */
+/* Free zone prices from 360's price files (Dec 2026). Some packages are being updated. */
 var ZONES=[
- {id:'shams',n:'SHAMS',em:'Sharjah',base:5750,visa:3200,days:5,best:'Lowest cost',lg:'SHAMS'},
- {id:'spc',n:'SPC Free Zone',em:'Sharjah',base:6500,visa:3300,days:4,best:'Fast online setup',lg:'SPC'},
- {id:'ajman',n:'Ajman Free Zone',em:'Ajman',base:6900,visa:3300,days:5,best:'',lg:'AFZ'},
- {id:'rakez',n:'RAKEZ',em:'Ras Al Khaimah',base:8500,visa:3500,days:6,best:'Trading & industrial',lg:'RAKEZ'},
- {id:'meydan',n:'Meydan Free Zone',em:'Dubai',base:12500,visa:3700,days:4,best:'Dubai address',lg:'MFZ'},
- {id:'ifza',n:'IFZA',em:'Dubai',base:12900,visa:3700,days:5,best:'Most popular',lg:'IFZA'},
- {id:'dmcc',n:'DMCC',em:'Dubai',base:21000,visa:4000,days:7,best:'Premium',lg:'DMCC'}];
-var OFFICE={'Flexi desk':0,'Virtual':-500,'Private office':9500};
+ {id:'anc',n:'Ajman NuVentures Centre',em:'Ajman',lg:'ANC',best:'',tags:['Up to 10 activities','Unlimited shareholders','Instalments available'],
+  price:function(v,a){return [4888,10800,16200,20700,25200][v]},
+  inc:['Business licence, lease agreement, MOA/AOA','Commercial registry, share & incorporation certificates','Security approval, e-channel, establishment card','Entry permit, status change, medical, residency visa & EID','Bank letter to open your account'],
+  note:'Upfront price (instalment option available at a higher price). Medical insurance extra (~AED 670 per visa).'},
+ {id:'afz',n:'Ajman Free Zone',em:'Ajman',lg:'AFZ',best:'All-inclusive',tags:['Up to 5 activities','Up to 5 shareholders','Co-working office'],
+  price:function(v,a){return (a==='Trading'?[7777,13434,17171,21212,24242]:[5555,13131,17171,21212,24242])[v]},
+  inc:['Business licence & co-working lease','MOA/AOA, commercial registry, incorporation & share certificates','Establishment card, e-channel, investor security approval','Residency visa, medical, EID and status change'],
+  note:'Renews at the same package price. Dubai medical test +AED 100.'},
+ {id:'spc',n:'SPC Free Zone',em:'Sharjah',lg:'SPC',best:'',tags:['Co-working space','E-commerce licence available'],
+  price:function(v,a){var l=a==='E-commerce'?5750:6875;return v?l+640+2280+v*(1600+2530+365+470):l},
+  inc:['Business licence & co-working space','Visa quota, establishment card & e-channel (with visas)','Residence visa & EID, medical test, medical insurance'],
+  note:'Change of status +AED 700 per person if you are in the UAE.'},
+ {id:'meydan',n:'Meydan Free Zone',em:'Dubai',lg:'MFZ',best:'Dubai address',tags:['Unlimited activities from 3 groups','Flexi desk'],
+  price:function(v,a){return 12520+(v?2000+v*1870+4020+(v-1)*3520+v*720:0)},
+  inc:['Business licence','Establishment card (with visas)','Visa allocation per visa','Investor & employee visas, medical & EID'],
+  note:'Optional DED permit to operate in mainland: AED 5,020.'},
+ {id:'ifza',n:'IFZA',em:'Dubai',lg:'IFZA',best:'Most popular',tags:['3 activities included','Flexi desk'],
+  price:function(v,a){return [12900,14900,16900,18900,20900][v]+(v?2000+v*(3750+720)+1000:0)},
+  inc:['Business licence with visa quota','Establishment card (with visas)','Residency visas, medical & EID','Investor visa title'],
+  note:'AED 1,000 per extra activity (up to 7). Status change +AED 1,600 if in the UAE.'},
+ {id:'dmcc',n:'DMCC',em:'Dubai',lg:'DMCC',best:'Premium',tags:['Flexi desk','JLT address','VAT inclusive'],
+  price:function(v,a){if(v>3)return null;if(v===0)return 35484;return 43780+(v-1)*(2973+450+330)},
+  inc:['Company registration, AOA, licence','Establishment card','Flexi desk (up to 3 visas)','2-year residency visa (Jumpstart package)'],
+  note:'0 visas = Basic Biz package. 1 visa = Jumpstart package. 4+ visas need a serviced office and are quoted.'},
+ {id:'shams',n:'SHAMS',em:'Sharjah',lg:'SHAMS',best:'',tags:['Media & creative'],quote:true,price:function(){return null},inc:[],note:''},
+ {id:'rakez',n:'RAKEZ',em:'Ras Al Khaimah',lg:'RAKEZ',best:'',tags:['Trading & industrial'],quote:true,price:function(){return null},inc:[],note:''}];
 var ADDONS=[
  {id:'bank',n:'Business bank account',d:'Bank matched, documents prepared',p:2500,rec:1},
  {id:'vat',n:'VAT registration',d:'FTA registration and TRN',p:1200,rec:1},
  {id:'ct',n:'Corporate Tax registration',d:'Mandatory for every company',p:750},
- {id:'eid',n:'Emirates ID & medical',d:'Typing, medical and biometrics',p:1100},
+ {id:'ins',n:'Medical insurance',d:'Required for each visa holder (per visa)',p:670},
  {id:'books',n:'Bookkeeping — first 3 months',d:'Books, reconciliation and P&L',p:2400},
  {id:'web',n:'Business website',d:'Mobile-ready company website',p:3500}];
-var ML={em:{'Dubai':15000,'Sharjah':11500,'Abu Dhabi':14000},form:{'LLC':0,'Sole establishment':-1500,'Branch':2500},office:{'Virtual':1500,'Flexi desk':4500,'Office':12000},visa:4200,est:1950,svc:3500};
-var S={step:1,route:null,act:'Services',office:'Flexi desk',visas:1,term:1,zone:null,sort:'price',em:'Dubai',form:'LLC',moffice:'Virtual',mvisas:2,add:{bank:true,vat:true},signed:false};
+/* Dubai mainland LLC — from CF - Estimation (DET sheet); includes the 360 service fee */
+var DET={base:761+161+1800+541+168+12700+486+890+2000+200,foreign:2000,partnerOut:2388,partnerIn:3064,emp1Out:4952,emp1In:5628,empNOut:6982,empNIn:7658};
+var S={step:1,route:null,act:'Services',visas:1,zone:null,sort:'price',em:'Dubai',loc:'out',pv:1,ev:0,tn:'local',add:{bank:true,vat:true},signed:false,open:null};
 var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
 function fmt(n){return 'AED '+Math.round(n).toLocaleString('en-US')}
-function zprice(z){return (z.base+OFFICE[S.office])*S.term+Math.max(0,S.visas)*z.visa}
-function mlprice(){return ML.em[S.em]+ML.form[S.form]+ML.office[S.moffice]+S.mvisas*ML.visa+(S.mvisas?ML.est:0)+ML.svc}
-function pkg(){ if(S.route==='fz'&&S.zone){var z=ZONES.filter(function(x){return x.id===S.zone})[0];return {name:z.n+' licence',sub:S.term+'-year · '+S.visas+' visa'+(S.visas===1?'':'s')+' · '+S.office,p:zprice(z)}}
-  if(S.route==='ml'&&S.step>=2){return {name:'Mainland '+S.form+' — '+S.em,sub:S.mvisas+' visas · '+S.moffice+' office',p:mlprice()}} return null}
-function totals(){var p=pkg(),sub=p?p.p:0,lines=[];if(p){lines.push([p.name,p.p,p.sub]);ADDONS.forEach(function(a){if(S.add[a.id]&&S.step>=3){sub+=a.p;lines.push([a.n,a.p])}})}var vat=sub*0.05;return {lines:lines,sub:sub,vat:vat,total:sub+vat}}
+function zprice(z){return z.price(S.visas,S.act)}
+function mlprice(){if(S.em!=='Dubai')return null;var i=S.loc==='in',t=DET.base+(S.tn==='foreign'?DET.foreign:0)+S.pv*(i?DET.partnerIn:DET.partnerOut);for(var k=0;k<S.ev;k++)t+=k===0?(i?DET.emp1In:DET.emp1Out):(i?DET.empNIn:DET.empNOut);return t}
+function pkg(){
+  if(S.route==='fz'&&S.zone){var z=ZONES.filter(function(x){return x.id===S.zone})[0];var zp=zprice(z);if(zp==null)return null;return {name:z.n+' package',sub:'1 year · '+S.visas+' visa'+(S.visas===1?'':'s')+' · '+(S.act==='Services'?'Services / Consulting':S.act==='Trading'?'General Trading':'E-commerce'),p:zp}}
+  if(S.route==='ml'&&S.step>=2&&mlprice()!=null){return {name:'Dubai mainland LLC',sub:S.pv+' partner · '+S.ev+' employee visa'+(S.ev===1?'':'s'),p:mlprice()}} return null}
+function totals(){var p=pkg(),sub=p?p.p:0,svc=0,lines=[];if(p){lines.push([p.name,p.p,p.sub]);ADDONS.forEach(function(a){if(S.add[a.id]&&S.step>=3){var ap=a.id==='ins'?a.p*Math.max(1,S.route==='fz'?S.visas:S.pv+S.ev):a.p;svc+=ap;lines.push([a.n,ap])}})}var vat=svc*0.05;return {lines:lines,sub:sub+svc,vat:vat,total:sub+svc+vat}}
 
-function renderZones(){var list=ZONES.slice().sort(function(a,b){return S.sort==='fast'?a.days-b.days:zprice(a)-zprice(b)});
-  $('#zones').innerHTML=list.map(function(z){return '<div class="zone'+(S.zone===z.id?' sel':'')+'"><span class="zlogo">'+z.lg+'</span><div class="zinfo"><b>'+z.n+'</b><div class="meta"><span>'+z.em+'</span><span>~'+z.days+' working days</span>'+(z.best?'<span class="best">'+z.best+'</span>':'')+'</div></div><div class="zprice"><strong>'+fmt(zprice(z))+'</strong><small>+ VAT · '+S.term+' yr</small></div><button class="pick" data-zone="'+z.id+'">'+(S.zone===z.id?'Selected':'Select')+'</button></div>'}).join('')}
+function renderZones(){
+  var list=ZONES.slice().sort(function(a,b){var pa=zprice(a),pb=zprice(b);if(S.sort==='dubai'){var da=a.em==='Dubai'?0:1,db=b.em==='Dubai'?0:1;if(da!==db)return da-db}if(pa==null&&pb==null)return 0;if(pa==null)return 1;if(pb==null)return -1;return pa-pb});
+  var cheapest=Math.min.apply(null,ZONES.map(zprice).filter(function(x){return x!=null}));
+  $('#zones').innerHTML=list.map(function(z){var p=zprice(z),sel=S.zone===z.id,op=S.open===z.id;
+    var badge=(p!=null&&p===cheapest)?'<span class="best">Lowest for you</span>':(z.best?'<span class="best">'+z.best+'</span>':'');
+    var right=p!=null?'<div class="zprice"><strong>'+fmt(p)+'</strong><small>year 1 · all-in</small></div><button class="pick" data-zone="'+z.id+'">'+(sel?'Selected':'Select')+'</button>'
+      :'<div class="zprice"><strong class="q2">'+(z.quote?'Price updating':'Quote')+'</strong><small>'+(z.quote?'ask our team':'for '+S.visas+' visas')+'</small></div><button class="pick ghost" data-quote="'+z.id+'">Get quote</button>';
+    return '<div class="zone'+(sel?' sel':'')+'"><span class="zlogo">'+z.lg+'</span><div class="zinfo"><b>'+z.n+'</b><div class="meta"><span>'+z.em+'</span>'+badge+z.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+(z.inc.length?'<button class="more" data-open="'+z.id+'">'+(op?'Hide details':"What's included")+'</button>':'')+'</div>'+right+
+      (op?'<div class="zinc"><ul>'+z.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'+(z.note?'<p>'+z.note+'</p>':'')+'</div>':'')+'</div>'}).join('');
+  $('#vhint').textContent=S.visas>=4?'Need more than 4 visas? Talk to an expert — larger packages are quoted.':'Up to 4 visas online. Need more? Talk to an expert.';
+}
 function renderAddons(){$('#addons').innerHTML=ADDONS.map(function(a){var on=!!S.add[a.id];return '<button class="addon'+(on?' on':'')+'" data-add="'+a.id+'"><span class="box">'+(on?'✓':'')+'</span><span><b>'+a.n+(a.rec?'<span class="rec">POPULAR</span>':'')+'</b><small>'+a.d+'</small></span><em>'+fmt(a.p)+'</em></button>'}).join('')}
-function renderSum(){var t=totals();var h='';if(!t.lines.length){h='<p class="empty">'+(S.route?'Choose your package to see the price.':'Choose a route to start.')+'</p>'}else{t.lines.forEach(function(l){h+='<div class="sline"><span>'+l[0]+'</span><b>'+fmt(l[1])+'</b></div>'+(l[2]?'<div class="sline sub"><span>'+l[2]+'</span></div>':'')});h+='<div class="sline"><span>VAT 5%</span><b>'+fmt(t.vat)+'</b></div>'}
+function renderSum(){var t=totals();var h='';if(!t.lines.length){h='<p class="empty">'+(S.route?'Choose your package to see the price.':'Choose a route to start.')+'</p>'}else{t.lines.forEach(function(l){h+='<div class="sline"><span>'+l[0]+'</span><b>'+fmt(l[1])+'</b></div>'+(l[2]?'<div class="sline sub"><span>'+l[2]+'</span></div>':'')});if(t.vat)h+='<div class="sline"><span>VAT 5% on 360 services</span><b>'+fmt(t.vat)+'</b></div>';h+='<p class="fine">Package prices are free zone / government fees as published by the authority. Final fees are confirmed at approval.</p>'}
   $('#sumLines').innerHTML=h;$('#sumTotal').textContent=fmt(t.total);$('#mbarTotal').textContent=fmt(t.total);
-  if(S.route==='ml'&&S.step===2)$('#mlTotal').textContent=fmt(mlprice()*1.05)}
-function canNext(){if(S.step===1)return !!S.route&&S.route!=='os';if(S.step===2)return S.route==='fz'?!!S.zone:S.route==='ml';if(S.step===3)return true;if(S.step===4)return S.signed&&$('#agree').checked;return false}
+  if(S.route==='ml'&&S.step===2){var mp=mlprice();$('#mlTotal').textContent=mp==null?'On request':fmt(mp);$('#mlOther').classList.toggle('hide',mp!=null)}}
+function canNext(){if(S.step===1)return !!S.route&&S.route!=='os';if(S.step===2)return S.route==='fz'?(!!S.zone&&zprice(ZONES.filter(function(x){return x.id===S.zone})[0])!=null):(S.route==='ml'&&mlprice()!=null);if(S.step===3)return true;if(S.step===4)return S.signed&&$('#agree').checked;return false}
 function render(){
   $$('.body').forEach(function(b){var st=+b.getAttribute('data-step'),f=b.getAttribute('data-for');b.classList.toggle('hide',!(st===S.step&&(!f||f===S.route)))});
   $$('.step').forEach(function(b){var n=+b.getAttribute('data-go');b.classList.toggle('on',n===S.step);b.classList.toggle('done',n<S.step);b.disabled=n>S.step||S.step===5});
@@ -536,8 +571,11 @@ document.addEventListener('click',function(e){
   if(t.matches('[data-zone]')){S.zone=t.getAttribute('data-zone');render();return}
   if(t.matches('[data-sort]')){S.sort=t.getAttribute('data-sort');$$('[data-sort]').forEach(function(x){x.classList.toggle('on',x===t)});render();return}
   if(t.matches('[data-add]')){var id=t.getAttribute('data-add');S.add[id]=!S.add[id];render();return}
-  if(t.matches('[data-visa]')){S.visas=Math.max(0,Math.min(6,S.visas+(+t.getAttribute('data-visa'))));$('#visaN').textContent=S.visas;render();return}
-  if(t.matches('[data-mvisa]')){S.mvisas=Math.max(0,Math.min(10,S.mvisas+(+t.getAttribute('data-mvisa'))));$('#mvisaN').textContent=S.mvisas;render();return}
+  if(t.matches('[data-visa]')){S.visas=Math.max(0,Math.min(4,S.visas+(+t.getAttribute('data-visa'))));$('#visaN').textContent=S.visas;render();return}
+  if(t.matches('[data-pv]')){S.pv=Math.max(1,Math.min(5,S.pv+(+t.getAttribute('data-pv'))));$('#pvN').textContent=S.pv;render();return}
+  if(t.matches('[data-ev]')){S.ev=Math.max(0,Math.min(10,S.ev+(+t.getAttribute('data-ev'))));$('#evN').textContent=S.ev;render();return}
+  if(t.matches('[data-open]')){var o=t.getAttribute('data-open');S.open=S.open===o?null:o;renderZones();return}
+  if(t.matches('[data-quote]')){t.textContent='Request sent ✓';t.disabled=true;return}
   if(t.parentNode&&t.parentNode.matches&&t.parentNode.matches('[data-chips]')){var k=t.parentNode.getAttribute('data-chips'),v=t.getAttribute('data-v');S[k]=(k==='term')?+v:v;$$('button',t.parentNode).forEach(function(x){x.classList.toggle('on',x===t)});render();return}
   if(t.matches('[data-signin]')){S.signed=true;render();return}
   if(t.matches('[data-email]')){t.textContent='Quote sent ✓';return}
