@@ -660,6 +660,12 @@ a{color:#151923;text-decoration:none}a:hover{color:#1A46AE}
 .r .bp-cta .acc-btn2{width:auto}
 .r .acc-msg{margin:0;font-size:13px;min-height:0}
 .r .acc-msg.err{color:#B42318}.r .acc-msg.ok{color:#0C2C78;padding:10px 12px;border-radius:12px;background:#EEF2FC}
+.r .acc-inside{margin-top:18px;padding:14px;border-radius:16px;background:#F3F6FE;border:1px solid #E6ECFB}
+.r .acc-inside p{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#626B80}
+.r .acc-inside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.r .acc-inside li{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:#363E50}
+.r .acc-inside svg{flex:0 0 18px;width:18px;height:18px;padding:3px;box-sizing:border-box;border-radius:50%;background:#2150BE;color:#FFFFFF}
+.r .acc-grid{align-items:center}
 .r .acc-alt{display:flex;align-items:center;gap:12px;margin:18px 0;color:#838CA0;font-size:12px}
 .r .acc-alt::before,.r .acc-alt::after{content:"";flex:1;height:1px;background:#E4EAF8}
 .r .acc-foot{margin:16px 0 0;text-align:center;font-size:13px;color:#545A68}
@@ -3054,7 +3060,6 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <span class="acc-eye">Customer portal</span>
 <h1>Customer Login</h1>
 <p>Track your orders and company documents in one place.</p>
-<ul class="acc-perks"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Order and application status</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Invoices, receipts and payment history</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Licence, visa and VAT documents</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Renewal reminders and messages from your consultant</span></li></ul>
 </section>
 <section class="acc-card" aria-label="Sign in">
 <h2>Sign in</h2>
@@ -3066,6 +3071,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <button type="submit" class="acc-btn">Sign in</button>
 <p class="acc-msg" role="status" aria-live="polite"></p>
 </form>
+<div class="acc-inside"><p>Inside your portal</p><ul><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Order status</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Invoices & payments</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Licence, visa & VAT</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Renewal reminders</li></ul></div>
 <div class="acc-alt"><span>or</span></div>
 <button type="button" class="acc-btn2" data-otp><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2"></path></svg>Sign in with mobile OTP</button>
 <p class="acc-foot">Are you a partner? Sign in <a href="#partner-login">here</a></p>
@@ -3109,7 +3115,6 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <span class="acc-eye">Partner portal</span>
 <h1>Partners Login</h1>
 <p>Manage your referrals and client cases with 360.</p>
-<ul class="acc-perks"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Submit and track client referrals</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Case progress for every referral</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Statements and payouts</span></li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Marketing material and service updates</span></li></ul>
 </section>
 <section class="acc-card" aria-label="Sign in">
 <h2>Sign in</h2>
@@ -3121,6 +3126,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <button type="submit" class="acc-btn">Sign in</button>
 <p class="acc-msg" role="status" aria-live="polite"></p>
 </form>
+<div class="acc-inside"><p>Inside your partner portal</p><ul><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Track referrals</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Case progress</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Statements & payouts</li><li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Marketing material</li></ul></div>
 <div class="acc-alt"><span>or</span></div>
 <button type="button" class="acc-btn2" data-otp><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2"></path></svg>Sign in with mobile OTP</button>
 <p class="acc-foot">Not a partner yet? Apply <a href="#become-partner">here</a></p>
