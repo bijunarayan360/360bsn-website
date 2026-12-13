@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2C78">
+<title>360 Customer App — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#151923;--ink2:#363E50;--muted:#5B6275;--soft:#8C93A6;--blue:#2150BE;--deep:#0C2C78;--blue2:#6795FF;--tint:#EEF2FC;--line:#E1E7F5;--bg:#F5F7FC;--ok:#1F8A4C;--okbg:#E6F5EC;--warn:#A45B00;--warnbg:#FFF3E0;--red:#C2372B;--redbg:#FDECEA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 80% 0%,#DCE6FF,transparent 60%),linear-gradient(160deg,#F7F9FF,#E9EFFD);display:flex;align-items:center;justify-content:center;gap:56px;padding:28px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0;letter-spacing:-.3px}
+.side{max-width:360px}
+.side .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue);background:#fff;padding:6px 12px;border-radius:999px}
+.side h1{font-size:40px;line-height:1.05;margin:14px 0 10px}.side h1 span{color:var(--blue)}
+.side p{color:var(--ink2);line-height:1.6;margin:0 0 14px}
+.side ul{padding:0;margin:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+.side li{display:flex;gap:10px;align-items:center}.side li i{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.phone{width:392px;height:820px;border-radius:52px;background:#0B1020;padding:12px;box-shadow:0 50px 90px -40px rgba(12,44,120,.55);position:relative;flex:0 0 auto}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#0B1020;z-index:50}
+.status{height:48px;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-size:13px;font-weight:600}
+.view{flex:1;overflow-y:auto;padding:6px 18px 110px;scrollbar-width:none}.view::-webkit-scrollbar{display:none}
+.tabs{position:absolute;left:12px;right:12px;bottom:14px;height:70px;border-radius:26px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 14px 34px -18px rgba(12,44,120,.45);display:flex;align-items:center;justify-content:space-around;z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--soft);padding:6px 8px;position:relative}
+.tab.on{color:var(--blue)}.tab .dot{position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.hdr .hi small{display:block;color:var(--muted);font-size:12.5px}.hdr .hi b{font-family:Outfit,sans-serif;font-size:22px}
+.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,var(--blue),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.co{border-radius:24px;padding:18px;color:#fff;background:radial-gradient(260px 160px at 100% 0%,rgba(103,149,255,.55),transparent 70%),linear-gradient(140deg,var(--blue),var(--deep))}
+.co small{opacity:.8;font-size:12px}.co h3{font-size:19px;margin:2px 0 10px}
+.co .row{display:flex;gap:8px;flex-wrap:wrap}.co .pill{font-size:11.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.co .pill.w{background:#FFE6B8;color:#6B3D00;font-weight:600}
+.sec{margin-top:20px}.sec h2{font-size:16.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.sec h2 a,.sec h2 button{font-family:Inter;font-size:12.5px;color:var(--blue);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.act{display:flex;gap:12px;align-items:center}
+.ic{flex:0 0 40px;height:40px;border-radius:13px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.ic.w{background:var(--warnbg);color:var(--warn)}.ic.r{background:var(--redbg);color:var(--red)}.ic.g{background:var(--okbg);color:var(--ok)}
+.act .tx{flex:1;min-width:0}.act b{display:block;font-size:14px}.act small{color:var(--muted);font-size:12.5px}
+.cta{padding:8px 13px;border-radius:999px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.cta.g{background:var(--tint);color:var(--deep)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink2)}
+.qa button span{width:52px;height:52px;border-radius:17px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.prog{height:6px;border-radius:6px;background:var(--tint);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:6px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--tint);color:var(--deep);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.w{background:var(--warnbg);color:var(--warn)}.chip.r{background:var(--redbg);color:var(--red)}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:12px;color:var(--soft);font-size:14px}
+.title{font-size:24px;margin:6px 0 14px;font-family:Outfit,sans-serif;font-weight:600}
+.back{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);margin:6px 0 10px}
+.tl{position:relative;padding-left:26px}
+.tl .st{position:relative;padding:0 0 18px}
+.tl .st::before{content:"";position:absolute;left:-19px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.tl .st::after{content:"";position:absolute;left:-14px;top:18px;bottom:-2px;width:2px;background:var(--line)}
+.tl .st:last-child::after{display:none}
+.tl .st.done::before{background:var(--ok);border-color:var(--ok)}.tl .st.now::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px rgba(33,80,190,.15)}
+.tl b{font-size:14px;display:block}.tl small{color:var(--muted);font-size:12.5px}
+.doc{display:flex;gap:12px;align-items:center}
+.doc .fi{flex:0 0 40px;height:48px;border-radius:10px;background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.lock{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ok);background:var(--okbg);padding:9px 12px;border-radius:12px;margin-bottom:12px}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);margin-bottom:12px}
+.sum strong{font-family:Outfit,sans-serif;font-size:24px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 28px;box-shadow:0 -20px 50px -20px rgba(12,44,120,.4);transform:translateY(105%);transition:transform .3s ease;z-index:40}
+.sheet.open{transform:none}.sheet .grab{width:40px;height:5px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+.scrim{position:absolute;inset:0;background:rgba(11,16,32,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}.scrim.on{opacity:1;pointer-events:auto}
+.pm{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.pm button{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:16px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.pm button.on{border-color:var(--blue);background:#F7F9FF}
+.big{width:100%;padding:15px;border-radius:999px;background:linear-gradient(140deg,var(--blue),var(--deep));color:#fff;font-weight:700;font-size:15px}
+.fine{font-size:11.5px;color:var(--soft);text-align:center;margin-top:10px}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row2:last-child{border-bottom:0}
+.tog{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--ok)}.tog.on::after{left:21px}
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 26px;text-align:center}
+.login .logo{font-family:Outfit,sans-serif;font-size:56px;font-weight:700;letter-spacing:-2px}
+.login input{width:100%;padding:15px 16px;border-radius:16px;border:1px solid var(--line);font:inherit;font-size:15px;margin:6px 0;background:#fff}
+.otp{display:flex;gap:8px;justify-content:center;margin:10px 0 16px}.otp span{width:46px;height:54px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.otp span.f{border-color:var(--blue)}
+.fid{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--blue);font-size:14px}
+.chat{display:flex;flex-direction:column;gap:8px}.bub{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45}
+.bub.them{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}.bub.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.toast{position:absolute;left:50%;top:62px;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;transition:.3s;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){
+  body{padding:0;display:block;background:var(--bg)}
+  .side{display:none}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+  .screen{border-radius:0}.notch{display:none}.status{display:none}.view{padding-top:calc(14px + env(safe-area-inset-top))}
+  .tabs{bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="side">
+  <span class="tag">DEMO · CUSTOMER APP</span>
+  <h1>Your business, <span>in your pocket.</span></h1>
+  <p>The 360 customer portal as a mobile app. Track every service, keep company documents safe, pay invoices and approve quotes — all in one place.</p>
+  <ul>
+    <li><i>✓</i>Live status of every service</li>
+    <li><i>✓</i>Encrypted document vault with expiry reminders</li>
+    <li><i>✓</i>Pay invoices — card, Apple Pay, Tabby or Tamara</li>
+    <li><i>✓</i>Chat with your consultant</li>
+    <li><i>✓</i>Face ID, one-time codes and two-step verification</li>
+  </ul>
+</div>
+<div class="phone"><div class="screen" id="scr">
+  <div class="notch"></div>
+  <div class="status"><span>9:41</span><span>●●● 5G ▮</span></div>
+  <div class="view" id="view"></div>
+  <nav class="tabs hide" id="tabs"></nav>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+</div></div>
+<script>
+var I={
+ home:'M3 11l9-7 9 7M5 10v10h14V10',svc:'M4 6h16M4 12h16M4 18h10',doc:'M7 3h7l5 5v13H7zM14 3v5h5',pay:'M3 7h18v12H3zM3 11h18M7 15h4',me:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',
+ up:'M12 16V4M7 9l5-5 5 5M4 20h16',scan:'M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M4 12h16',buy:'M6 6h15l-2 9H8zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z',chat:'M4 5h16v11H8l-4 4z',
+ bell:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4',warn:'M12 3l9 16H3zM12 10v4M12 17v.01',ok:'M5 12.5l4.5 4.5L19 7.5',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',back:'M15 6l-6 6 6 6',face:'M8 4H5v3M16 4h3v3M8 20H5v-3M16 20h3v-3M9 10v1M15 10v1M10 15c1 .7 3 .7 4 0',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',dl:'M12 4v12M7 11l5 5 5-5M4 20h16',share:'M16 6l-4-4-4 4M12 2v13M5 12v8h14v-8'};
+function ic(n,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+I[n]+'"/></svg>'}
+var S={tab:'login',step:0,docCat:'All',svc:null,signedIn:false,pm:'card',bio:true,mfa:true,paid:{},approved:{},uploaded:false};
+var SERVICES=[
+ {id:'fz',n:'IFZA company setup',s:'In progress',pc:60,c:'',steps:[['Payment received','10 Dec','done'],['Trade name approved','11 Dec','done'],['Initial approval','12 Dec','done'],['Licence issued','Expected 16 Dec','now'],['Establishment card','—','']],who:'Sara K.',need:'Sign MOA in the app'},
+ {id:'visa',n:'Investor visa — Ahmed',s:'Action needed',pc:30,c:'w',steps:[['Entry permit','Waiting for licence','now'],['Medical test','—',''],['Emirates ID','—',''],['Visa stamping','—','']],who:'Omar R.',need:'Upload passport photo'},
+ {id:'bank',n:'Business bank account',s:'In progress',pc:40,c:'',steps:[['Bank matched','Emirates NBD','done'],['KYC file prepared','12 Dec','done'],['Bank review','In progress','now'],['Account activated','—','']],who:'Lina M.',need:''},
+ {id:'vat',n:'VAT registration',s:'Completed',pc:100,c:'ok',steps:[['Application filed','2 Dec','done'],['TRN issued','8 Dec','done']],who:'Ravi P.',need:''}];
+var DOCS=[
+ ['Company','Trade licence — ACME Trading FZ-LLC','PDF','Expires 05 Jan 2027','w'],['Company','Memorandum of Association','PDF','Signed',''],['Company','Share certificate','PDF','',''],
+ ['Visas & IDs','Emirates ID — Ahmed Ali','IMG','Expires 22 Mar 2027',''],['Visas & IDs','Passport — Ahmed Ali','PDF','Expires 2031',''],
+ ['Tax','VAT TRN certificate','PDF','Issued 8 Dec 2026','ok'],['Tax','Corporate Tax registration','PDF','',''],
+ ['Bank','Bank KYC pack','PDF','Shared with Emirates NBD',''],['Invoices','Invoice INV-10293','PDF','Paid','ok'],['Invoices','Invoice INV-10311','PDF','Due 20 Dec','r']];
+var INVOICES=[{id:'INV-10311',n:'Investor visa — Ahmed',a:3885,due:'Due 20 Dec'},{id:'INV-10312',n:'Accounting package (annual)',a:8820,due:'Due 31 Dec'}];
+var QUOTES=[{id:'Q-2207',n:'Licence renewal 2027',a:1500,d:'Confirmed after your consultation'}];
+function fmt(n){return 'AED '+Math.round(n).toLocaleString('en-US')}
+function $(q){return document.querySelector(q)}
+function toast(t){var x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(function(){x.classList.remove('on')},1800)}
+function tabs(){var T=[['home','Home','home'],['svc','Services','svc'],['doc','Documents','doc'],['pay','Payments','pay'],['me','Profile','me']];
+ var due=INVOICES.filter(function(i){return !S.paid[i.id]}).length;
+ $('#tabs').innerHTML=T.map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+ic(t[2],22)+t[1]+(t[0]==='pay'&&due?'<span class="dot"></span>':'')+'</button>'}).join('');
+ $('#tabs').classList.toggle('hide',!S.signedIn)}
+function login(){
+ if(S.step===0)return '<div class="login"><div class="logo">360</div><p style="color:var(--muted);margin:0 0 22px">Customer portal</p><input placeholder="Mobile or email" value="+971 50 123 4567" aria-label="Mobile or email"><button class="big" data-next style="margin-top:8px">Send code</button><button class="fid" data-face>'+ic('face',22)+' Sign in with Face ID</button><p class="fine">'+ic('lock',12)+' Protected with one-time codes and two-step verification</p></div>';
+ return '<div class="login"><h2 style="font-size:24px">Enter the code</h2><p style="color:var(--muted);font-size:14px;margin:6px 0 0">Sent by SMS to +971 50 ••• 4567</p><div class="otp"><span class="f">4</span><span class="f">8</span><span class="f">2</span><span class="f">1</span><span class="f">7</span><span>|</span></div><button class="big" data-in>Verify &amp; sign in</button><p class="fine">Code expires in 4:52 · Too many attempts locks sign-in for 15 minutes</p></div>'}
+function home(){
+ var due=INVOICES.filter(function(i){return !S.paid[i.id]});
+ var acts=[];
+ if(!S.uploaded)acts.push('<div class="card act"><span class="ic w">'+ic('up')+'</span><span class="tx"><b>Upload passport photo</b><small>Needed for Ahmed’s investor visa</small></span><button class="cta" data-upload>Upload</button></div>');
+ QUOTES.forEach(function(q){if(!S.approved[q.id])acts.push('<div class="card act"><span class="ic">'+ic('doc')+'</span><span class="tx"><b>Approve quote · '+fmt(q.a)+'</b><small>'+q.n+'</small></span><button class="cta" data-approve="'+q.id+'">Review</button></div>')});
+ due.slice(0,1).forEach(function(i){acts.push('<div class="card act"><span class="ic r">'+ic('pay')+'</span><span class="tx"><b>Pay '+fmt(i.a)+'</b><small>'+i.n+' · '+i.due+'</small></span><button class="cta" data-paynow="'+i.id+'">Pay</button></div>')});
+ return '<div class="hdr"><div class="hi"><small>Good morning</small><b>Ahmed</b></div><div style="display:flex;gap:8px"><button class="ic" data-tab="me" aria-label="Notifications">'+ic('bell')+'</button><span class="av">AA</span></div></div>'+
+ '<div class="co"><small>Your company</small><h3>ACME Trading FZ-LLC</h3><div class="row"><span class="pill">IFZA · Dubai</span><span class="pill">Licence 4521-88</span><span class="pill w">Renewal in 23 days</span></div></div>'+
+ (acts.length?'<div class="sec"><h2>Action needed <span class="chip w">'+acts.length+'</span></h2>'+acts.join('')+'</div>':'<div class="sec"><div class="card act"><span class="ic g">'+ic('ok')+'</span><span class="tx"><b>All caught up</b><small>Nothing needs your action</small></span></div></div>')+
+ '<div class="sec"><h2>Quick actions</h2><div class="qa"><button data-buy><span>'+ic('buy',22)+'</span>Buy service</button><button data-upload><span>'+ic('up',22)+'</span>Upload</button><button data-scan><span>'+ic('scan',22)+'</span>Scan doc</button><button data-chat><span>'+ic('chat',22)+'</span>Consultant</button></div></div>'+
+ '<div class="sec"><h2>Active services <button data-tab="svc">See all</button></h2>'+SERVICES.filter(function(s){return s.pc<100}).map(svcCard).join('')+'</div>'}
+function svcCard(s){return '<button class="card" data-svc="'+s.id+'" style="display:block;width:100%;text-align:left"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:14.5px">'+s.n+'</b><span class="chip '+s.c+'">'+s.s+'</span></div><small style="color:var(--muted);font-size:12.5px">'+(s.need?'Next: '+s.need:'Consultant: '+s.who)+'</small><div class="prog"><i style="width:'+s.pc+'%"></i></div></button>'}
+function svc(){
+ if(S.svc){var s=SERVICES.filter(function(x){return x.id===S.svc})[0];
+  return '<button class="back" data-svc="">'+ic('back',18)+'Services</button><h1 class="title" style="margin-top:0">'+s.n+'</h1><div class="card" style="display:flex;justify-content:space-between;align-items:center"><span><small style="color:var(--muted)">Status</small><br><b>'+s.s+' · '+s.pc+'%</b></span><span class="chip '+s.c+'">'+s.s+'</span></div>'+
+  '<div class="sec"><h2>Progress</h2><div class="card"><div class="tl">'+s.steps.map(function(x){return '<div class="st '+x[2]+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')+'</div></div></div>'+
+  '<div class="sec"><h2>Your consultant</h2><div class="card act"><span class="av">'+s.who[0]+'</span><span class="tx"><b>'+s.who+'</b><small>Usually replies within 1 hour</small></span><button class="cta" data-chat>Chat</button></div></div>'+
+  (s.need?'<div class="sec"><div class="card act"><span class="ic w">'+ic('warn')+'</span><span class="tx"><b>'+s.need+'</b><small>Needed to move to the next step</small></span><button class="cta" data-upload>Do it</button></div></div>':'')}
+ return '<h1 class="title">Services</h1><div class="seg"><button class="on">All</button><button>In progress</button><button>Completed</button></div>'+SERVICES.map(svcCard).join('')+'<button class="card act" data-buy style="width:100%;text-align:left"><span class="ic">'+ic('buy')+'</span><span class="tx"><b>Buy a new service</b><small>Visas, VAT, renewals, bank accounts and more</small></span></button>'}
+function doc(){var cats=['All','Company','Visas & IDs','Tax','Bank','Invoices'];
+ var list=DOCS.filter(function(d){return S.docCat==='All'||d[0]===S.docCat});
+ return '<h1 class="title">Documents</h1><div class="lock">'+ic('lock',16)+' Encrypted vault · only you and your consultant can open these</div><div class="search">'+ic('search',18)+'Search documents</div><div class="seg">'+cats.map(function(c){return '<button class="'+(S.docCat===c?'on':'')+'" data-cat="'+c+'">'+c+'</button>'}).join('')+'</div>'+
+  list.map(function(d,i){return '<button class="card doc" data-doc="'+DOCS.indexOf(d)+'" style="width:100%;text-align:left"><span class="fi">'+d[2]+'</span><span class="tx" style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+d[1]+'</b><small style="color:var(--muted);font-size:12.5px">'+d[0]+'</small></span>'+(d[3]?'<span class="chip '+d[4]+'">'+d[3]+'</span>':'')+'</button>'}).join('')+
+  '<button class="big" data-upload style="margin-top:6px">'+'Upload a document</button>'}
+function pay(){var due=INVOICES.filter(function(i){return !S.paid[i.id]});var tot=due.reduce(function(a,b){return a+b.a},0);
+ return '<h1 class="title">Payments</h1><div class="sum"><span><small style="color:var(--muted)">Total due</small><br><strong>'+fmt(tot)+'</strong></span>'+(due.length?'<button class="cta" data-paynow="'+due[0].id+'">Pay next</button>':'<span class="chip ok">All paid</span>')+'</div>'+
+ '<div class="sec" style="margin-top:6px"><h2>Invoices</h2>'+INVOICES.map(function(i){var p=S.paid[i.id];return '<div class="card act"><span class="ic '+(p?'g':'r')+'">'+ic(p?'ok':'pay')+'</span><span class="tx"><b>'+fmt(i.a)+'</b><small>'+i.id+' · '+i.n+'</small></span>'+(p?'<span class="chip ok">Paid</span>':'<button class="cta" data-paynow="'+i.id+'">Pay</button>')+'</div>'}).join('')+'</div>'+
+ '<div class="sec"><h2>Quotes to approve</h2>'+QUOTES.map(function(q){var a=S.approved[q.id];return '<div class="card act"><span class="ic">'+ic('doc')+'</span><span class="tx"><b>'+q.n+' · '+fmt(q.a)+'</b><small>'+q.d+'</small></span>'+(a?'<span class="chip ok">Approved</span>':'<button class="cta" data-approve="'+q.id+'">Review</button>')+'</div>'}).join('')+'</div>'+
+ '<p class="fine">'+'Card payments are processed by Network International on its secure, PCI DSS-certified page. 360 never sees or stores your card number.</p>'}
+function me(){return '<h1 class="title">Profile</h1><div class="card act"><span class="av">AA</span><span class="tx"><b>Ahmed Ali</b><small>ahmed@acme.ae · +971 50 ••• 4567</small></span></div>'+
+ '<div class="sec"><h2>Security</h2><div class="card"><div class="row2"><span>Face ID sign-in</span><button class="tog'+(S.bio?' on':'')+'" data-tog="bio" aria-label="Face ID"></button></div><div class="row2"><span>Two-step verification</span><button class="tog'+(S.mfa?' on':'')+'" data-tog="mfa" aria-label="Two-step verification"></button></div><div class="row2"><span>Signed-in devices</span><span style="color:var(--muted)">2 ›</span></div><div class="row2"><span>Document access log</span><span style="color:var(--muted)">View ›</span></div></div></div>'+
+ '<div class="sec"><h2>Notifications</h2><div class="card"><div class="row2"><span>Renewal & expiry reminders</span><span class="tog on"></span></div><div class="row2"><span>Service updates</span><span class="tog on"></span></div><div class="row2"><span>WhatsApp alerts</span><span class="tog on"></span></div></div></div>'+
+ '<div class="sec"><div class="card"><div class="row2"><span>Company profile</span><span style="color:var(--muted)">›</span></div><div class="row2"><span>Help & consultants</span><span style="color:var(--muted)">›</span></div><div class="row2"><button style="color:var(--red);font-weight:600" data-out>Sign out</button></div></div></div>'}
+function render(){var v=$('#view');
+ if(!S.signedIn){v.innerHTML=login();v.style.display='flex';v.style.flexDirection='column'}else{v.style.display='block';v.innerHTML=({home:home,svc:svc,doc:doc,pay:pay,me:me})[S.tab]()}
+ tabs()}
+function sheet(h){$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('open');$('#scrim').classList.add('on')}
+function close(){$('#sheet').classList.remove('open');$('#scrim').classList.remove('on')}
+function paySheet(id){var i=INVOICES.filter(function(x){return x.id===id})[0];
+ sheet('<h2 style="font-size:20px">Pay '+fmt(i.a)+'</h2><p style="color:var(--muted);font-size:13px;margin:4px 0 0">'+i.id+' · '+i.n+'</p><div class="pm">'+[['card','Card'],['apple','Apple Pay'],['tabby','Tabby · 4 × '+fmt(i.a/4)],['tamara','Tamara · 4 × '+fmt(i.a/4)]].map(function(m){return '<button class="'+(S.pm===m[0]?'on':'')+'" data-pm="'+m[0]+'" data-inv="'+id+'">'+m[1]+'<span>'+(S.pm===m[0]?'●':'○')+'</span></button>'}).join('')+'</div><button class="big" data-confirm="'+id+'">'+ic('lock',16)+' Pay securely</button><p class="fine">3-D Secure · Processed by Network International · VAT invoice saved to Documents</p>')}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t){if(e.target.id==='scrim')close();return}
+ if(t.dataset.next!=null){S.step=1;render();return}
+ if(t.dataset.in!=null||t.dataset.face!=null){S.signedIn=true;S.tab='home';render();toast(t.dataset.face!=null?'Signed in with Face ID':'Signed in securely');return}
+ if(t.dataset.tab){S.tab=t.dataset.tab;S.svc=null;render();$('#view').scrollTop=0;return}
+ if(t.dataset.svc!=null){S.tab='svc';S.svc=t.dataset.svc||null;render();$('#view').scrollTop=0;return}
+ if(t.dataset.cat){S.docCat=t.dataset.cat;render();return}
+ if(t.dataset.doc){var d=DOCS[+t.dataset.doc];sheet('<div class="doc"><span class="fi">'+d[2]+'</span><span><b>'+d[1]+'</b><br><small style="color:var(--muted)">'+d[0]+(d[3]?' · '+d[3]:'')+'</small></span></div><div style="height:180px;border-radius:16px;background:var(--tint);margin:16px 0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px">Secure preview</div><div style="display:flex;gap:8px"><button class="big" style="flex:1" data-dl>'+'Download</button><button class="big" style="flex:1;background:var(--tint);color:var(--deep)" data-share>Share link</button></div><p class="fine">Share links expire in 24 hours. Every view is recorded in your access log.</p>');return}
+ if(t.dataset.dl!=null){close();toast('Downloaded with a secure, expiring link');return}
+ if(t.dataset.share!=null){close();toast('Secure link copied · expires in 24h');return}
+ if(t.dataset.upload!=null){sheet('<h2 style="font-size:20px">Upload a document</h2><p style="color:var(--muted);font-size:13px">Passport photo for Ahmed’s investor visa</p><div class="pm"><button data-doup>Take a photo<span>›</span></button><button data-doup>Choose from files<span>›</span></button></div><p class="fine">Files are scanned for viruses and stored encrypted.</p>');return}
+ if(t.dataset.doup!=null){S.uploaded=true;SERVICES[1].need='';SERVICES[1].s='In progress';SERVICES[1].c='';close();render();toast('Uploaded — your consultant has been notified');return}
+ if(t.dataset.scan!=null){toast('Camera opens to scan and auto-crop');return}
+ if(t.dataset.buy!=null){toast('Opens the online shop with your company details filled in');return}
+ if(t.dataset.chat!=null){sheet('<h2 style="font-size:20px">Sara K. · Company setup</h2><div class="chat" style="margin:14px 0"><div class="bub them">Hi Ahmed, your initial approval is done. Please sign the MOA in the app.</div><div class="bub me">Great, signing now. When will the licence be ready?</div><div class="bub them">Usually 2–3 working days after signing. I will update you here.</div></div><div class="search" style="margin:0">Type a message…</div>');return}
+ if(t.dataset.approve){var q=QUOTES.filter(function(x){return x.id===t.dataset.approve})[0];sheet('<h2 style="font-size:20px">'+q.n+'</h2><p style="color:var(--muted);font-size:13px;margin:4px 0 14px">'+q.id+' · '+q.d+'</p><div class="sum"><span>Total</span><strong>'+fmt(q.a)+'</strong></div><button class="big" data-ok="'+q.id+'">Approve quote</button><p class="fine">After approval you receive an invoice to pay in the app.</p>');return}
+ if(t.dataset.ok){S.approved[t.dataset.ok]=true;close();render();toast('Quote approved · invoice on its way');return}
+ if(t.dataset.paynow){paySheet(t.dataset.paynow);return}
+ if(t.dataset.pm){S.pm=t.dataset.pm;paySheet(t.dataset.inv);return}
+ if(t.dataset.confirm){S.paid[t.dataset.confirm]=true;close();render();toast('Payment successful · receipt saved');return}
+ if(t.dataset.tog){S[t.dataset.tog]=!S[t.dataset.tog];render();return}
+ if(t.dataset.out!=null){S.signedIn=false;S.step=0;close();render();return}
+});
+$('#scrim').addEventListener('click',close);
+render();
+</script>
+<style>.hide{display:none!important}</style>
+</body>
+</html>
