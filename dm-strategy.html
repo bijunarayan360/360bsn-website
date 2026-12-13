@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Marketing strategy", "serviceType": "Marketing strategy", "areaServed": "AE", "description": "A marketing strategy decides which channels your business should use, what to say and how much to spend, before any money goes into ads. At 360 it starts with a free session: we look at your goals, customers, competitors and budget, then give you a written plan with channels, budget split and targets.", "provider": {"@type": "Organization", "name": "360 Business Solutions", "url": "https://360bsn.com", "hasCredential": "ISO 9001:2015"}, "url": "https://360bsn.com/digital-marketing/strategy"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the strategy session really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no obligation, and you only pay if you choose a plan afterwards."}}, {"@type": "Question", "name": "Do I need a big budget?", "acceptedAnswer": {"@type": "Answer", "text": "No. With a small budget we start with one or two channels and add more as results come in."}}, {"@type": "Question", "name": "What do I get at the end?", "acceptedAnswer": {"@type": "Answer", "text": "A written plan with the channels to use, how to split the budget, the targets to track and the first 90 days of work."}}, {"@type": "Question", "name": "How is this different from an agency proposal?", "acceptedAnswer": {"@type": "Answer", "text": "We start from your goals, not a fixed package. If a channel will not pay off for you, we tell you."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://360bsn.com/"}, {"@type": "ListItem", "position": 2, "name": "Digital Marketing", "item": "https://360bsn.com/digital-marketing"}, {"@type": "ListItem", "position": 3, "name": "Marketing strategy", "item": "https://360bsn.com/digital-marketing/strategy"}]}]</script>
 <style>
-:root{color-scheme:light;--bg:#FAFBFE;--s0:#FFFFFF;--s1:#FFFFFF;--line:#DFE7FA;--ink:#151923;--mute:#545A68;--v:#2150BE;--v1:#3A68D8;--v2:#1A43A6;--v3:#0C2C78;--glow:#2150BE;--tint:#EEF2FC;--amber:#FFB020;--amt:#9A5B00;--a:33,80,190;--g:33,80,190;--sr:255,255,255;--br:250,251,254}
+:root{color-scheme:light;--bg:#FAFBFE;--s0:#FFFFFF;--s1:#FFFFFF;--line:#DFE7FA;--ink:#151923;--mute:#545A68;--v:#2150BE;--v1:#3A68D8;--v2:#1A43A6;--v3:#0C2C78;--glow:#2150BE;--tint:#EEF2FC;--amber:#2150BE;--amt:#2150BE;--a:33,80,190;--g:33,80,190;--sr:255,255,255;--br:250,251,254}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;overflow-x:clip}
 body{margin:0;background:linear-gradient(180deg,#FAFBFE 0%,#F3F6FD 100%) fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -34,7 +34,7 @@ nav .links a:hover{color:var(--ink)}
 .btn:hover{background:var(--v1);transform:translateY(-2px)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .btn.ghost:hover{border-color:var(--v);background:var(--tint)}
-.btn.amber{background:var(--amber);color:#2a1a00;box-shadow:0 10px 30px -12px rgba(255,176,32,.8)}
+.btn.amber{background:linear-gradient(135deg,var(--v1),var(--v3));color:#fff;box-shadow:0 12px 30px -12px rgba(12,44,120,.75)}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -88,7 +88,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .card ul{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;font-size:13.5px}
 .card li{display:flex;gap:8px;align-items:flex-start}
 .card li::before{content:"";flex:0 0 5px;height:5px;margin-top:8px;border-radius:50%;background:#fff}
-.price{align-self:flex-start;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:var(--amber);color:#2a1a00;margin-top:auto}
+.price{align-self:flex-start;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;margin-top:auto}
 .card .go{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:#fff;color:var(--v3);padding:9px 16px;border-radius:999px;align-self:flex-start}
 .dots{display:flex;gap:6px;margin-top:8px}
 .dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s,width .4s}
@@ -121,7 +121,6 @@ section{padding:clamp(80px,12vh,140px) 0}
 .ribbons{position:relative;height:250px;margin-top:26px}
 .rib{position:absolute;left:-4%;right:-4%;overflow:hidden;padding:18px 0;white-space:nowrap;box-shadow:0 24px 50px -30px rgba(12,44,120,.6)}
 .rib.r1{top:40px;background:linear-gradient(90deg,var(--v3),var(--v));color:#fff;transform:rotate(-3.5deg);z-index:2}
-.rib.r2{top:120px;background:var(--amber);color:#2a1a00;transform:rotate(2.5deg)}
 .rib .tr{display:inline-flex;align-items:center;gap:34px;padding-right:34px;animation:mq 38s linear infinite;font:500 clamp(22px,2.6vw,34px)/1 Outfit,sans-serif}
 .rib .tr i{font-style:normal;font-size:.6em;opacity:.8}
 .rib.r2 .tr{animation-direction:reverse;animation-duration:44s}
@@ -214,8 +213,8 @@ section.tight{padding:clamp(50px,8vh,90px) 0}
 .bar{display:grid;grid-template-columns:170px 1fr 52px;gap:14px;align-items:center;font-size:14.5px}.bar .tk{height:16px;border-radius:999px;background:var(--tint);overflow:hidden}
 .bar .tk i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--v),var(--v1));width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}.bar b{font-family:Outfit,sans-serif;text-align:right}
 .bar.off{opacity:.35}@media(max-width:640px){.vz-mix .mixc{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 44px;font-size:13px}}
-#cfab{position:fixed;right:16px;bottom:16px;z-index:71;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:0;cursor:pointer;background:var(--amber);color:#2a1a00;font:600 14.5px Inter,sans-serif;box-shadow:0 14px 34px -14px rgba(255,176,32,.9)}
-#cfab .av3{display:flex}#cfab .av3 i{width:30px;height:30px;border-radius:50%;border:2px solid var(--amber);margin-left:-8px;background:linear-gradient(135deg,var(--v),var(--v3));color:#fff;font:700 11px/26px Inter,sans-serif;font-style:normal;text-align:center}
+#cfab{position:fixed;right:16px;bottom:16px;z-index:71;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:0;cursor:pointer;background:var(--v3);color:#fff;font:600 14.5px Inter,sans-serif;box-shadow:0 14px 34px -14px rgba(12,44,120,.8)}
+#cfab .av3{display:flex}#cfab .av3 i{width:30px;height:30px;border-radius:50%;border:2px solid var(--v3);margin-left:-8px;background:linear-gradient(135deg,#6795FF,var(--v));color:#fff;font:700 11px/26px Inter,sans-serif;font-style:normal;text-align:center}
 #cfab .av3 i:first-child{margin-left:0}
 #cfab .live{width:8px;height:8px;border-radius:50%;background:#1F8A4C;box-shadow:0 0 0 3px rgba(31,138,76,.2)}
 #cscrim{position:fixed;inset:0;background:rgba(10,20,50,.35);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -329,7 +328,7 @@ if(window.THREE){
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,50);cam.position.z=6.2;
  const geo=new THREE.BufferGeometry(),cur=new Float32Array(shapes.sphere),col=new Float32Array(N*3),rnd=new Float32Array(N),spd=new Float32Array(N);
  for(let i=0;i<N;i++){cur[i*3]*=R()*3;cur[i*3+1]*=R()*3;cur[i*3+2]*=R()*3;rnd[i]=R();spd[i]=.025+R()*.06;
-  const t=R();col.set(t<.08?[1,.69,.13]:t<.45?[.13,.31,.75]:t<.75?[.05,.17,.47]:[.4,.58,1],i*3)}
+  const t=R();col.set(t<.08?[.65,.76,1]:t<.45?[.13,.31,.75]:t<.75?[.05,.17,.47]:[.4,.58,1],i*3)}
  geo.setAttribute('position',new THREE.BufferAttribute(cur,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setAttribute('aR',new THREE.BufferAttribute(rnd,1));
  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.NormalBlending,uniforms:{uT:{value:0},uS:{value:mob?30:34},uPR:{value:ren.getPixelRatio()},uO:{value:1}},
   vertexShader:`attribute float aR;attribute vec3 color;uniform float uT,uS,uPR;varying vec3 vC;varying float vA;
