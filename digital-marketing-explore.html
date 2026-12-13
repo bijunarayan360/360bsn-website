@@ -67,7 +67,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .head p{grid-column:3;justify-self:end;max-width:32ch;font-size:14px;color:var(--mute)}
 .head.l{grid-template-columns:1fr auto}.head.l h2{grid-column:1;text-align:left}.head.l p{grid-column:2}
 /* sticky channel cards */
-#channels{height:calc(100vh + 7 * 62vh);position:relative}
+#channels{height:calc(100vh + 10 * 55vh);position:relative}
 #channels .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:24px;overflow:hidden}
 .svwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center}
 .stage{height:min(56vh,520px);position:relative}
@@ -199,7 +199,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
   <div class="wrap">
     <p class="kick rv">Digital Marketing · 360 Business Solutions</p>
     <h1 class="rv"><span class="ln"><span>Strategy first.</span></span><span class="ln"><span>Then the right channels.</span></span></h1>
-    <p class="lead rv">Not every business needs SEO, ads and social media. We find what will work for yours, then run it, and report every month.</p>
+    <p class="lead rv">Not every business needs SEO, ads, influencers and video. We find what will work for yours, then run it, and report every month.</p>
     <div class="row rv">
       <a href="index.html#digital-marketing?product=strat" class="btn amber">Get my free strategy <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a href="#channels" class="btn ghost">Explore channels</a>
@@ -215,7 +215,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
 <div id="channels" data-shape="svc" data-side="l">
   <div class="stick">
     <div class="wrap">
-      <div class="head"><h2 class="rv">Seven channels</h2><p class="rv">We only recommend the ones that fit your goals and budget. Tap a card or keep scrolling.</p></div>
+      <div class="head"><h2 class="rv">Ten channels</h2><p class="rv">We only recommend the ones that fit your goals and budget. Tap a card or keep scrolling.</p></div>
       <div class="svwrap">
         <div class="stage"><div class="lbl"><b id="bigN">01</b><span id="smallN">Strategy</span></div></div>
         <div><div class="view"><div class="track" id="track"></div></div><div class="dots" id="dots"></div></div>
@@ -232,8 +232,8 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
 </section>
 
 <section id="quick" data-shape="ring" data-side="c">
-  <div class="wrap"><h2 class="rv">Seen where your customers are.</h2><p class="sub rv">Search, AI answers, social feeds and video.</p></div>
-  <svg class="arc" viewBox="0 0 1400 260" aria-hidden="true"><defs><path id="arcp" d="M-200,230 Q700,-40 1600,230"/></defs><text><textPath id="arct" href="#arcp" startOffset="0">SEO · AI search · Google Ads · Meta Ads · Instagram · TikTok · LinkedIn · YouTube · Content · Video · Branding · SEO · AI search · Google Ads · Meta Ads · Instagram · TikTok · LinkedIn · YouTube · Content · Video · Branding ·</textPath></text></svg>
+  <div class="wrap"><h2 class="rv">Seen where your customers are.</h2><p class="sub rv">Search, AI answers, social feeds, creators and video.</p></div>
+  <svg class="arc" viewBox="0 0 1400 260" aria-hidden="true"><defs><path id="arcp" d="M-200,230 Q700,-40 1600,230"/></defs><text><textPath id="arct" href="#arcp" startOffset="0">SEO · AI search · Google Ads · Meta Ads · Influencers · Instagram · TikTok · LinkedIn · Content · AI video · YouTube · Branding · SEO · AI search · Google Ads · Meta Ads · Influencers · Instagram · TikTok · LinkedIn · Content · AI video · YouTube · Branding ·</textPath></text></svg>
 </section>
 
 <section id="how" data-shape="helix" data-side="r">
@@ -292,7 +292,10 @@ const CH=[
  {n:'SEO & AI search',h:'Found on Google and in AI answers.',p:'Technical SEO, content and local search, plus answers built for ChatGPT, Gemini and other AI tools.',shape:'search',items:['Keyword research','On-page & technical SEO','Google Business Profile','AEO & GEO for AI search'],price:'AED 2,500/month',go:'digital-marketing?product=seo',gl:'Buy SEO'},
  {n:'Google & Meta ads',h:'Customers, the moment they search.',p:'Google Search, Shopping and YouTube, plus Facebook and Instagram campaigns, managed and optimised every week.',shape:'chart',items:['Campaign setup','Audience targeting','Landing page advice','Weekly optimisation'],price:'AED 1,500/month + ad spend',go:'digital-marketing?product=ads',gl:'Buy ads management'},
  {n:'Social media',h:'Visible, every week.',p:'Posts, stories and reels planned, designed and published, with comments and messages handled.',shape:'heart',items:['Content calendar','Design & captions','Community management','Monthly report'],price:'From AED 599/month',go:'digital-marketing?product=social',gl:'See plans'},
- {n:'Content, video & photo',h:'Visuals that sell.',p:'Photo and video shoots in Dubai for social media, websites and ads, edited and ready to post.',shape:'play',items:['Product & team photos','Reels & short video','Brand films','Editing & captions'],price:'From AED 2,500',go:'digital-marketing?product=video',gl:'Get a quote'},
+ {n:'Content marketing',h:'Show what you know.',p:'Blogs, articles, newsletters and LinkedIn posts that answer customer questions, build trust and feed your SEO.',shape:'doc',items:['Content plan','Blogs & articles','Newsletters','LinkedIn posts'],price:'AED 2,500/month',go:'digital-marketing?product=content',gl:'Buy content marketing'},
+ {n:'Influencer marketing',h:'Trusted voices, real reach.',p:'UAE creators with the required advertiser permit, matched to your audience, briefed, managed and measured.',shape:'people',items:['Creator shortlist','Briefs & approvals','Campaign management','Reach & sales report'],price:'From AED 5,000 per campaign',go:'digital-marketing?product=influencer',gl:'Get a quote'},
+ {n:'AI video creation',h:'Video at the speed of ideas.',p:'Product, explainer and presenter videos made with AI and finished by our editors, in English and Arabic.',shape:'spark',items:['Script & storyboard','AI presenter videos','Product & explainer videos','Arabic & English voiceover'],price:'From AED 1,500',go:'digital-marketing?product=aivideo',gl:'Get a quote'},
+ {n:'Video & photo shoots',h:'Visuals that sell.',p:'Photo and video shoots in Dubai for social media, websites and ads, edited and ready to post.',shape:'play',items:['Product & team photos','Reels & short video','Brand films','Editing & captions'],price:'From AED 2,500',go:'digital-marketing?product=video',gl:'Get a quote'},
  {n:'Branding & logo',h:'A brand people remember.',p:'Logo, colours, fonts and brand guidelines, so everything you publish looks like you.',shape:'star',items:['Logo design','Colour & type','Brand guidelines','Social templates'],price:'AED 2,500',go:'digital-marketing?product=brand',gl:'Buy branding'},
  {n:'Websites & landing pages',h:'Pages that turn visits into leads.',p:'Fast, mobile-ready websites and landing pages built to convert the traffic your marketing brings.',shape:'code',items:['Landing pages','Business websites','E-commerce','Tracking & analytics'],price:'From AED 3,500',go:'technology?product=web',gl:'View website plans'}
 ];
@@ -302,6 +305,7 @@ const PLANS=[
  {n:'Social media — Pro',l:'Full management with video content each month.',amt:'2,999',per:'/month',go:'digital-marketing?product=social',d:'M3 10v4h4l8 5V5L7 10zM18 9a3 3 0 010 6'},
  {n:'SEO',l:'Rank on Google and show up in AI search answers.',amt:'2,500',per:'/month',go:'digital-marketing?product=seo',d:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5'},
  {n:'Google & Meta ads',l:'Campaigns set up, managed and reported. Ad spend is paid separately.',amt:'1,500',per:'/month',go:'digital-marketing?product=ads',d:'M4 19V9M10 19V5M16 19v-7M22 19H2'},
+ {n:'Content marketing',l:'Blogs, articles, newsletters and LinkedIn posts every month.',amt:'2,500',per:'/month',go:'digital-marketing?product=content',d:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6'},
  {n:'Branding & logo',l:'Logo, colours and brand guidelines.',amt:'2,500',per:'one-time',go:'digital-marketing?product=brand',d:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'}
 ];
 const FLOW=[['Discover','Six quick questions about your goals, customers and budget.'],['Strategy','A free session and a written plan: channels, budget and targets.'],['Launch','You approve; we set up accounts, content and campaigns.'],['Optimise & report','Weekly tuning and a clear monthly report.']];
@@ -376,6 +380,9 @@ if(window.THREE){
  shapes.heart=sil(c=>{c.beginPath();c.moveTo(110,196);c.bezierCurveTo(20,130,10,80,40,50);c.bezierCurveTo(70,22,104,36,110,66);c.bezierCurveTo(116,36,150,22,180,50);c.bezierCurveTo(210,80,200,130,110,196);c.fill()},.7);
  shapes.play=sil(c=>{c.beginPath();c.roundRect?c.roundRect(14,40,192,140,26):c.rect(14,40,192,140);c.fill();c.globalCompositeOperation='destination-out';c.beginPath();c.moveTo(90,78);c.lineTo(150,110);c.lineTo(90,142);c.closePath();c.fill()},.6);
  shapes.star=sil(c=>{c.beginPath();for(let k=0;k<10;k++){const r=k%2?40:98,a=-Math.PI/2+k*Math.PI/5;c.lineTo(110+r*Math.cos(a),114+r*Math.sin(a))}c.closePath();c.fill()},.7);
+ shapes.doc=sil(c=>{c.beginPath();c.moveTo(50,18);c.lineTo(140,18);c.lineTo(178,56);c.lineTo(178,202);c.lineTo(50,202);c.closePath();c.fill();c.globalCompositeOperation='destination-out';[80,110,140,170].forEach(y=>c.fillRect(74,y,y===170?60:84,10));c.fillRect(140,18,40,40)},.6);
+ shapes.people=sil(c=>{c.beginPath();c.arc(78,70,34,0,Math.PI*2);c.fill();c.beginPath();c.arc(150,82,28,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(78,170,62,50,0,Math.PI,0);c.fill();c.beginPath();c.ellipse(152,172,50,42,0,Math.PI,0);c.fill()},.7);
+ shapes.spark=sil(c=>{const st=(x,y,R,r)=>{c.beginPath();for(let k=0;k<8;k++){const rr=k%2?r:R,a=-Math.PI/2+k*Math.PI/4;c.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}c.closePath();c.fill()};st(96,116,92,22);st(176,48,34,9);st(182,170,24,7)},.6);
  shapes.code=sil(c=>{c.lineWidth=24;c.beginPath();c.moveTo(70,55);c.lineTo(20,110);c.lineTo(70,165);c.stroke();c.beginPath();c.moveTo(150,55);c.lineTo(200,110);c.lineTo(150,165);c.stroke();c.lineWidth=18;c.beginPath();c.moveTo(128,40);c.lineTo(94,180);c.stroke()},.5);
  const SPIN={sphere:1,helix:1,galaxy:1,ring:1,dust:1,wave:0};const SCALE={galaxy:1.05};
  const ren=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:false,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -399,6 +406,7 @@ if(window.THREE){
   const hh=Math.tan(Math.PI/8)*cam.position.z,hw=hh*cam.aspect,narrow=cam.aspect<.95;let tx=0,ty=0,ts=SCALE[shapeKey]||1,op=1;
   if(narrow){ts*=Math.min(1,hw/1.9)*.95;if(side==='r'){ty=hh*.38;op=.55}else if(side==='l'){ty=hh*.5;ts*=.62}else op=shapeKey==='sphere'?.9:.5}
   else{if(side==='r')tx=hw*.42;else if(side==='l'){tx=-hw*.47;ty=-hh*.04;ts*=.92}else op=shapeKey==='dust'?.5:(tgtKey==='sphere'?1:.85)}
+  if(shapeKey==='sphere'&&side==='c'){ts*=narrow?1.25:1.75;op=1}
   if(shapeKey==='wave'){ty=narrow?0:-hh*.12;op*=.85}if(shapeKey==='galaxy'&&!narrow)op=.75;
   grp.position.x+=(tx-grp.position.x)*.05;grp.position.y+=(ty-grp.position.y)*.05;grp.scale.setScalar(grp.scale.x+(ts-grp.scale.x)*.05);
   mat.uniforms.uO.value+=(op-mat.uniforms.uO.value)*.05;
