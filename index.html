@@ -808,6 +808,22 @@ html:not(.is-member) .co-paynote{display:block}
 .r .bx .eyebrow{background:#fff;box-shadow:0 6px 16px -12px rgba(12,44,120,.5)}
 .r .bx .prod .pfoot em{padding:5px 9px}.r .bx .prod .pfoot i{padding:7px 11px}
 
+/* ===== Scroll motion on every page (same feel as the home page) ===== */
+/* buy pages: the headline stays, the order builder slides up over it */
+.r .bx .top .head{position:sticky;top:0;z-index:0;transform-origin:50% 0;will-change:transform,opacity}
+.r .bx .top .head ~ *{position:relative;z-index:1}
+.r .bx .top .builder{background:linear-gradient(180deg,#FFFFFF 0,#FAFBFE 240px);border-radius:36px;padding:16px;box-shadow:0 -24px 50px -30px rgba(8,34,96,.32),0 -1px 0 rgba(223,231,250,.9)}
+.r .bx .top .builder::before{content:"";grid-column:1/-1;justify-self:center;width:44px;height:5px;border-radius:999px;background:#D8E1F5;margin:-4px 0 -10px}
+/* guide pages: the hero stays, the content slides up over it */
+.r .gx section.hero{position:sticky;top:0;z-index:0;transform-origin:50% 0;will-change:transform,opacity}
+.r .gx section.hero ~ *{position:relative;z-index:1;background:#FAFBFE}
+.r .gx section.hero + *{border-radius:36px 36px 0 0;padding-top:26px!important;box-shadow:0 -24px 50px -30px rgba(8,34,96,.32),0 -1px 0 rgba(223,231,250,.9)}
+.r .gx section.hero + *::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:#D8E1F5;margin:-12px auto 14px}
+/* sections fade up as they come into view */
+.r .mv{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.r .mv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.r .bx .top .head,.r .gx section.hero{position:relative}.r .mv{opacity:1;transform:none;transition:none}}
+
 </style>
 <style id="ft-links-css">
 .ft-links{max-width:1560px;margin:0 auto;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:16px 40px;border-top:1px solid #ECF0F8}
@@ -4007,5 +4023,52 @@ DC.page('become-partner', Component);
   });
 })();
 </script>
+<script id="motion-js">
+/* Scroll motion on buy and guide pages: the top stays, the page slides up over it, sections fade in. */
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+  function vis(e) { return e && e.offsetParent !== null; }
+  function frame() {
+    ticking = false; sweep();
+    var vh = window.innerHeight;
+    Array.prototype.forEach.call(document.querySelectorAll('.bx .top .head, .gx section.hero'), function (p) {
+      if (!vis(p)) return;
+      var o = p.nextElementSibling; while (o && !vis(o)) o = o.nextElementSibling;
+      if (!o) return;
+      var h = p.offsetHeight, stick = Math.min(0, vh - h);
+      if (p._stick !== stick) { p.style.top = stick + 'px'; p._stick = stick; }
+      var pr = (p.getBoundingClientRect().top + h - o.getBoundingClientRect().top) / Math.max(1, Math.min(h, vh));
+      pr = Math.max(0, Math.min(1, pr)); var e = pr * pr * (3 - 2 * pr);
+      p.style.transform = e ? 'translateY(' + (-e * 30).toFixed(1) + 'px) scale(' + (1 - e * 0.06).toFixed(4) + ')' : '';
+      p.style.opacity = e ? (1 - e * 0.55).toFixed(3) : '';
+    });
+  }
+  function sweep() { var vh = window.innerHeight; Array.prototype.forEach.call(document.querySelectorAll('.mv:not(.in)'), function (el) { if (el.getBoundingClientRect().top < vh * 0.92) el.classList.add('in'); }); }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  /* fade-up reveal, applied once when a page opens */
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting || en.boundingClientRect.top < 0) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  var SEL = '.bx .wrap > .sec, .bx .wrap > .cta, .bx .prod, .bx .route, .gx section:not(.hero)';
+  function mark() {
+    if (!io) return;
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function (el) {
+      if (!vis(el) || el._mv) return; el._mv = 1;
+      el.classList.add('mv'); el.style.transitionDelay = (el.matches('.prod,.route') ? (n++ % 6) * 70 : 0) + 'ms';
+      io.observe(el);
+    });
+    req();
+  }
+  function soon() { setTimeout(mark, 80); setTimeout(mark, 400); }
+  window.addEventListener('hashchange', soon);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();
+})();
+</script>
+
 </body>
 </html>
