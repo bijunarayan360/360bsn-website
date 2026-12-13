@@ -112,3 +112,6 @@ Key facts:
 
 ## E-invoicing
 - [UAE e-invoicing](https://360bsn.com/business-guide/uae-e-invoicing-explained): businesses with revenue of AED 50 million or more go live from 1 January 2027; others appoint an Accredited Service Provider by 31 March 2027 and go live from 1 July 2027. 360 offers e-invoicing readiness and setup.
+
+## Group companies
+- [Terms & conditions](https://360bsn.com/terms): "360 Business Solutions" is the brand of a group of companies. 360 Business Solutions FZC provides business consulting (company formation, PRO, accounting and tax, banking assistance, digital marketing, business advisory); Zaeim Portal LLC provides IT and technology services; RJ Realty (Rajan Juneja Realty LLC) provides real estate brokerage.
