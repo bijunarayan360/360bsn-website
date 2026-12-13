@@ -2273,7 +2273,7 @@ function pHub(){
   '<section class="sec"><h2>Categories</h2><div class="cards"><a class="card" href="#/business-guide"><span class="ic">BG</span><b>Guides</b><p>Plain-language guides for every topic: setup, tax, banking and more.</p><div class="row"><span></span><span class="go">Read →</span></div></a>'+CATS.map(function(c){return '<a class="card" href="#/'+c.id+'"><span class="ic">'+c.ic+'</span><b>'+c.n+'</b><p>'+c.d+'</p><div class="subs">'+c.subs.slice(0,4).map(function(s){return '<span style="font-size:12px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--deep)">'+s[1]+'</span>'}).join('')+'</div><div class="row"><span></span><span class="go">Explore →</span></div></a>'}).join('')+'</div></section>'+
   seoBox('/solutions','Business Solutions in Dubai | 360','Business setup, tax, banking…','Organization, BreadcrumbList')+'</div>';
 }
-function pCat(c){
+function pCat(c){window.__ctopic=c.id;
   var bs=c.id==='business-setup';
   setMeta(c.n+' in Dubai | 360 Business Solutions',c.d,{'@context':'https://schema.org','@graph':[bc([['Solutions'],[c.n]]),{'@type':'Service',name:c.n,areaServed:'AE',provider:{'@type':'Organization',name:'360 Business Solutions'}}]});
   var hero='<section class="hero"><div class="wrap">'+ptype('Level 2 · Category')+crumbs([['Solutions','#/'],[c.n]])+'<div class="hgrid"><div><span class="eyebrow">'+c.n+'</span><h1 data-split="1">'+(bs?'Start your UAE company, <span>the right way.</span>':c.n+' <span>in Dubai.</span>')+'</h1><p class="lead">'+(bs?'Choose between a free zone company, a mainland company or a special structure. Here is how each one works, what it costs and how long it takes — then buy online when you are ready.':c.d)+'</p>'+
@@ -2339,7 +2339,7 @@ function pStruct(s){
   faq([['What does the consultation cover?','Your goals, the right jurisdiction, ownership, tax and a written proposal with fees.'],['Is the first consultation free?','Yes, the first consultation is free.']])+band('Book your free consultation','A specialist will contact you within one working day.','<a class="btn" href="'+url+'">Book now</a>')+seoBox('/business-setup/special-structures/'+s[0],s[1]+' Setup in the UAE | 360',SDESC[s[0]].slice(0,80)+'…','Service, BreadcrumbList, FAQPage')+'</div>';
 }
 function pSvc(id){
-  var s=SVC[id],c=cat(s.cat);var fpv=!s.p&&SFP[id];var price=s.p?fmt(s.p)+(s.star?'*':'')+(s.per||''):(fpv?(/%/.test(fpv)?fpv:'From '+fpTxt(fpv)):(s.price||'On request'));
+  var s=SVC[id],c=cat(s.cat);window.__ctopic=s.cat;var fpv=!s.p&&SFP[id];var price=s.p?fmt(s.p)+(s.star?'*':'')+(s.per||''):(fpv?(/%/.test(fpv)?fpv:'From '+fpTxt(fpv)):(s.price||'On request'));
   var buy=s.buy||(s.p?(window.__SITE?TOPICPAGE[s.cat]:BUY):'#');var bl=s.buyL||(s.p?'Buy now':'Get a quote');
   MB={l:s.n,p:price,h:buy,b:s.p?'Buy':'Quote'};
   var sq=SFAQ[id]||[];var gr=[bc([['Solutions'],[c.n],[s.n]]),s.p?{'@type':'Service',name:s.n,offers:{'@type':'Offer',price:s.p,priceCurrency:'AED'}}:{'@type':'Service',name:s.n}];if(sq.length)gr.push({'@type':'FAQPage',mainEntity:sq.map(function(x){return {'@type':'Question',name:x[0],acceptedAnswer:{'@type':'Answer',text:x[1]}}})});
@@ -2522,7 +2522,7 @@ function pGuideHub(){
   return gWrap('Level 2 · Guide hub',[['Solutions','#/'],['Guides']],'Guides for <span>UAE businesses.</span>','Short, practical answers for every part of running a company in the UAE. Pick a topic.','',body,seoBox('/guides','Guides: Business Setup, Tax, Banking & More in the UAE | 360','Plain-language guides…','BreadcrumbList, ItemList'));
 }
 function pGuide(id){
-  var g=GUIDES.filter(function(x){return x.id===id})[0];if(!g)return pGuideHub();
+  var g=GUIDES.filter(function(x){return x.id===id})[0];if(!g)return pGuideHub();window.__ctopic=g.t;
   var body='',q=[];
   if(g.pts){body='<section class="sec">'+pts(g.pts)+'</section>';q=g.faq||[]}
   if(id==='uae-vat-explained'){body='<section class="sec"><div class="pts">'+[['Standard rate','5% on most goods and services, with some zero-rated and exempt items.'],['Must register','When taxable supplies and imports pass AED 375,000 in 12 months, or will within 30 days.'],['May register','Voluntarily from AED 187,500 of supplies or expenses.'],['Filing','Returns are usually quarterly, filed on EmaraTax.']].map(function(l){return '<details><summary>'+l[0]+'</summary><p>'+l[1]+'</p></details>'}).join('')+'</div></section>';
@@ -2573,7 +2573,7 @@ function pEm(id){
 }
 var PZV=1;
 function route(){
-  var h=(window.__gpath||'/').slice(1).split('/').filter(Boolean),html='';MB=null;
+  var h=(window.__gpath||'/').slice(1).split('/').filter(Boolean),html='';MB=null;window.__ctopic=h[0]==='business-setup'?'business-setup':null;
   if(!h.length||h[0]==='solutions')html=pHub();
   else if(h[0]==='business-guide'||h[0]==='guides')html=h[1]?pGuide(h[1]):pGuideHub();
   else if(h[0]==='business-setup'&&h[1]==='activity')html=pAct(h[2]);
@@ -3282,7 +3282,7 @@ DC.page('become-partner', Component);
       li: ['Business Setup', 'Accounting & Tax', 'Banking & Finance', 'Real Estate', 'Digital Marketing', 'Technology', 'Corporate Services (PRO & legal)', 'Business Advisory'],
       a: [['All solutions', 'home', 'services', 1]], sug: 1 }
   ];
-  var SPEC = { freezone: 'setup', mainland: 'setup', compare: 'setup', offshore: 'setup', vat: 'tax', vatct: 'tax', ct: 'tax', books: 'tax', bank: 'bank', loan: 'bank', mortgage: 'bank', trade: 'bank', property: 'property', marketing: 'growth', tech: 'growth', pro: 'advisory', office: 'advisory', legal: 'advisory', advisory: 'advisory' };
+  var SPEC = { freezone: 'setup', mainland: 'setup', compare: 'setup', offshore: 'setup', vat: 'tax', vatct: 'tax', ct: 'tax', books: 'tax', bank: 'bank', loan: 'bank', mortgage: 'bank', trade: 'bank', property: 'property', marketing: 'marketing', tech: 'tech', pro: 'pro', office: 'pro', legal: 'pro', advisory: 'advisory' };
   var GREET = /^(hi|hello|hey|salam|salaam|good (morning|afternoon|evening)|marhaba)\b/;
   var SUGS = ['Free zone or mainland?', 'Do I need VAT registration?', 'Open a business bank account', 'Business loan eligibility', 'Build my website', 'Talk to a consultant'];
 
@@ -3471,15 +3471,30 @@ DC.page('become-partner', Component);
   var PHONE = '971585851360';
   // photo: put an image URL here (e.g. 'img/consultant-setup.jpg'); empty uses the placeholder avatar.
   var TEAM = [
-    { key: 'setup', rating: null, reviews: null, name: '[Consultant name]', role: 'Business Setup & Visas', tags: ['Free zone', 'Mainland', 'Offshore', 'Visas'], book: ['business-setup', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
-    { key: 'tax', rating: null, reviews: null, name: '[Consultant name]', role: 'Accounting & Tax', tags: ['VAT', 'Corporate Tax', 'Bookkeeping'], book: ['accounting-tax', 'enquire'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
-    { key: 'bank', rating: null, reviews: null, name: '[Consultant name]', role: 'Banking & Finance', tags: ['Bank accounts', 'Business loans', 'Mortgages'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
+    { key: 'setup', services: ['setup', 'pro'], rating: null, reviews: null, name: '[Consultant name]', role: 'Company Formation & PRO', tags: ['Free zone', 'Mainland', 'Visas', 'Licence renewals'], book: ['business-setup', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
+    { key: 'bank', rating: null, reviews: null, name: '[Consultant name]', role: 'Banking & Finance', tags: ['Bank accounts', 'Business loans', 'POS & trade finance', 'Mortgages'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
+    { key: 'tax', rating: null, reviews: null, name: '[Consultant name]', role: 'Accounting & Tax', tags: ['VAT', 'Corporate Tax', 'Bookkeeping', 'Audit'], book: ['accounting-tax', 'enquire'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
+    { key: 'marketing', services: ['marketing', 'tech'], rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['Strategy', 'SEO & ads', 'Websites', 'AI bots'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
+    { key: 'tech', rating: null, reviews: null, name: '[Consultant name]', role: 'Technology', tags: ['Websites', 'AI bots', 'CRM', 'Apps'], book: ['technology', 'book'], photo: '', c1: '#7EE7FC', c2: '#167082' },
     { key: 'property', rating: null, reviews: null, name: '[Consultant name]', role: 'Real Estate', tags: ['Buy & sell', 'Investment', 'Leasing'], book: ['real-estate', 'book'], photo: '', c1: '#8FEAFC', c2: '#1E93AA' },
-    { key: 'growth', rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['SEO & ads', 'Video & photo', 'Websites', 'AI'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
-    { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO, Legal & Advisory', tags: ['PRO services', 'Business plans', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' }
+    { key: 'pro', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO Services', tags: ['Visas', 'Golden Visa', 'Licence renewals', 'Attestation'], book: ['corporate-services', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' },
+    { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'Business Advisory', tags: ['Business plans', 'Feasibility', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#6ADBF1', c2: '#136272' }
   ];
-  var FILTERS = [['all', 'All'], ['tax', 'Accounting'], ['bank', 'Banking'], ['setup', 'Biz Setup'], ['growth', 'Marketing'], ['property', 'Real Estate']];
-  var FMAP = { marketing: 'growth', tech: 'growth', pro: 'advisory', adv: 'advisory' };
+  var FILTERS = [['all', 'All'], ['setup', 'Company Formation'], ['bank', 'Banking'], ['tax', 'Accounting'], ['marketing', 'Marketing'], ['tech', 'Technology'], ['property', 'Real Estate'], ['pro', 'PRO'], ['advisory', 'Advisory']];
+  var FMAP = { growth: 'marketing', adv: 'advisory' };
+  /* the specialist for the page the visitor is on */
+  var PAGEKEY = { 'business-setup': 'setup', 'compare': 'setup', 'mainland': 'setup', 'freezone': 'setup', 'banking': 'bank', 'banking-finance': 'bank', 'tax-accounting': 'tax', 'accounting-tax': 'tax', 'digital-marketing': 'marketing', 'technology': 'tech', 'real-estate': 'property', 'pro-services': 'pro', 'corporate-services': 'pro', 'business-advisory': 'advisory' };
+  function pageKey() {
+    var h = (location.hash || '').replace(/^#/, ''), id;
+    if (h.charAt(0) === '/') id = window.__ctopic || h.split('/')[1];
+    else id = h.split('?')[0];
+    return PAGEKEY[id] || '';
+  }
+  /* a consultant can handle several services: list them in services: [...] in TEAM above */
+  var SERVICE = { setup: 'Company Formation', bank: 'Banking & Finance', tax: 'Accounting & Tax', marketing: 'Digital Marketing', tech: 'Technology', property: 'Real Estate', pro: 'PRO Services', advisory: 'Business Advisory' };
+  var SVCBOOK = { setup: ['business-setup', 'book'], bank: ['banking-finance', 'book'], tax: ['accounting-tax', 'enquire'], marketing: ['digital-marketing', 'book'], tech: ['technology', 'book'], property: ['real-estate', 'book'], pro: ['corporate-services', 'book'], advisory: ['business-advisory', 'book'] };
+  function does(m, k) { return (m.services || [m.key]).indexOf(k) >= 0; }
+  function byKey(k) { return SERVICE[k] && TEAM.some(function (m) { return does(m, k); }) ? { role: SERVICE[k] } : null; }
   function avatar(m) {
     if (m.photo) return m.photo;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + m.c1 + '"/><stop offset="1" stop-color="' + m.c2 + '"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="25" r="11" fill="#fff" fill-opacity=".92"/><path d="M11 64c2-14 10-20 21-20s19 6 21 20z" fill="#fff" fill-opacity=".92"/></svg>';
@@ -3493,21 +3508,22 @@ DC.page('become-partner', Component);
     cal: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>',
     x: '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>'
   };
-  var panel, scrim, list, filt, toast, current = 'all', highlight = '';
+  var panel, scrim, list, filt, toast, current = 'all', highlight = '', focus = '';
   function build() {
     if (panel) return;
     scrim = el('div'); scrim.id = 'cn-scrim'; scrim.addEventListener('click', close);
     panel = el('div'); panel.id = 'cn-panel';
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-labelledby', 'cn-title');
-    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p>Choose a specialist — meet online or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list" aria-label="Consultants" aria-roledescription="carousel"><button type="button" class="cn-next" data-cn-next aria-label="Next consultant"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div><div class="cn-nav"><div class="cn-dots"></div></div>';
+    panel.innerHTML = '<div class="cn-head"><div><b id="cn-title">Consult an expert now</b><p id="cn-sub">Choose a specialist — meet online or book a time.</p></div><button type="button" class="ai-ib" data-cn-close aria-label="Close">' + ICON.x + '</button></div><div class="cn-filter" role="tablist" aria-label="Speciality"></div><div class="cn-list" aria-label="Consultants" aria-roledescription="carousel"><button type="button" class="cn-next" data-cn-next aria-label="Next consultant"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div><div class="cn-nav"><div class="cn-dots"></div></div><div class="cn-allw" style="text-align:center;padding:4px 20px 18px"><button type="button" data-cn-all style="border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#25A1BA;cursor:pointer;padding:6px">See all specialists →</button></div>';
     document.body.appendChild(scrim); document.body.appendChild(panel);
     list = panel.querySelector('.cn-list'); filt = panel.querySelector('.cn-filter');
     FILTERS.forEach(function (f) {
       var b = el('button', null, f[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.k = f[0];
-      b.addEventListener('click', function () { current = f[0]; highlight = ''; render(); });
+      b.addEventListener('click', function () { focus = ''; current = f[0]; highlight = ''; render(); });
       filt.appendChild(b);
     });
     panel.querySelector('[data-cn-close]').addEventListener('click', close);
+    panel.querySelector('[data-cn-all]').addEventListener('click', function () { focus = ''; current = 'all'; highlight = ''; render(); auto(); });
     panel.querySelector('[data-cn-next]').addEventListener('click', function () { hold(); show(cur + 1, 1); });
     list.addEventListener('mouseenter', function () { paused = true; clearTimeout(idle); });
     list.addEventListener('mouseleave', function () { hold(); });
@@ -3564,10 +3580,11 @@ DC.page('become-partner', Component);
   }
   function hold() { paused = true; clearTimeout(idle); idle = setTimeout(function () { paused = false; }, 6000); }
   function meeting(m, online) {
+    var bk = (focus && SVCBOOK[focus]) || m.book;
     close();
-    if (window.Ask360 && window.Ask360.go) window.Ask360.go(m.book[0], m.book[1]); else location.hash = m.book[0];
+    if (window.Ask360 && window.Ask360.go) window.Ask360.go(bk[0], bk[1]); else location.hash = bk[0];
     if (online) setTimeout(function () {
-      var root = document.getElementById(m.book[1]) || document;
+      var root = document.getElementById(bk[1]) || document;
       var sel = Array.prototype.filter.call(root.querySelectorAll('select'), function (x) { return /video call/i.test(x.textContent); })[0];
       if (sel) { Array.prototype.forEach.call(sel.options, function (o) { if (/video call/i.test(o.text)) sel.value = o.value; }); sel.dispatchEvent(new Event('change', { bubbles: true })); }
       var note = root.querySelector('textarea');
@@ -3575,9 +3592,14 @@ DC.page('become-partner', Component);
     }, 450);
   }
   function render() {
+    var fm = byKey(focus);
+    var nfm = fm ? TEAM.filter(function (m) { return does(m, focus); }).length : 0;
+    panel.querySelector('#cn-title').textContent = fm ? 'Your ' + fm.role + (nfm > 1 ? ' specialists' : ' specialist') : 'Consult an expert now';
+    panel.querySelector('#cn-sub').textContent = fm ? 'Meet online now or book a time.' : 'Choose a specialist — meet online or book a time.';
+    filt.style.display = fm ? 'none' : ''; panel.querySelector('.cn-allw').style.display = fm ? '' : 'none';
     Array.prototype.forEach.call(filt.children, function (b) { var on = b.dataset.k === current; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     list.querySelectorAll('.cn-card').forEach(function (x) { x.remove(); });
-    var arr = TEAM.filter(function (m) { return current === 'all' || m.key === (FMAP[current] || current); });
+    var arr = TEAM.filter(function (m) { return focus ? does(m, focus) : (current === 'all' || does(m, current)); });
     cur = 0; busy = false;
     arr.forEach(function (m, k) {
       if (m.key === highlight) cur = k;
@@ -3605,7 +3627,8 @@ DC.page('become-partner', Component);
   }
   function open(key) {
     build(); hideToast(true);
-    highlight = key && key !== 'all' ? key : ''; current = 'all';
+    var k = key === 'all' ? '' : (key ? (FMAP[key] || PAGEKEY[key] || key) : pageKey());
+    focus = byKey(k) ? k : ''; highlight = ''; current = 'all';
     render(); panel.classList.add('open'); scrim.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     paused = !!highlight; if (highlight) hold();
@@ -3615,7 +3638,7 @@ DC.page('become-partner', Component);
   function close() { if (!panel) return; clearInterval(timer); panel.classList.remove('open'); scrim.classList.remove('open'); document.documentElement.style.overflow = ''; }
   window.Consult360 = { open: open, close: close };
 
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-consult]'); if (b) open(b.getAttribute('data-consult')); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-consult]'); if (b) open(b.getAttribute('data-consult') || ''); });
 
   /* pop-up prompt, shown once per visit after a short delay */
   function seen() { try { return sessionStorage.getItem('cn-seen') === '1'; } catch (e) { return false; } }
@@ -3626,7 +3649,7 @@ DC.page('become-partner', Component);
     var ai = document.getElementById('ai360-panel'); if (ai && ai.classList.contains('open')) { setTimeout(showToast, 8000); return; }
     toast = el('div'); toast.id = 'cn-toast'; toast.setAttribute('role', 'dialog'); toast.setAttribute('aria-label', 'Consult an expert');
     toast.innerHTML = '<button type="button" class="cn-x" aria-label="Dismiss">' + ICON.x + '</button>' +
-      '<div class="cn-t1"><span class="cn-stack" aria-hidden="true"><i class="cn-av a1"></i><i class="cn-av a2"></i><i class="cn-av a3"></i></span><span><b>Talk to an expert now</b><span class="s"><i class="cn-live"></i>Consultants available</span></span></div>' +
+      '<div class="cn-t1"><span class="cn-stack" aria-hidden="true"><i class="cn-av a1"></i><i class="cn-av a2"></i><i class="cn-av a3"></i></span><span><b>' + (byKey(pageKey()) ? 'Talk to our ' + byKey(pageKey()).role + ' expert' : 'Talk to an expert now') + '</b><span class="s"><i class="cn-live"></i>Consultants available</span></span></div>' +
       '<p class="cn-t2">Company setup, tax, banking, real estate or marketing — get advice from the right specialist.</p>' +
       '<button type="button" class="cn-go">Consult now</button>';
     document.body.appendChild(toast);
