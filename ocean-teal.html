@@ -3470,15 +3470,20 @@ DC.page('become-partner', Component);
   'use strict';
   var PHONE = '971585851360';
   // photo: put an image URL here (e.g. 'img/consultant-setup.jpg'); empty uses the placeholder avatar.
+  /* services: setup, bank, tax, marketing, tech, property, pro, advisory. Add a photo URL in photo: '' */
   var TEAM = [
-    { key: 'setup', services: ['setup', 'pro'], rating: null, reviews: null, name: '[Consultant name]', role: 'Company Formation & PRO', tags: ['Free zone', 'Mainland', 'Visas', 'Licence renewals'], book: ['business-setup', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
-    { key: 'bank', rating: null, reviews: null, name: '[Consultant name]', role: 'Banking & Finance', tags: ['Bank accounts', 'Business loans', 'POS & trade finance', 'Mortgages'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
-    { key: 'tax', rating: null, reviews: null, name: '[Consultant name]', role: 'Accounting & Tax', tags: ['VAT', 'Corporate Tax', 'Bookkeeping', 'Audit'], book: ['accounting-tax', 'enquire'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
-    { key: 'marketing', services: ['marketing', 'tech'], rating: null, reviews: null, name: '[Consultant name]', role: 'Digital Marketing & Technology', tags: ['Strategy', 'SEO & ads', 'Websites', 'AI bots'], book: ['digital-marketing', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
-    { key: 'tech', rating: null, reviews: null, name: '[Consultant name]', role: 'Technology', tags: ['Websites', 'AI bots', 'CRM', 'Apps'], book: ['technology', 'book'], photo: '', c1: '#7EE7FC', c2: '#167082' },
-    { key: 'property', rating: null, reviews: null, name: '[Consultant name]', role: 'Real Estate', tags: ['Buy & sell', 'Investment', 'Leasing'], book: ['real-estate', 'book'], photo: '', c1: '#8FEAFC', c2: '#1E93AA' },
-    { key: 'pro', rating: null, reviews: null, name: '[Consultant name]', role: 'PRO Services', tags: ['Visas', 'Golden Visa', 'Licence renewals', 'Attestation'], book: ['corporate-services', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' },
-    { key: 'advisory', rating: null, reviews: null, name: '[Consultant name]', role: 'Business Advisory', tags: ['Business plans', 'Feasibility', 'Market entry'], book: ['business-advisory', 'book'], photo: '', c1: '#6ADBF1', c2: '#136272' }
+    { key: 'anita-karunakaran', services: ['bank', 'setup'], rating: null, reviews: null, name: 'Anita Karunakaran', role: 'Business consultant', tags: ['Banking', 'Company Formation'], book: ['banking-finance', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
+    { key: 'iffat-majeed', services: ['bank'], rating: null, reviews: null, name: 'Iffat Majeed', role: 'Business consultant', tags: ['Banking'], book: ['banking-finance', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
+    { key: 'shanam-mir', services: ['bank'], rating: null, reviews: null, name: 'Shanam Mir', role: 'Business consultant', tags: ['Banking'], book: ['banking-finance', 'book'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
+    { key: 'sabahat-afridi', services: ['bank'], rating: null, reviews: null, name: 'Sabahat Afridi', role: 'Business consultant', tags: ['Banking'], book: ['banking-finance', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' },
+    { key: 'afrah-mohammed', services: ['bank', 'tax'], rating: null, reviews: null, name: 'Afrah Mohammed', role: 'Business consultant', tags: ['Banking', 'Accounting'], book: ['banking-finance', 'book'], photo: '', c1: '#7EE7FC', c2: '#167082' },
+    { key: 'lijosh-joppan', services: ['setup', 'bank', 'property'], rating: null, reviews: null, name: 'Lijosh Joppan', role: 'Business consultant', tags: ['Company Formation', 'Banking', 'Real Estate'], book: ['business-setup', 'book'], photo: '', c1: '#8FEAFC', c2: '#1E93AA' },
+    { key: 'habeeb-rahman', services: ['setup', 'tax', 'bank', 'property', 'advisory'], rating: null, reviews: null, name: 'Habeeb Rahman', role: 'Business consultant', tags: ['Company Formation', 'Accounting', 'Banking', 'Real Estate', 'Business Advisory'], book: ['business-setup', 'book'], photo: '', c1: '#74E5FB', c2: '#18798D' },
+    { key: 'biju-narayanan', services: ['setup', 'bank', 'property', 'tech', 'marketing', 'tax'], rating: null, reviews: null, name: 'Biju Narayanan', role: 'Business consultant', tags: ['Company Formation', 'Banking', 'Real Estate', 'Technology', 'Digital Marketing', 'Accounting'], book: ['business-setup', 'book'], photo: '', c1: '#6ADBF1', c2: '#136272' },
+    { key: 'abdul-lathiff', services: ['tech', 'marketing', 'property'], rating: null, reviews: null, name: 'Abdul Lathiff', role: 'Business consultant', tags: ['Technology', 'Digital Marketing', 'Real Estate'], book: ['technology', 'book'], photo: '', c1: '#6BE3FB', c2: '#207F92' },
+    { key: 'abhishek-patil', services: ['setup', 'property'], rating: null, reviews: null, name: 'Abhishek Patil', role: 'Business consultant', tags: ['Company Formation', 'Real Estate'], book: ['business-setup', 'book'], photo: '', c1: '#3ECCE9', c2: '#0A505E' },
+    { key: 'swetha-chokalingam', services: ['tech', 'marketing'], rating: null, reviews: null, name: 'Swetha Chokalingam', role: 'Business consultant', tags: ['Technology', 'Digital Marketing'], book: ['technology', 'book'], photo: '', c1: '#A8EFFD', c2: '#25A1BA' },
+    { key: 'amina-ifla', services: ['tax', 'setup', 'property'], rating: null, reviews: null, name: 'Amina Ifla', role: 'Business consultant', tags: ['Accounting', 'Company Formation', 'Real Estate'], book: ['accounting-tax', 'book'], photo: '', c1: '#60DAF2', c2: '#0F6475' }
   ];
   var FILTERS = [['all', 'All'], ['setup', 'Company Formation'], ['bank', 'Banking'], ['tax', 'Accounting'], ['marketing', 'Marketing'], ['tech', 'Technology'], ['property', 'Real Estate'], ['pro', 'PRO'], ['advisory', 'Advisory']];
   var FMAP = { growth: 'marketing', adv: 'advisory' };
@@ -3493,8 +3498,11 @@ DC.page('become-partner', Component);
   /* a consultant can handle several services: list them in services: [...] in TEAM above */
   var SERVICE = { setup: 'Company Formation', bank: 'Banking & Finance', tax: 'Accounting & Tax', marketing: 'Digital Marketing', tech: 'Technology', property: 'Real Estate', pro: 'PRO Services', advisory: 'Business Advisory' };
   var SVCBOOK = { setup: ['business-setup', 'book'], bank: ['banking-finance', 'book'], tax: ['accounting-tax', 'enquire'], marketing: ['digital-marketing', 'book'], tech: ['technology', 'book'], property: ['real-estate', 'book'], pro: ['corporate-services', 'book'], advisory: ['business-advisory', 'book'] };
-  function does(m, k) { return (m.services || [m.key]).indexOf(k) >= 0; }
-  function byKey(k) { return SERVICE[k] && TEAM.some(function (m) { return does(m, k); }) ? { role: SERVICE[k] } : null; }
+  var FALLBACK = { pro: 'setup' };   /* service with nobody tagged -> show this team instead */
+  function has(k) { return TEAM.some(function (m) { return (m.services || []).indexOf(k) >= 0; }); }
+  function eff(k) { return has(k) ? k : (FALLBACK[k] || k); }
+  function does(m, k) { return (m.services || [m.key]).indexOf(eff(k)) >= 0; }
+  function byKey(k) { return SERVICE[k] && TEAM.some(function (m) { return does(m, k); }) ? { role: SERVICE[eff(k)] === SERVICE[k] ? SERVICE[k] : SERVICE[k] } : null; }
   function avatar(m) {
     if (m.photo) return m.photo;
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + m.c1 + '"/><stop offset="1" stop-color="' + m.c2 + '"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><circle cx="32" cy="25" r="11" fill="#fff" fill-opacity=".92"/><path d="M11 64c2-14 10-20 21-20s19 6 21 20z" fill="#fff" fill-opacity=".92"/></svg>';
@@ -3588,7 +3596,7 @@ DC.page('become-partner', Component);
       var sel = Array.prototype.filter.call(root.querySelectorAll('select'), function (x) { return /video call/i.test(x.textContent); })[0];
       if (sel) { Array.prototype.forEach.call(sel.options, function (o) { if (/video call/i.test(o.text)) sel.value = o.value; }); sel.dispatchEvent(new Event('change', { bubbles: true })); }
       var note = root.querySelector('textarea');
-      if (note && !note.value) note.value = 'I would like an online meeting with your ' + m.role + ' specialist.';
+      if (note && !note.value) note.value = 'I would like an online meeting with ' + m.name + (focus && SERVICE[focus] ? ' about ' + SERVICE[focus] : '') + '.';
     }, 450);
   }
   function render() {
@@ -3611,7 +3619,7 @@ DC.page('become-partner', Component);
       ph.appendChild(el('span', 'cn-badge', 'Available now'));
       card.appendChild(ph);
       var body = el('div', 'cn-body');
-      var nm = el('div', 'cn-nm'); nm.appendChild(el('b', null, m.name)); nm.appendChild(el('span', null, m.role + ' specialist'));
+      var nm = el('div', 'cn-nm'); nm.appendChild(el('b', null, m.name)); nm.appendChild(el('span', null, m.role));
       body.appendChild(nm); var st = stars(m); if (st) body.appendChild(st);
       var tg = el('div', 'cn-tags'); m.tags.forEach(function (t) { tg.appendChild(el('span', null, t)); }); body.appendChild(tg);
       var ac = el('div', 'cn-acts');
