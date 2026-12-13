@@ -306,6 +306,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
 .pacts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pacts2 .btn{min-height:44px;padding:0 18px;font-size:14px}
 .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.pnav button{border:0;background:none;color:var(--mute);font:500 13.5px Inter,sans-serif;cursor:pointer;padding:6px 0}.pnav button:hover{color:var(--v)}
 @media(max-width:760px){.pcard{grid-template-columns:1fr}.pvis.mini{border-radius:30px 30px 0 0;min-height:200px}.pbody ul{grid-template-columns:1fr}}
+.bt2 .tf{flex-wrap:nowrap}.bt2 .tf .pr{min-width:0}.bt2 .op{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--v);display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,transform .3s}.bt2 .op svg{width:16px;height:16px}.bt2:hover .op{background:var(--v);color:#fff;transform:translate(2px,-2px)}.bt2.big .op{background:rgba(255,255,255,.16);color:#fff}.bt2.big:hover .op{background:#fff;color:var(--v3)}
 </style>
 </head>
 <body data-topic="digital marketing">
@@ -346,7 +347,6 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
   <div class="wrap">
     <div class="head l"><h2 class="rv">Our services</h2><p class="rv">We only recommend the ones that fit your goals and budget. Open any service for a short guide, prices and an interactive preview.</p></div>
     <div class="bento" id="bento"></div>
-    <div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt" hidden><div class="pscrim" data-pclose></div><div class="pcard" id="pcard"></div></div>
   </div>
 </section>
 
@@ -444,7 +444,7 @@ play:'<div class="vf2"><span class="rc">● REC</span><span class="b1"></span><s
 star:'<div class="br2"><span class="lg2"></span><span class="sw2"></span><span class="sw2 c2"></span><span class="sw2 c3"></span><span class="sw2 c4"></span></div>',
 code:'<div class="bw2"><div class="tb"><i></i><i></i><i></i></div><div class="pg3"><i class="n"></i><i class="h"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>'};
 
-$('#bento').innerHTML=CH.map((s,i)=>`<a class="bt2 rv ${SIZE[i]}" href="${s.pg}" data-pop="${i}" aria-haspopup="dialog"><span class="ic">${P(ICO[s.shape]||ICO.target)}</span><span class="ar">${P(ARR)}</span><b>${s.n}</b><small>${s.h}</small>${SIZE[i]==='big'?`<em>${s.p}</em>`:''}<div class="mini m-${s.shape}" aria-hidden="true">${MINI[s.shape]||''}</div><span class="tf"><span class="pr">${s.price}</span><span class="lm">Learn more ${P('M5 12h14M13 6l6 6-6 6')}</span></span></a>`).join('');
+$('#bento').innerHTML=CH.map((s,i)=>`<a class="bt2 rv ${SIZE[i]}" href="${s.pg}" aria-label="${s.n}: open the ${s.n} page"><span class="ic">${P(ICO[s.shape]||ICO.target)}</span><b>${s.n}</b><small>${s.h}</small>${SIZE[i]==='big'?`<em>${s.p}</em>`:''}<div class="mini m-${s.shape}" aria-hidden="true">${MINI[s.shape]||''}</div><span class="tf"><span class="pr">${s.price}</span><span class="op" title="Open page">${P('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5')}</span></span></a>`).join('');
 $('#plist').innerHTML=PLANS.map((p,i)=>`<a href="${BUY+p.go}" data-i="${i}"><small>${pad(i)}</small><b>${p.n}</b><em>AED ${p.amt}${p.per==='one-time'?'':p.per}</em></a>`).join('');
 $('#flow').innerHTML=FLOW.map((f,i)=>`<div class="rv"><em>${pad(i)}</em><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
 
@@ -466,18 +466,6 @@ $$('.rv').forEach(el=>io.observe(el));
 const secs=$$('[data-shape]');let shapeKey='sphere',side='r';
 function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${h>0?scrollY/h:0})`;
  const mid=innerHeight*.5;for(const s of secs){const b=s.getBoundingClientRect();if(b.top<=mid&&b.bottom>mid){shapeKey=s.dataset.shape==='hover'?hovShape:s.dataset.shape;side=s.dataset.side;break}}}
-function openPop(i){const s=CH[i],n=CH.length;$('#pcard').innerHTML=`<button class="px" type="button" data-pclose aria-label="Close">×</button>
- <div class="pvis mini m-${s.shape}" aria-hidden="true">${MINI[s.shape]||''}</div>
- <div class="pbody"><span class="pk">${pad(i)} · Digital Marketing</span><h3 id="popt">${s.n}</h3><p class="ph">${s.h}</p><p>${s.p}</p>
- <ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>
- <div class="pprice">${s.price}</div>
- <div class="pacts2"><a class="btn" href="${s.pg}">Learn more ${P('M5 12h14M13 6l6 6-6 6')}</a><a class="btn ghost" href="${BUY+s.go}">${s.gl}</a><a class="btn ghost" href="#" data-consult>Consult now</a></div>
- <div class="pnav"><button type="button" data-pgo="${(i+n-1)%n}">← ${CH[(i+n-1)%n].n}</button><button type="button" data-pgo="${(i+1)%n}">${CH[(i+1)%n].n} →</button></div></div>`;
- const p=$('#pop');p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));document.body.style.overflow='hidden';hovShape=s.shape;onScroll();setTimeout(()=>{const x=$('#pcard .px');x&&x.focus()},50)}
-function closePop(){const p=$('#pop');p.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{p.hidden=true},300)}
-$('#bento').addEventListener('click',e=>{const a=e.target.closest('[data-pop]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();openPop(+a.dataset.pop)});
-$('#pop').addEventListener('click',e=>{if(e.target.closest('[data-pclose]'))closePop();const g=e.target.closest('[data-pgo]');if(g)openPop(+g.dataset.pgo);if(e.target.closest('[data-consult]'))closePop()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pop').hidden)closePop()});
 let hovShape='target';$$('#bento a').forEach((a,i)=>{const f=()=>{hovShape=CH[i].shape;onScroll()};a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
