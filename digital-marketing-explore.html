@@ -146,7 +146,7 @@ section{padding:clamp(80px,12vh,140px) 0}
 /* footer */
 footer{padding:80px 0 28px;position:relative;overflow:hidden;border-top:1px solid var(--line)}
 footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;height:420px;background:radial-gradient(50% 50% at 50% 50%,rgba(166,193,255,.75),rgba(166,193,255,.25) 45%,transparent 70%);filter:blur(20px);pointer-events:none}
-.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px;position:relative}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px;position:relative}
 .ft h4{margin:0 0 14px;font:500 13px Inter,sans-serif;color:var(--mute)}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
 .ft ul a:hover{color:var(--glow)}
@@ -249,7 +249,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
     <p class="lead rv">Not every business needs SEO, ads, influencers and video. We find what will work for yours, then run it, and report every month.</p>
     <div class="row rv">
       <a href="index.html#digital-marketing?product=strat" class="btn amber">Get my free strategy <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#channels" class="btn ghost">Explore channels</a><a href="#" class="btn ghost" data-consult>Consult now</a>
+      <a href="#services" class="btn ghost">Explore services</a><a href="#" class="btn ghost" data-consult>Consult now</a>
     </div>
     <div class="stats rv">
       <div><b>Free</b><span>Strategy session</span></div>
@@ -259,21 +259,9 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
   </div>
 </section>
 
-<div id="channels" data-shape="svc" data-side="l">
-  <div class="stick">
-    <div class="wrap">
-      <div class="head"><h2 class="rv">Ten channels</h2><p class="rv">We only recommend the ones that fit your goals and budget. Tap a card or keep scrolling.</p></div>
-      <div class="svwrap">
-        <div class="stage"><div class="lbl"><b id="bigN">01</b><span id="smallN">Strategy</span></div></div>
-        <div><div class="view"><div class="track" id="track"></div></div><div class="dots" id="dots"></div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="services" data-shape="drift" data-side="c">
+<section id="services" data-shape="hover" data-side="c">
   <div class="wrap">
-    <div class="head l"><h2 class="rv">Every service, explained</h2><p class="rv">Open any service for a short guide, prices and an interactive preview.</p></div>
+    <div class="head l"><h2 class="rv">Our services</h2><p class="rv">We only recommend the ones that fit your goals and budget. Open any service for a short guide, prices and an interactive preview.</p></div>
     <div class="bento" id="bento"></div>
   </div>
 </section>
@@ -315,9 +303,8 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
         <a class="mail" href="mailto:solutions@360bsn.com">solutions@360bsn.com</a>
         <a href="tel:+971585851360" style="color:var(--mute)">+971 58 585 1360</a>
       </div>
-      <div><h4>360 Business Solutions</h4><ul>
-        <li><a href="index.html#home">Home</a></li><li><a href="index.html#digital-marketing">Buying portal</a></li><li><a href="index.html#about">About us</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="index.html#business-setup">Company Formation</a></li>
-      </ul></div>
+      <div><h4>360 Business Solutions</h4><ul><li><a href="index.html#home">Home</a></li><li><a href="index.html#digital-marketing">Digital Marketing buying portal</a></li><li><a href="index.html#about">About us</a></li></ul></div>
+      <div><h4>Our main services</h4><ul><li><a href="index.html#business-setup">Company Formation</a></li><li><a href="index.html#banking-finance">Banking Services</a></li><li><a href="index.html#accounting-tax">Accounting & Bookkeeping</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="index.html#real-estate">Real Estate</a></li><li><a href="index.html#corporate-services">PRO Services</a></li><li><a href="index.html#business-advisory">Business Advisory</a></li></ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="https://wa.me/971585851360">WhatsApp</a></li><li><a href="#" data-consult>Consult now</a></li><li><a href="tel:+97144580144">+971 4 458 0144</a></li><li><span style="color:var(--mute)">Gulf Towers, B2 Block, Office 704, Oud Metha, Dubai</span></li>
       </ul></div>
@@ -359,11 +346,6 @@ const FLOW=[['Discover','Six quick questions about your goals, customers and bud
 
 
 const pad=i=>String(i+1).padStart(2,'0');
-$('#track').innerHTML=CH.map((s,i)=>`<article class="card" data-i="${i}" tabindex="0" aria-label="${s.n}">
- <div class="top"><span class="num">${pad(i)}</span>${P(ARR)}</div><span class="nm">${s.n}</span>
- <div class="body"><h3>${s.h}</h3><p>${s.p}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>
- <span class="price">${s.price}</span><div class="gos"><a href="${BUY+s.go}" class="go">${s.gl} ${P('M5 12h14M13 6l6 6-6 6')}</a><a href="${s.pg}" class="go2">Learn more</a></div></div></article>`).join('');
-$('#dots').innerHTML=CH.map(()=>'<i></i>').join('');
 const ICO={target:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h0',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',chart:'M4 19V9M10 19V5M16 19v-7M22 19H2',heart:'M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',people:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M16 3.5a4 4 0 010 7M22 21v-1a6 6 0 00-4-5.6',spark:'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z',play:'M4 6h16v12H4zM10 9l5 3-5 3z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',code:'M8 9l-3 3 3 3M16 9l3 3-3 3M14 5l-4 14'};
 const SIZE=['big','wide','','','','wide','wide','','',''];
 $('#bento').innerHTML=CH.map((s,i)=>`<a class="bt2 rv ${SIZE[i]}" href="${s.pg}"><span class="ic">${P(ICO[s.shape]||ICO.target)}</span><span class="ar">${P(ARR)}</span><b>${s.n}</b><small>${s.h}</small>${SIZE[i]==='big'?`<em>${s.p}</em>`:''}<span class="pr">${s.price}</span></a>`).join('');
@@ -385,17 +367,11 @@ var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target
 $$('.rv').forEach(el=>io.observe(el));
 
 
-const svSec=$('#channels'),cards=$$('.card'),dots=$$('#dots i');let svI=-1;
-function setSv(i){if(i===svI)return;svI=i;cards.forEach((c,j)=>c.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));
- const off=(matchMedia('(max-width:900px)').matches?64:170)*i+16*i;$('#track').style.transform=`translateX(${-off}px)`;$('#bigN').textContent=pad(i);$('#smallN').textContent=CH[i].n}
-cards.forEach((c,i)=>{const jump=()=>{const r=svSec.getBoundingClientRect();const span=svSec.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+span*(i+.5)/CH.length,behavior:RM?'auto':'smooth'})};
- c.addEventListener('click',e=>{if(!e.target.closest('a'))jump()});c.addEventListener('keydown',e=>{if(e.key==='Enter')jump()})});
-
 const secs=$$('[data-shape]');let shapeKey='sphere',side='r';
 function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform=`scaleX(${h>0?scrollY/h:0})`;
-  const r=svSec.getBoundingClientRect(),span=svSec.offsetHeight-innerHeight;setSv(Math.floor(Math.min(.999,Math.max(0,-r.top/span))*CH.length));
- const mid=innerHeight*.5;for(const s of secs){const b=s.getBoundingClientRect();if(b.top<=mid&&b.bottom>mid){shapeKey=s.dataset.shape==='svc'?CH[svI].shape:s.dataset.shape;side=s.dataset.side;break}}}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{svI=-1;onScroll()});onScroll();
+ const mid=innerHeight*.5;for(const s of secs){const b=s.getBoundingClientRect();if(b.top<=mid&&b.bottom>mid){shapeKey=s.dataset.shape==='hover'?hovShape:s.dataset.shape;side=s.dataset.side;break}}}
+let hovShape='target';$$('#bento a').forEach((a,i)=>{const f=()=>{hovShape=CH[i].shape;onScroll()};a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const mouse={x:innerWidth/2,y:innerHeight/2,nx:0,ny:0};
 if(matchMedia('(pointer:fine)').matches&&!RM){document.body.classList.add('cc');const cur=$('#cur'),halo=$('#halo');let hx=mouse.x,hy=mouse.y;
