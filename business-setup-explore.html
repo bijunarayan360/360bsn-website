@@ -312,9 +312,37 @@ footer .ft .logo img{height:auto!important;width:clamp(230px,22vw,320px)!importa
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ft{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr))}
 .l2{display:none}@media(max-width:560px){#backfab .l1{display:none}#backfab .l2{display:inline}}
+
+/*TNAV*/
+#tnav{position:fixed;top:14px;left:14px;right:14px;z-index:72;display:flex;align-items:center;gap:8px;pointer-events:none}
+#tnav>*{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(12,44,120,.14);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#0C2C78;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px -16px rgba(12,44,120,.55);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+#tnav>*:hover{transform:translateY(-1px)}
+#tnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tnav .th{width:40px;padding:0;justify-content:center}
+#tnav .ts{margin-left:auto;background:#0C2C78;color:#fff;border-color:#0C2C78}#tnav .ts:hover{background:#2150BE}
+#tnav .ts .s2{display:none}
+#fabs{display:none!important}
+@media(max-width:600px){#tnav{top:10px;left:10px;right:10px}#tnav>*{height:38px;padding:0 12px;font-size:13px}#tnav .th{width:38px}#tnav .ts .s1{display:none}#tnav .ts .s2{display:inline}}
+
+/*TNAV*/
+#tnav{position:fixed;top:14px;left:14px;right:14px;z-index:72;display:flex;align-items:center;gap:8px;pointer-events:none}
+#tnav>*{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(12,44,120,.14);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#0C2C78;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px -16px rgba(12,44,120,.55);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+#tnav>*:hover{transform:translateY(-1px)}
+#tnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tnav .th{width:40px;padding:0;justify-content:center}
+#tnav .ts{margin-left:auto;background:#0C2C78;color:#fff;border-color:#0C2C78}#tnav .ts:hover{background:#2150BE}
+#tnav .ts .s2{display:none}
+#fabs{display:none!important}
+nav.crumbs{margin-top:54px!important}
+@media(max-width:600px){#tnav{top:10px;left:10px;right:10px}#tnav>*{height:38px;padding:0 12px;font-size:13px}#tnav .th{width:38px}#tnav .ts .s1{display:none}#tnav .ts .s2{display:inline}}
 </style>
 </head>
 <body data-topic="company formation">
+<nav id="tnav" aria-label="Page navigation"><button type="button" id="tnback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><a class="th" href="index.html#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a class="ts" href="index.html#business-setup"><span class="s1">Company Formation services</span><span class="s2">Services</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav><script>document.getElementById("tnback").addEventListener("click",function(){if(history.length>1&&document.referrer){history.back()}else{location.href="index.html#business-setup"}});</script>
+
+
+
+
 <div id="bar"></div><div id="halo"></div>
 <div id="cur"><svg viewBox="0 0 24 24"><path d="M3.5 2.8 21 10.2l-8 2.3-3 8.2z" style="fill:rgba(var(--a),.45);stroke:var(--glow)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
 <button id="cfab" type="button" data-consult aria-label="Consult now"><span class="av3"><i>AK</i><i>LJ</i><i>HR</i></span><span class="t">Consult now</span><span class="live"></span></button>
@@ -330,7 +358,7 @@ footer .ft .logo img{height:auto!important;width:clamp(230px,22vw,320px)!importa
  <h1 class="rv" style="font-size:clamp(42px,6vw,88px);max-width:12ch"><span class="ln"><span>Your company,</span></span><span class="ln"><span style="color:var(--v)">step by step.</span></span></h1>
  <p class="lead rv">Free zone, mainland or offshore. Scroll to walk through how a UAE company is set up, from the first idea to your first invoice.</p>
  <div class="row rv"><a class="btn amber" href="index.html#business-setup">Compare &amp; buy a package <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#journey">Start the journey</a><a class="btn ghost" href="#" data-consult>Consult now</a></div>
- <div class="stats rv"><div><b>AED 4,888</b><span>Packages from</span></div><div><b>Authorized</b><span>Channel partners</span></div><div><b>ISO 9001</b><span>2015 certified</span></div></div>
+ <div class="stats rv"><div><b>AED 4,888</b><span>Packages from</span></div><div><b>Authorized</b><span>Channel partners</span></div><div><b>Since 2021</b><span>Serving UAE businesses</span></div></div>
 </div></section>
 
 <section id="journey" style="padding:0"><div class="jstick">
