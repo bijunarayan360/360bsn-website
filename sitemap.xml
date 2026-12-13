@@ -138,4 +138,10 @@
   <url><loc>https://360bsn.com/business-setup/guide</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://360bsn.com/technology/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://360bsn.com/accounting/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/banking/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/real-estate/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/pro-services/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/business-advisory/explore</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/tax-accounting/e-invoicing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://360bsn.com/business-guide/uae-e-invoicing-explained</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
