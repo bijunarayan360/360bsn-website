@@ -236,7 +236,7 @@ footer .ft .logo img{height:auto!important;width:clamp(230px,22vw,320px)!importa
 .circ .pl{fill:none;stroke:#6795FF;stroke-width:3;stroke-linecap:round;stroke-dasharray:60 1400;stroke-dashoffset:1460;animation:pulse 5.5s linear infinite;filter:drop-shadow(0 0 6px #6795FF)}
 @keyframes pulse{to{stroke-dashoffset:0}}
 .circ circle{fill:#071640;stroke:#A6C1FF;stroke-width:2;animation:nd 2.4s ease-in-out infinite alternate}@keyframes nd{to{fill:#2150BE}}
-.chip{position:relative;z-index:2;padding:34px 44px;border-radius:26px;border:2px solid rgba(166,193,255,.45);background:rgba(7,22,64,.75);box-shadow:0 0 0 8px rgba(33,80,190,.18),0 0 80px rgba(103,149,255,.35);animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.chip{position:relative;z-index:2;padding:34px 44px;border-radius:26px;border:2px solid rgba(166,193,255,.45);background:linear-gradient(135deg,#6795FF 0%,#2150BE 55%,#1A43A6 100%);box-shadow:0 0 0 8px rgba(103,149,255,.22),0 0 90px rgba(103,149,255,.55),inset 0 1px 0 rgba(255,255,255,.35);animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
 .chip::before,.chip::after{content:"";position:absolute;left:18px;right:18px;height:10px;background:repeating-linear-gradient(90deg,#A6C1FF 0 6px,transparent 6px 22px);opacity:.6}.chip::before{top:-12px}.chip::after{bottom:-12px}
 .chip img{display:block;width:clamp(140px,20vw,260px);filter:brightness(0) invert(1)}
 @keyframes hin{from{opacity:0;transform:scale(.85)}}
