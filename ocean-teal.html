@@ -2237,6 +2237,9 @@ var SVC={
  'crm-software':{n:'CRM & business software',cat:'technology',about:'Set up CRM, invoicing and business software so your team works from day one.',inc:['Software selection','Setup and data import','Team training'],for:['Sales teams','Service companies','Growing SMEs']},
  'it-setup':{n:'IT setup',cat:'technology',about:'Email, devices, domains and security for your new company.',inc:['Domain and email','Devices and accounts','Basic security'],for:['New companies','Small offices','Remote teams']}};
 var SDESC={branch:'A branch extends your existing UAE company into another emirate, the mainland or a free zone, under the same legal entity.',subsidiary:'A subsidiary is a new UAE company owned by your existing company, keeping liabilities separate from the parent.',holding:'A holding company owns shares, property or intellectual property of your other companies, which can simplify ownership and succession.',foundation:'A foundation (for example in ADGM or DIFC) holds family or business assets for asset protection and succession planning.',structuring:'Structuring reviews how your companies are owned and can reorganise shareholdings and tax positions across the group.',foreign:'A foreign branch is a UAE branch of a company that is registered outside the UAE, letting it operate here without forming a new company.',trust:'A trust arrangement holds assets for beneficiaries, used for family wealth, succession and protection.',offshore:'An offshore company (RAK ICC or JAFZA Offshore) is used for holding assets and international business; it cannot trade inside the UAE.'};
+var SFP={"audit-support": "3,500", "offshore-business-account": "3,000", "pos-machines": "500", "payment-gateway": "1,500", "crm-software": "5,000", "ai-bots-automation": "6,000", "it-setup": "1,500", "mobile-apps": "25,000", "ecommerce-store": "15,000", "buy-property": "2% of price", "sell-rent-property": "2% of price", "property-management": "5% of rent", "commercial-space": "5% of annual rent", "licence-renewal": "1,500", "company-amendments": "1,500", "document-attestation": "250", "company-liquidation": "5,000", "freelance-visa": "7,500", "wps-payroll": "500", "government-approvals": "1,500", "restructuring": "10,000", "market-entry": "7,500", "compliance-check": "2,500", "tax-planning": "3,500", "vat-return-filing": "99/mo", "corporate-tax-return": "1,500", "seo": "2,500/mo", "social-media": "599/mo", "paid-ads": "1,500/mo", "branding": "2,500", "content-marketing": "2,500", "website-design": "8,000", "business-plan": "4,500", "visa-services": "2,600", "golden-visa": "13,900"};
+function fpTxt(v){return /%/.test(v)?v:'AED '+v}
+var STFP={branch:'15,000',subsidiary:'15,000',holding:'15,000',foundation:'15,000',structuring:'5,000',foreign:'25,000',trust:'20,000',offshore:'10,000'};
 var TOPICPAGE={'business-setup':'#business-setup','tax-accounting':'#accounting-tax',banking:'#banking-finance','real-estate':'#real-estate','digital-marketing':'#digital-marketing',technology:'#technology','pro-services':'#corporate-services','business-advisory':'#business-advisory'};
 function gt(g){return g.t||'business-setup'}
 var GTAB='business-setup';
@@ -2277,8 +2280,8 @@ function pCat(c){
     '</div></div></section>';
   var subs='<section class="sec"><h2>'+(bs?'Ways to set up':'Services')+'</h2><p class="sub">'+(bs?'Each option has its own page with a full explanation, prices and documents.':'Tap a service for a short explanation, price and what is included.')+'</p><div class="cards">'+c.subs.map(function(s){var sv=SVC[s[0]],tag='',pr='',d='';
       if(s[0]==='free-zone'){tag='<span class="badge">BUY ONLINE</span>';pr='from AED 4,888';d='Licence in a free zone with 100% ownership. Compare 8 zones and pay online.'}
-      else if(s[0]==='special-structures'){tag='<span class="badge c">CONSULTATION</span>';pr='Free consultation';d='Branch, subsidiary, holding, foundation, trust, foreign branch and structuring.'}
-      else if(sv){tag=sv.p?'<span class="badge">BUY ONLINE</span>':(sv.tag?'<span class="badge c">'+sv.tag+'</span>':'<span class="badge q">GET A QUOTE</span>');pr=sv.p?fmt(sv.p)+(sv.star?'*':'')+(sv.per||''):(sv.price||'On request');d=sv.about.split('. ')[0]+'.'}
+      else if(s[0]==='special-structures'){tag='<span class="badge c">CONSULTATION</span>';pr='from AED 5,000';d='Branch, subsidiary, holding, foundation, trust, foreign branch and structuring.'}
+      else if(sv){tag=sv.p?'<span class="badge">BUY ONLINE</span>':(sv.tag?'<span class="badge c">'+sv.tag+'</span>':'<span class="badge q">GET A QUOTE</span>');pr=sv.p?fmt(sv.p)+(sv.star?'*':'')+(sv.per||''):(SFP[s[0]]?(/%/.test(SFP[s[0]])?SFP[s[0]]:'from '+fpTxt(SFP[s[0]])):(sv.price||'On request'));d=sv.about.split('. ')[0]+'.'}
       return '<a class="card" href="#/'+c.id+'/'+s[0]+'">'+tag+'<b>'+s[1]+'</b><p>'+d+'</p><div class="row"><span class="pr">'+pr+'</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>';
   var extra=bs?'<section class="sec"><h2>Free zone or mainland?</h2><p class="sub">The short version. The full comparison is on each page.</p><div class="vs"><div><h3>Free zone company</h3><ul><li>100% foreign ownership</li><li>Lower cost, simpler setup, buy online</li><li>Best for services, consulting, e-commerce and international trade</li><li>Trades inside the UAE through local distributors</li></ul></div><div><h3>Mainland company</h3><ul><li>Trade anywhere in the UAE, including government</li><li>Open a shop, restaurant or warehouse</li><li>Licensed by DET in Dubai</li><li>Higher setup cost, instant quote online</li></ul></div></div></section>'+
     '<section class="sec"><h2>How it works</h2><div class="steps"><div><b>Choose</b>Read the guides or compare prices.</div><div><b>Buy online</b>Pay securely; VAT invoice instantly.</div><div><b>Upload documents</b>Passport and photo in your portal.</div><div><b>Get licensed</b>We handle approvals, licence and visas.</div></div></section>'+
@@ -2322,31 +2325,33 @@ function pZone(z){
 function pStructs(){
   setMeta('Holding Company, Foundation, Trust & Branch Setup in the UAE | 360','Branch licence, subsidiary, holding company, foundation, structuring, foreign branch and trust — book a free consultation.',{'@context':'https://schema.org','@graph':[bc([['Solutions'],['Business Setup'],['Special structures']])]});
   return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Sub-category')+crumbs([['Solutions','#/'],['Business Setup','#/business-setup'],['Special structures']])+'<div class="hgrid"><div><span class="eyebrow">Consultation</span><h1 data-split="1">Special <span>structures.</span></h1><p class="lead">Branches, subsidiaries, holding companies, foundations, trusts and group structuring need advice on jurisdiction, ownership and tax before a price can be given. Read a short guide to each, then book a free consultation.</p></div><aside class="buybox"><span class="tag c">FREE CONSULTATION</span><h3>Talk to a specialist</h3><ul><li>Free first consultation</li><li>Written proposal with fees</li><li>Approve and pay online</li></ul><div class="btns"><a class="btn" href="'+BUY+'?route=os">Book free consultation</a></div></aside></div></div></section>'+
-  '<div class="wrap"><section class="sec"><h2>Structures</h2><div class="cards">'+STRUCT.map(function(s){return '<a class="card" href="#/business-setup/special-structures/'+s[0]+'"><span class="badge c">CONSULTATION</span><b>'+s[1]+'</b><p>'+s[2]+'</p><div class="row"><span class="pr">Free consultation</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>'+
+  '<div class="wrap"><section class="sec"><h2>Structures</h2><div class="cards">'+STRUCT.map(function(s){return '<a class="card" href="#/business-setup/special-structures/'+s[0]+'"><span class="badge c">CONSULTATION</span><b>'+s[1]+'</b><p>'+s[2]+'</p><div class="row"><span class="pr">from AED '+STFP[s[0]]+'</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>'+
   faq([['Why is there no online price?','Cost depends on the jurisdiction, ownership and what the structure will hold, so we quote after a free consultation.'],['How long does setup take?','Simple branches and holding companies can take a few weeks; foundations and trusts take longer.'],['Can you handle Corporate Tax for the group?','Yes, our tax team advises on the structure and handles registrations and returns.']])+
   seoBox('/business-setup/special-structures','Holding Company, Foundation, Trust & Branch Setup in the UAE | 360','Branch licence, subsidiary…','Service, BreadcrumbList')+'</div>';
 }
 function pStruct(s){
   setMeta(s[1]+' Setup in the UAE | 360 Business Solutions',SDESC[s[0]],{'@context':'https://schema.org','@graph':[bc([['Solutions'],['Business Setup'],['Special structures'],[s[1]]]),{'@type':'Service',name:s[1]+' setup',areaServed:'AE'}]});
   var url=BUY+'?stype='+s[0];MB={l:s[1],p:'Free consultation',h:url,b:'Book'};
-  return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Detail')+crumbs([['Solutions','#/'],['Business Setup','#/business-setup'],['Special structures','#/business-setup/special-structures'],[s[1]]])+'<div class="hgrid"><div><span class="eyebrow">Special structure</span><h1 data-split="1">'+s[1]+' <span>in the UAE.</span></h1>'+short(SDESC[s[0]])+'</div><aside class="buybox"><span class="tag c">FREE CONSULTATION</span><h3>'+s[1]+'</h3><p style="margin:6px 0 14px;color:var(--muted);font-size:14px">Priced after a free consultation, because jurisdiction and ownership change the cost.</p><div class="btns"><a class="btn" href="'+url+'">Book free consultation</a></div></aside></div></div></section>'+
+  return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Detail')+crumbs([['Solutions','#/'],['Business Setup','#/business-setup'],['Special structures','#/business-setup/special-structures'],[s[1]]])+'<div class="hgrid"><div><span class="eyebrow">Special structure</span><h1 data-split="1">'+s[1]+' <span>in the UAE.</span></h1>'+short(SDESC[s[0]])+'</div><aside class="buybox"><span class="tag c">FREE CONSULTATION</span><h3>'+s[1]+'</h3><div class="from">Starting from<strong>AED '+STFP[s[0]]+'</strong></div><p style="margin:6px 0 14px;color:var(--muted);font-size:13.5px">Final price confirmed after a free consultation, because jurisdiction and ownership change the cost.</p><div class="btns"><a class="btn" href="'+url+'">Book free consultation</a></div></aside></div></div></section>'+
   '<div class="wrap"><section class="sec"><h2>How it works</h2><div class="steps"><div><b>Consultation</b>Tell us your goal; we review ownership and tax.</div><div><b>Proposal</b>Structure, jurisdiction and fees in writing.</div><div><b>Approve &amp; pay</b>Online, in your portal.</div><div><b>Setup</b>We handle registrations and documents.</div></div></section>'+
   faq([['What does the consultation cover?','Your goals, the right jurisdiction, ownership, tax and a written proposal with fees.'],['Is the first consultation free?','Yes, the first consultation is free.']])+band('Book your free consultation','A specialist will contact you within one working day.','<a class="btn" href="'+url+'">Book now</a>')+seoBox('/business-setup/special-structures/'+s[0],s[1]+' Setup in the UAE | 360',SDESC[s[0]].slice(0,80)+'…','Service, BreadcrumbList, FAQPage')+'</div>';
 }
 function pSvc(id){
-  var s=SVC[id],c=cat(s.cat);var price=s.p?fmt(s.p)+(s.star?'*':'')+(s.per||''):(s.price||'On request');
+  var s=SVC[id],c=cat(s.cat);var fpv=!s.p&&SFP[id];var price=s.p?fmt(s.p)+(s.star?'*':'')+(s.per||''):(fpv?(/%/.test(fpv)?fpv:'From '+fpTxt(fpv)):(s.price||'On request'));
   var buy=s.buy||(s.p?(window.__SITE?TOPICPAGE[s.cat]:BUY):'#');var bl=s.buyL||(s.p?'Buy now':'Get a quote');
   MB={l:s.n,p:price,h:buy,b:s.p?'Buy':'Quote'};
   var sq=SFAQ[id]||[];var gr=[bc([['Solutions'],[c.n],[s.n]]),s.p?{'@type':'Service',name:s.n,offers:{'@type':'Offer',price:s.p,priceCurrency:'AED'}}:{'@type':'Service',name:s.n}];if(sq.length)gr.push({'@type':'FAQPage',mainEntity:sq.map(function(x){return {'@type':'Question',name:x[0],acceptedAnswer:{'@type':'Answer',text:x[1]}}})});
   setMeta(s.n+' in Dubai | 360 Business Solutions',s.about,{'@context':'https://schema.org','@graph':gr});
   var rg=GUIDES.filter(function(x){return gt(x)===s.cat}).slice(0,3);
-  return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Detail')+crumbs([['Solutions','#/'],[c.n,'#/'+c.id],[s.n]])+'<div class="hgrid"><div><span class="eyebrow">'+c.n+'</span><h1 data-split="1">'+s.n+'</h1>'+short(s.about)+'</div><aside class="buybox"><span class="tag'+(s.p?'':' c')+'">'+(s.tag||(s.p?'BUY ONLINE':'GET A QUOTE'))+'</span><h3>'+s.n+'</h3><div class="from">'+(s.p?'Price':'')+'<strong>'+price+'</strong></div>'+(s.star?'<p class="split">*From price; depends on the bank and your profile.</p>':'')+'<ul>'+s.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul><div class="btns"><a class="btn" href="'+buy+'">'+bl+'</a><a class="btn2" href="#" data-consult>Talk to an expert</a></div></aside></div></div></section>'+
+  return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Detail')+crumbs([['Solutions','#/'],[c.n,'#/'+c.id],[s.n]])+'<div class="hgrid"><div><span class="eyebrow">'+c.n+'</span><h1 data-split="1">'+s.n+'</h1>'+short(s.about)+'</div><aside class="buybox"><span class="tag'+(s.p?'':' c')+'">'+(s.tag||(s.p?'BUY ONLINE':'GET A QUOTE'))+'</span><h3>'+s.n+'</h3><div class="from">'+(s.p?'Price':'')+'<strong>'+price+'</strong></div>'+(s.star?'<p class="split">*From price; depends on the bank and your profile.</p>':'')+(fpv?'<p class="split">Starting price. We confirm the final price after a short consultation, before you pay.</p>':'')+'<ul>'+s.inc.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul><div class="btns"><a class="btn" href="'+buy+'">'+bl+'</a><a class="btn2" href="#" data-consult>Talk to an expert</a></div></aside></div></div></section>'+
   '<div class="wrap">'+(s.docs?'<section class="sec"><h2>Documents you’ll need</h2><div class="cards">'+s.docs.map(function(d){return '<div class="card"><b style="font-size:15px">'+d+'</b></div>'}).join('')+'</div></section>':'')+'<section class="sec"><h2>Who needs it</h2><div class="cards">'+s.for.map(function(f){return '<div class="card"><b style="font-size:16px">'+f+'</b></div>'}).join('')+'</div></section>'+
   (sq.length?faq(sq):'')+(rg.length?'<section class="sec"><h2>Related guides</h2><div class="cards">'+rg.map(function(x){return '<a class="card" href="#/business-guide/'+x.id+'"><span class="badge q">GUIDE</span><b>'+x.n+'</b><p>'+x.d+'</p></a>'}).join('')+'</div></section>':'')+
   '<section class="sec"><h2>Other '+c.n+' services</h2><div class="cards">'+c.subs.filter(function(x){return x[0]!==id}).map(function(x){var o=SVC[x[0]];return '<a class="card" href="#/'+c.id+'/'+x[0]+'"><b>'+x[1]+'</b><div class="row"><span class="pr">'+(o&&o.p?fmt(o.p):(o&&o.price)||'')+'</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>'+
   band(s.p?'Add it to your order':'Get a quote',s.p?'Buy online with your company setup, or on its own.':'A specialist will reply within one working day.','<a class="btn" href="'+buy+'">'+bl+'</a>')+seoBox('/'+c.id+'/'+id,s.n+' in Dubai | 360',s.about.slice(0,80)+'…',(s.p?'Service + Offer':'Service')+', BreadcrumbList')+'</div>';
 }
 /* ---- business guides (where / how / licence types / costs) ---- */
+var OZFP={'DSO':'12,500','Dubai South':'12,000','Expo City':'15,000','DIFC':'50,000','ADGM':'30,000','KEZAD':'9,450','SRTIP':'5,500','Hamriyah Free Zone':'12,000','RAK Digital Assets Oasis':'7,250','UAQ Free Trade Zone':'5,500'};
+var MLFP={'abu-dhabi':'20,000','sharjah':'15,000','ajman':'12,000','ras-al-khaimah':'12,000','umm-al-quwain':'10,000','fujairah':'12,000'};
 var EMIRATES=[
  {id:'dubai',n:'Dubai',auth:'Department of Economy and Tourism (DET)',d:'The UAE’s commercial hub, with the widest choice of free zones and the most bank and client options.',z:['ifza','meydan','dmcc'],o:['DSO','Dubai South','Expo City','DIFC']},
  {id:'sharjah',n:'Sharjah',auth:'Sharjah Economic Development Department (SEDD)',d:'Lower costs with media, publishing, research and industrial free zones close to Dubai.',z:['shams','spc'],o:['SRTIP','Hamriyah Free Zone']},
@@ -2510,7 +2515,7 @@ function pGuideHub(){
   var body=tabs+(gs.length?'<section class="sec" style="padding-top:22px"><h2>'+c.n+' guides</h2><div class="cards">'+gs.map(function(g){return '<a class="card" href="#/business-guide/'+g.id+'"><span class="badge q">GUIDE</span><b>'+g.n+'</b><p>'+g.d+'</p><div class="row"><span></span><span class="go">Read →</span></div></a>'}).join('')+'</div></section>':'')+
     (GTAB==='business-setup'?'<section class="sec"><h2>Setup by emirate</h2><div class="subs" style="gap:8px">'+EMIRATES.map(function(e){return '<a href="#/business-setup/emirate/'+e.id+'">'+e.n+'</a>'}).join('')+'</div></section>':'')+
     (GTAB==='business-setup'?'<section class="sec"><h2>Setup by activity</h2><div class="cards">'+ACTS.map(function(a){return '<a class="card" href="#/business-setup/activity/'+a.id+'"><b>'+a.n+'</b><p>'+a.d+'</p></a>'}).join('')+'</div></section>':'')+
-    '<section class="sec"'+(gs.length?'':' style="padding-top:22px"')+'><h2>Services explained</h2><div class="cards">'+c.subs.map(function(x){var o=SVC[x[0]];return '<a class="card" href="#/'+c.id+'/'+x[0]+'"><b>'+x[1]+'</b><p>'+(o?o.about.split('. ')[0]+'.':(x[0]==='free-zone'?'Compare 8 free zones and buy online.':'Branch, subsidiary, holding, foundation, trust and offshore.'))+'</p><div class="row"><span class="pr">'+(o&&o.p?fmt(o.p):'')+'</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>';
+    '<section class="sec"'+(gs.length?'':' style="padding-top:22px"')+'><h2>Services explained</h2><div class="cards">'+c.subs.map(function(x){var o=SVC[x[0]];return '<a class="card" href="#/'+c.id+'/'+x[0]+'"><b>'+x[1]+'</b><p>'+(o?o.about.split('. ')[0]+'.':(x[0]==='free-zone'?'Compare 8 free zones and buy online.':'Branch, subsidiary, holding, foundation, trust and offshore.'))+'</p><div class="row"><span class="pr">'+(o&&o.p?fmt(o.p):(SFP[x[0]]?(/%/.test(SFP[x[0]])?SFP[x[0]]:'from '+fpTxt(SFP[x[0]])):''))+'</span><span class="go">Learn more →</span></div></a>'}).join('')+'</div></section>';
   return gWrap('Level 2 · Guide hub',[['Solutions','#/'],['Guides']],'Guides for <span>UAE businesses.</span>','Short, practical answers for every part of running a company in the UAE. Pick a topic.','',body,seoBox('/guides','Guides: Business Setup, Tax, Banking & More in the UAE | 360','Plain-language guides…','BreadcrumbList, ItemList'));
 }
 function pGuide(id){
@@ -2554,8 +2559,8 @@ function pEm(id){
   setMeta('Business Setup in '+e.n+' — Free Zone & Mainland | 360','Start a company in '+e.n+': free zone packages'+(lo?' from '+fmt(lo):'')+', mainland licences from '+e.auth.replace(/^the /,'')+' and full setup support.',{'@context':'https://schema.org','@graph':[bc([['Solutions'],['Company Formation'],[e.n]])]});
   var aside=lo?'<aside class="buybox"><span class="tag">BUY ONLINE</span><h3>'+e.n+' free zones</h3><div class="from">Packages from<strong>'+fmt(lo)+'</strong></div><ul><li>Compare and pay online</li><li>Tabby or Tamara: pay in 4</li></ul><div class="btns"><a class="btn" href="'+BUY+'?route=fz">Choose my package</a><a class="btn2" href="'+BUY+'?view=compare">Compare prices</a></div></aside>':'<aside class="buybox"><span class="tag c">FREE CONSULTATION</span><h3>Set up in '+e.n+'</h3><p style="margin:6px 0 14px;color:var(--muted);font-size:14px">We confirm the right licence and cost for your activity.</p><div class="btns"><a class="btn" href="#" data-consult data-consult>Book free consultation</a></div></aside>';
   if(lo){var best=zs.slice().sort(function(a,b){return zfrom(a)-zfrom(b)})[0];MB={l:best.n,p:'from '+fmt(lo),h:BUY+'?zone='+best.id+'&visas=0'}}
-  var fz=(zs.length||e.o.length)?'<section class="sec"><h2>Free zones in '+e.n+'</h2><div class="cards">'+zs.map(function(z){return '<a class="card" href="#/business-setup/free-zone/'+ZINFO[z.id].slug+'"><span class="ic">'+(LOGOS[z.id]?'<img src="'+LOGOS[z.id]+'" alt="'+z.n+' logo">':z.lg)+'</span><b>'+z.n+'</b><div class="row"><span class="pr">from '+fmt(zfrom(z))+'</span><span class="go">Read guide →</span></div></a>'}).join('')+e.o.map(function(o){return '<div class="card"><span class="ic">'+(o.indexOf(' ')>0?o.split(' ').filter(function(w){return /^[A-Z]/.test(w)}).map(function(w){return w[0]}).join('').slice(0,4):o.slice(0,4))+'</span><b>'+o+'</b><div class="row"><span class="pr">Ask us</span><a class="go" href="#" data-consult data-consult>Get a quote →</a></div></div>'}).join('')+'</div></section>':'';
-  var ml='<section class="sec"><h2>Mainland company in '+e.n+'</h2><div class="vs"><div><h3>Who licenses it</h3><ul><li>Issued by '+e.auth+'</li><li>Trade anywhere in the UAE</li><li>Needs a registered office lease</li></ul></div><div><h3>Cost</h3><ul>'+(e.id==='dubai'?'<li>From about AED 22,095 with one partner visa</li><li><a style="color:var(--blue);font-weight:600" href="'+BUY+'?route=ml">Get an instant quote →</a></li>':'<li>Depends on activity, office and visas</li><li><a style="color:var(--blue);font-weight:600" href="#" data-consult data-consult>Ask for a quote →</a></li>')+'</ul></div></div></section>';
+  var fz=(zs.length||e.o.length)?'<section class="sec"><h2>Free zones in '+e.n+'</h2><div class="cards">'+zs.map(function(z){return '<a class="card" href="#/business-setup/free-zone/'+ZINFO[z.id].slug+'"><span class="ic">'+(LOGOS[z.id]?'<img src="'+LOGOS[z.id]+'" alt="'+z.n+' logo">':z.lg)+'</span><b>'+z.n+'</b><div class="row"><span class="pr">from '+fmt(zfrom(z))+'</span><span class="go">Read guide →</span></div></a>'}).join('')+e.o.map(function(o){return '<div class="card"><span class="ic">'+(o.indexOf(' ')>0?o.split(' ').filter(function(w){return /^[A-Z]/.test(w)}).map(function(w){return w[0]}).join('').slice(0,4):o.slice(0,4))+'</span><b>'+o+'</b><div class="row"><span class="pr">'+(OZFP[o]?'from AED '+OZFP[o]:'Ask us')+'</span><a class="go" href="#" data-consult data-consult>Get a quote →</a></div></div>'}).join('')+'</div></section>':'';
+  var ml='<section class="sec"><h2>Mainland company in '+e.n+'</h2><div class="vs"><div><h3>Who licenses it</h3><ul><li>Issued by '+e.auth+'</li><li>Trade anywhere in the UAE</li><li>Needs a registered office lease</li></ul></div><div><h3>Cost</h3><ul>'+(e.id==='dubai'?'<li>From about AED 22,095 with one partner visa</li><li><a style="color:var(--blue);font-weight:600" href="'+BUY+'?route=ml">Get an instant quote →</a></li>':'<li>From about AED '+(MLFP[e.id]||'15,000')+', depending on activity, office and visas</li><li>Final price confirmed after a free consultation</li><li><a style="color:var(--blue);font-weight:600" href="#" data-consult data-consult>Ask for a quote →</a></li>')+'</ul></div></div></section>';
   var others=EMIRATES.filter(function(x){return x.id!==id});
   return '<section class="hero"><div class="wrap">'+ptype('Level 3 · Emirate')+crumbs([['Solutions','#/'],['Company Formation','#/business-setup'],[e.n]])+'<div class="hgrid"><div><span class="eyebrow">Business setup by emirate</span><h1 data-split="1">Business setup in <span>'+e.n+'.</span></h1><p class="lead">'+e.d+(e.req?' We set up here on request — tell us what you need and we will confirm options and cost.':' We handle free zone and mainland setups here from start to finish.')+'</p></div>'+aside+'</div></div></section><div class="wrap">'+fz+ml+
    faq([['How long does setup take in '+e.n+'?','Most licences are issued within 1–4 weeks once documents are complete, depending on the authority and activity.'],['Do I need a physical office?','Mainland companies need a registered office lease; many free zones accept a flexi desk.']])+
@@ -2597,28 +2602,28 @@ window.SX_TOPICS={
    {id:'ct-reg',n:'Corporate Tax registration',d:'Mandatory for every UAE company',p:250},
    {id:'ct-ret',n:'Corporate Tax return',d:'Annual return prepared and filed',p:1500,est:1},
    {id:'goaml',n:'goAML registration',d:'AML portal registration for regulated businesses',p:500},
-   {id:'audit',n:'Audit support',d:'Audit-ready books and auditor coordination',type:'quote'},
-   {id:'tax-review',n:'Tax advisory & compliance review',d:'A review of your VAT and Corporate Tax position',type:'book'}],
+   {id:'audit',n:'Audit support',d:'Audit-ready books and auditor coordination',type:'quote',fp:'3,500'},
+   {id:'tax-review',n:'Tax advisory & compliance review',d:'A review of your VAT and Corporate Tax position',type:'book',fp:'1,500'}],
   guides:[['UAE VAT explained','#/business-guide/uae-vat-explained'],['Corporate Tax explained','#/business-guide/corporate-tax-explained'],['VAT deadlines & penalties','#/business-guide/vat-return-deadlines'],['When an audit is needed','#/business-guide/when-audit-needed']]},
  'banking-finance':{n:'Banking Services',crumb:'Banking Services',h1:'The right bank. <span>The right finance.</span>',lead:'Open an account online, or check what finance you could get in two minutes.',trust:['ISO 9001:2015 certified','Fintech lending partners','Network International POS partner'],
   items:[
    {id:'bank-acc',n:'Business bank account',d:'Mainland or free zone company — bank matched, KYC file prepared, followed up to activation',p:1000,star:1,rec:1},
-   {id:'offshore-acc',n:'Offshore company account',d:'Accounts for RAK ICC and JAFZA offshore companies',type:'quote'},
+   {id:'offshore-acc',n:'Offshore company account',d:'Accounts for RAK ICC and JAFZA offshore companies',type:'quote',fp:'3,000'},
    {id:'biz-loan',n:'Business loan',d:'SME loans, working capital and credit lines from banks and our fintech partners',type:'book'},
    {id:'trade',n:'Trade facilities',d:'Letters of credit, guarantees and trade loans',type:'book'},
-   {id:'pos',n:'POS machines',d:'Network International partner — plus POS from other banks and providers',type:'quote'},
-   {id:'gateway',n:'Payment gateway setup',d:'Online and payment-link payments, connected to your website',type:'quote'},
+   {id:'pos',n:'POS machines',d:'Network International partner — plus POS from other banks and providers',type:'quote',fp:'500'},
+   {id:'gateway',n:'Payment gateway setup',d:'Online and payment-link payments, connected to your website',type:'quote',fp:'1,500'},
    {id:'mortgage',n:'Mortgage',d:'Home and commercial property finance',type:'book'},
    {id:'nonbank',n:'Non-bank financing',d:'Finance from licensed non-bank lenders',type:'book'}],
   tool:'loan',guides:[['Documents for a business account','#/business-guide/business-bank-account-documents'],['Why accounts get rejected','#/business-guide/bank-account-rejections'],['Trade finance basics','#/business-guide/trade-finance-basics'],['Compare bank accounts','#/business-guide/compare-uae-bank-accounts'],['Business loans: types & eligibility','#/business-guide/business-loan-types-eligibility']]},
  'real-estate':{n:'Real Estate',crumb:'Real Estate',h1:'Buy, invest, earn. <span>Property made simple.</span>',lead:'Tell us what you need and book a viewing, valuation or consultation.',trust:['ISO 9001:2015 certified','Dubai freehold specialists','Mortgage support in-house','Golden Visa guidance'],
   items:[
-   {id:'buy',n:'Buy a property',d:'Shortlist, viewings and transfer support',type:'book',rec:1},
-   {id:'invest',n:'Investment consultation',d:'Off-plan and ready options matched to your budget',type:'book'},
-   {id:'sell',n:'Sell your property',d:'Free valuation, listing and buyer search',type:'book'},
-   {id:'pm',n:'Property management',d:'Tenants, rent collection and maintenance',type:'quote'},
-   {id:'lease',n:'Leasing',d:'Find tenants or rent a home or office',type:'quote'},
-   {id:'commercial',n:'Commercial & office space',d:'Offices, shops and warehouses',type:'quote'}],
+   {id:'buy',n:'Buy a property',d:'Shortlist, viewings and transfer support',type:'book',fp:'2% of price',rec:1},
+   {id:'invest',n:'Investment consultation',d:'Off-plan and ready options matched to your budget',type:'book',fp:'2% of price'},
+   {id:'sell',n:'Sell your property',d:'Free valuation, listing and buyer search',type:'book',fp:'2% of price'},
+   {id:'pm',n:'Property management',d:'Tenants, rent collection and maintenance',type:'quote',fp:'5% of rent'},
+   {id:'lease',n:'Leasing',d:'Find tenants or rent a home or office',type:'quote',fp:'5% of annual rent'},
+   {id:'commercial',n:'Commercial & office space',d:'Offices, shops and warehouses',type:'quote',fp:'5% of annual rent'}],
   tool:'yield',guides:[['Buying property as a foreigner','#/business-guide/buying-property-foreigner-dubai'],['Off-plan vs ready','#/business-guide/off-plan-vs-ready'],['Golden Visa through property','#/business-guide/golden-visa-through-property']]},
  'digital-marketing':{n:'Digital Marketing',crumb:'Digital Marketing',h1:'Get found. <span>Get chosen.</span>',lead:'Subscribe online to a monthly plan, or ask for a custom campaign.',trust:['ISO 9001:2015 certified','Monthly plans, no long contracts','You own your accounts & content','Pay in 4 with Tabby or Tamara'],
   items:[
@@ -2628,7 +2633,7 @@ window.SX_TOPICS={
    {id:'seo',n:'SEO',d:'Keyword plan, on-page fixes and monthly content',p:2500,per:'/month',est:1},
    {id:'ads',n:'Google & Meta ads management',d:'Setup, ad creative and optimisation (ad spend separate)',p:1500,per:'/month',est:1},
    {id:'brand',n:'Branding & logo',d:'Logo, colours, fonts and social kit',p:2500,est:1},
-   {id:'video',n:'Content, video & photo shoots',d:'Reels, product shoots and brand films',type:'quote'},
+   {id:'video',n:'Content, video & photo shoots',d:'Reels, product shoots and brand films',type:'quote',fp:'2,500'},
    {id:'audit',n:'Free marketing audit',d:'A quick review of your website and social pages',type:'book'}],
   guides:[['Marketing checklist for a new company','#/business-guide/marketing-checklist-new-company'],['SEO basics for Dubai businesses','#/business-guide/seo-basics-dubai']]},
  'technology':{n:'Technology',crumb:'Technology',h1:'Build it. Automate it. <span>Scale it.</span>',lead:'Buy a website package online, or tell us what you want to build.',trust:['ISO 9001:2015 certified','Mobile-ready, SEO-ready builds','English & Arabic available','Pay in 4 with Tabby or Tamara'],
@@ -2636,10 +2641,10 @@ window.SX_TOPICS={
    {id:'landing',n:'Landing page',d:'One focused page with lead form',p:3500,est:1},
    {id:'website',n:'Business website',d:'Up to 7 pages, mobile-ready, basic SEO',p:8000,rec:1,est:1},
    {id:'store',n:'E-commerce store',d:'Store with payments, delivery and product upload',p:15000,est:1},
-   {id:'ai-bot',n:'AI bots & automation',d:'Website and WhatsApp AI bots, workflow automation',type:'quote'},
-   {id:'crm',n:'CRM & business software',d:'Setup, data import and training',type:'quote'},
-   {id:'app',n:'Mobile app',d:'iPhone and Android apps',type:'quote'},
-   {id:'it',n:'IT setup & support',d:'Email, domain, devices and security',type:'quote'}],
+   {id:'ai-bot',n:'AI bots & automation',d:'Website and WhatsApp AI bots, workflow automation',type:'quote',fp:'6,000'},
+   {id:'crm',n:'CRM & business software',d:'Setup, data import and training',type:'quote',fp:'5,000'},
+   {id:'app',n:'Mobile app',d:'iPhone and Android apps',type:'quote',fp:'25,000'},
+   {id:'it',n:'IT setup & support',d:'Email, domain, devices and security',type:'quote',fp:'1,500'}],
   guides:[['How AI chatbots help small businesses','#/business-guide/ai-chatbots-small-business'],['Choosing a CRM','#/business-guide/choosing-a-crm'],['Company email & domain','#/business-guide/company-email-domain']]},
  'corporate-services':{n:'PRO Services',crumb:'PRO Services',h1:'Paperwork handled. <span>Business running.</span>',lead:'Add the visas and services you need and pay once. Everything else gets a quick quote.',trust:['ISO 9001:2015 certified','Visas inside the UAE','Renewal reminders included','Pay in 4 with Tabby or Tamara'],
   items:[
@@ -2649,24 +2654,24 @@ window.SX_TOPICS={
    {id:'ie-code',n:'Import / Export code',d:'Customs client code',p:750},
    {id:'chamber',n:'Chamber registration',d:'Chamber membership and certificate',p:2500},
    {id:'golden',n:'Golden Visa',d:'Eligibility check and full application',p:13900,star:1,novat:1},
-   {id:'renewal',n:'Licence renewal',d:'Renewal with reminders and no paperwork for you',type:'quote'},
-   {id:'amend',n:'Company amendments',d:'Activities, shareholders, name or manager',type:'quote'},
-   {id:'attest',n:'Document attestation & translation',d:'Degrees, certificates and company documents',type:'quote'},
-   {id:'ejari',n:'Ejari registration',d:'New tenancy registration or renewal',type:'quote'},
-   {id:'pro-ret',n:'PRO retainer',d:'A dedicated PRO for all your government work',type:'quote'},
-   {id:'office',n:'Office solutions',d:'Virtual office, flexi desk or private office',type:'quote'},
-   {id:'legal',n:'Legal advisory',d:'Contracts and shareholder agreements, arranged for you',type:'book'},
-   {id:'liquidation',n:'Company liquidation',d:'Clearances, liquidation and cancellation',type:'quote'}],
+   {id:'renewal',n:'Licence renewal',d:'Renewal with reminders and no paperwork for you',type:'quote',fp:'1,500'},
+   {id:'amend',n:'Company amendments',d:'Activities, shareholders, name or manager',type:'quote',fp:'1,500'},
+   {id:'attest',n:'Document attestation & translation',d:'Degrees, certificates and company documents',type:'quote',fp:'250'},
+   {id:'ejari',n:'Ejari registration',d:'New tenancy registration or renewal',type:'quote',fp:'500'},
+   {id:'pro-ret',n:'PRO retainer',d:'A dedicated PRO for all your government work',type:'quote',fp:'1,500/mo'},
+   {id:'office',n:'Office solutions',d:'Virtual office, flexi desk or private office',type:'quote',fp:'8,000/yr'},
+   {id:'legal',n:'Legal advisory',d:'Contracts and shareholder agreements, arranged for you',type:'book',fp:'2,500'},
+   {id:'liquidation',n:'Company liquidation',d:'Clearances, liquidation and cancellation',type:'quote',fp:'5,000'}],
   guides:[['UAE visa types explained','#/business-guide/uae-visa-types'],['Golden Visa eligibility','#/business-guide/golden-visa-eligibility'],['Licence renewal checklist','#/business-guide/licence-renewal-checklist']]},
  'business-advisory':{n:'Business Advisory',crumb:'Business Advisory',h1:'Clear plans. <span>Confident decisions.</span>',lead:'Book a session or buy a fixed-price plan. Bigger projects get a quick quote.',trust:['ISO 9001:2015 certified','Fixed prices, agreed upfront','Confidential, NDA on request','Pay in 4 with Tabby or Tamara'],
   items:[
    {id:'session',n:'Advisory session (1 hour)',d:'Video call or office meeting with an advisor',p:500,rec:1,est:1},
    {id:'plan',n:'Business plan',d:'Bank- and investor-ready plan with 3-year projections',p:4500,est:1},
    {id:'feas',n:'Feasibility study',d:'Market, costs and break-even for your idea',p:3500,est:1},
-   {id:'entry',n:'Market entry pack',d:'Structure, setup roadmap and partner introductions',type:'quote'},
-   {id:'restruct',n:'Restructuring',d:'Ownership, entities and operations review',type:'quote'},
-   {id:'taxplan',n:'Corporate Tax planning',d:'Structure and reliefs review',type:'quote'},
-   {id:'retainer',n:'Ongoing consulting',d:'Monthly advisory retainer',type:'quote'}],
+   {id:'entry',n:'Market entry pack',d:'Structure, setup roadmap and partner introductions',type:'quote',fp:'7,500'},
+   {id:'restruct',n:'Restructuring',d:'Ownership, entities and operations review',type:'quote',fp:'10,000'},
+   {id:'taxplan',n:'Corporate Tax planning',d:'Structure and reliefs review',type:'quote',fp:'3,500'},
+   {id:'retainer',n:'Ongoing consulting',d:'Monthly advisory retainer',type:'quote',fp:'3,000/mo'}],
   guides:[['Entering the UAE market','#/business-guide/entering-uae-market'],['Free zone Corporate Tax planning','#/business-guide/free-zone-tax-planning'],['When to restructure','#/business-guide/when-to-restructure']]}
 };
 window.SX_MOUNT=function(ROOT,topic){
@@ -2680,7 +2685,7 @@ window.SX_MOUNT=function(ROOT,topic){
  function asks(){return T.items.filter(function(it){return S.sel[it.id]&&!it.p})}
  function totals(){var sub=0,vat=0;priced().forEach(function(it){var v=it.p*q(it);sub+=v;if(!it.novat)vat+=v*0.05});return {sub:sub,vat:vat,total:sub+vat}}
  function card(it){var on=!!S.sel[it.id],ty=it.type||'buy';
-  var price=it.p?fmt(it.p)+(it.star?'*':'')+(it.per?'<small>'+it.per+'</small>':''):(ty==='book'?'Free consultation':'Get a quote');
+  var price=it.p?fmt(it.p)+(it.star?'*':'')+(it.per?'<small>'+it.per+'</small>':''):(it.fp?(/%/.test(it.fp)?it.fp:'<small>from </small>AED '+it.fp):(ty==='book'?'Free consultation':'Get a quote'));
   var badge=ty==='buy'?(it.rec?'<span class="sxb">POPULAR</span>':''):'<span class="sxb q">'+(ty==='book'?'BOOK':'QUOTE')+'</span>';
   var stepper=(it.qty&&on)?'<span class="sxq"><button data-sxq="'+it.id+'" data-d="-1" aria-label="Fewer">−</button><b>'+q(it)+'</b><button data-sxq="'+it.id+'" data-d="1" aria-label="More">+</button></span>':'';
   return '<div class="sxi'+(on?' on':'')+'"><button class="sxt" data-sx="'+it.id+'" aria-pressed="'+on+'"><span class="box">'+(on?'✓':'')+'</span><span class="tx"><b>'+it.n+badge+'</b><small>'+it.d+'</small></span><em>'+price+'</em></button>'+stepper+'</div>'}
@@ -2688,13 +2693,14 @@ window.SX_MOUNT=function(ROOT,topic){
   if(!priced().length&&!asks().length)h='<p class="empty">Choose services to start.</p>';
   priced().forEach(function(it){h+='<div class="sline"><span>'+it.n+(q(it)>1?' × '+q(it):'')+'</span><b>'+fmt(it.p*q(it))+(it.per?'<small>'+it.per+'</small>':'')+'</b></div>'});
   if(t.vat)h+='<div class="sline"><span>VAT 5% on 360 services</span><b>'+fmt(t.vat)+'</b></div>';
-  asks().forEach(function(it){h+='<div class="sline sub"><span>'+it.n+'</span><b>'+(it.type==='book'?'Booking':'To quote')+'</b></div>'});
+  asks().forEach(function(it){h+='<div class="sline sub"><span>'+it.n+(it.fp?' · '+(/%/.test(it.fp)?it.fp:'from AED '+it.fp):'')+'</span><b>'+(it.type==='book'?'Booking':'To confirm')+'</b></div>'});
+  if(asks().some(function(i){return i.fp}))h+='<p class="fine" style="margin:8px 0 0">“From” prices are a guide. We confirm the final price after a short consultation, before you pay.</p>';
   return h}
  function render(){var t=totals(),hasP=priced().length>0,hasA=asks().length>0;
   var steps=['Choose','Your details','Review & pay'];
   var body='';
   if(S.step===1){body='<p class="q">What do you need?</p><p class="qs">Tick everything you need. Priced items are paid online; the rest get a quote or a booking.</p><div class="sxl">'+T.items.map(card).join('')+'</div>'+
-    (T.items.some(function(i){return i.star})?'<p class="fine">* From price; the final fee depends on your case and is confirmed before work starts.</p>':'')+
+    (T.items.some(function(i){return i.star})?'<p class="fine">* From price; the final fee depends on your case and is confirmed before work starts.</p>':'')+(T.items.some(function(i){return i.fp})?'<p class="fine">Items marked QUOTE or BOOK show a starting price. We confirm the final price with you after a short consultation, before any payment.</p>':'')+
     (T.items.some(function(i){return i.novat})?'<p class="fine">Visa prices include government fees.</p>':'')+
     (T.items.some(function(i){return i.est})?'':'')}
   if(S.step===2){body='<p class="q">Your details</p><p class="qs">'+(hasA?'We use these to prepare your quote or booking. ':'')+'Members sign in to pay and track everything in their portal.</p><div class="form"><input placeholder="Full name" aria-label="Full name"><input placeholder="Mobile / WhatsApp" value="+971 " aria-label="Mobile"><input placeholder="Email" aria-label="Email"><input placeholder="Company (if existing)" aria-label="Company">'+
