@@ -335,10 +335,32 @@ footer .ft .logo img{height:auto!important;width:clamp(230px,22vw,320px)!importa
 #fabs{display:none!important}
 nav.crumbs{margin-top:54px!important}
 @media(max-width:600px){#tnav{top:10px;left:10px;right:10px}#tnav>*{height:38px;padding:0 12px;font-size:13px}#tnav .th{width:38px}#tnav .ts .s1{display:none}#tnav .ts .s2{display:inline}}
+
+/*TNAV*/
+#tnav{position:fixed;top:14px;left:14px;right:14px;z-index:72;display:flex;align-items:center;gap:8px;pointer-events:none}
+#tnav>*{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(12,44,120,.14);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#0C2C78;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px -16px rgba(12,44,120,.55);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+#tnav>*:hover{transform:translateY(-1px)}
+#tnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tnav .th{width:40px;padding:0;justify-content:center}
+#tnav .ts{margin-left:auto;background:#0C2C78;color:#fff;border-color:#0C2C78}#tnav .ts:hover{background:#2150BE}
+#tnav .ts .s2{display:none}
+#tnav{transition:background .25s,box-shadow .25s,padding .25s,top .25s,left .25s,right .25s}
+#tnav.sc{top:0;left:0;right:0;padding:8px 14px;background:rgba(250,251,254,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px -18px rgba(12,44,120,.55);border-bottom:1px solid rgba(12,44,120,.08)}
+#tnav.sc>*{box-shadow:none}
+.tech #tnav.sc,#tnav.sc{}
+#fabs{display:none!important}
+nav.crumbs{margin-top:54px!important}
+@media(max-width:600px){#tnav{top:10px;left:10px;right:10px}#tnav.sc{top:0;left:0;right:0;padding:7px 10px}#tnav>*{height:38px;padding:0 12px;font-size:13px}#tnav .th{width:38px}#tnav .ts .s1{display:none}#tnav .ts .s2{display:inline}}
 </style>
 </head>
 <body data-topic="company formation">
-<nav id="tnav" aria-label="Page navigation"><button type="button" id="tnback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><a class="th" href="index.html#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a class="ts" href="index.html#business-setup"><span class="s1">Company Formation services</span><span class="s2">Services</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav><script>document.getElementById("tnback").addEventListener("click",function(){if(history.length>1&&document.referrer){history.back()}else{location.href="index.html#business-setup"}});</script>
+<nav id="tnav" aria-label="Page navigation"><button type="button" id="tnback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><a class="th" href="index.html#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a class="ts" href="index.html#business-setup"><span class="s1">Company Formation services</span><span class="s2">Services</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav><script>(function(){var n=document.getElementById("tnav");function f(){n.classList.toggle("sc",scrollY>40)}addEventListener("scroll",f,{passive:true});f()})();document.getElementById("tnback").addEventListener("click",function(){if(history.length>1&&document.referrer){history.back()}else{location.href="index.html#business-setup"}});</script>
+<nav id="tnav" aria-label="Page navigation"><button type="button" id="tnback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><a class="th" href="index.html#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a class="ts" href="index.html#business-setup"><span class="s1">Company Formation services</span><span class="s2">Services</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav><script>(function(){var n=document.getElementById("tnav");function f(){n.classList.toggle("sc",scrollY>40)}addEventListener("scroll",f,{passive:true});f()})();document.getElementById("tnback").addEventListener("click",function(){if(history.length>1&&document.referrer){history.back()}else{location.href="index.html#business-setup"}});</script>
+<nav id="tnav" aria-label="Page navigation"><button type="button" id="tnback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><a class="th" href="index.html#home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a class="ts" href="index.html#business-setup"><span class="s1">Company Formation services</span><span class="s2">Services</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav><script>(function(){var n=document.getElementById("tnav");function f(){n.classList.toggle("sc",scrollY>40)}addEventListener("scroll",f,{passive:true});f()})();document.getElementById("tnback").addEventListener("click",function(){if(history.length>1&&document.referrer){history.back()}else{location.href="index.html#business-setup"}});</script>
+
+
+
+
 
 
 
