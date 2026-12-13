@@ -186,14 +186,41 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
   .rv,.ln>span,.track,.card,.card .body{transition:none!important;transform:none!important;filter:none!important;opacity:1}
   .card:not(.on) .body{opacity:0}.cue i{animation:none}
 }
+
+#cfab{position:fixed;right:16px;bottom:16px;z-index:71;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:0;cursor:pointer;background:var(--amber);color:#2a1a00;font:600 14.5px Inter,sans-serif;box-shadow:0 14px 34px -14px rgba(255,176,32,.9)}
+#cfab .av3{display:flex}#cfab .av3 i{width:30px;height:30px;border-radius:50%;border:2px solid var(--amber);margin-left:-8px;background:linear-gradient(135deg,var(--v),var(--v3));color:#fff;font:700 11px/26px Inter,sans-serif;font-style:normal;text-align:center}
+#cfab .av3 i:first-child{margin-left:0}
+#cfab .live{width:8px;height:8px;border-radius:50%;background:#1F8A4C;box-shadow:0 0 0 3px rgba(31,138,76,.2)}
+#cscrim{position:fixed;inset:0;background:rgba(10,20,50,.35);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+#cpan{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;z-index:91;background:#fff;border-radius:26px;box-shadow:0 40px 90px -30px rgba(12,44,120,.6);transform:translateY(20px) scale(.97);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s;color:var(--ink)}
+.cop #cscrim{opacity:1;pointer-events:auto}.cop #cpan{transform:none;opacity:1;pointer-events:auto}
+#cpan .ch{padding:20px 22px 12px;background:linear-gradient(135deg,var(--tint),#fff);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#cpan .ch b{font:600 19px Outfit,sans-serif;display:block}#cpan .ch small{color:var(--mute);font-size:13px}
+#cpan .cx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1;color:var(--ink)}
+#cpan .cl{padding:10px 14px 16px;display:grid;gap:10px}
+#cpan .cc{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px;border-radius:18px;border:1px solid var(--line)}
+#cpan .cc .ph{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--v3));color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px Outfit,sans-serif;position:relative}
+#cpan .cc .ph::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#1F8A4C;border:2px solid #fff}
+#cpan .cc b{font-size:15px}#cpan .cc small{display:block;color:var(--mute);font-size:12.5px;margin:2px 0 8px}
+#cpan .ca{display:flex;gap:8px;flex-wrap:wrap}
+#cpan .ca a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+#cpan .ca a.p{background:var(--v);color:#fff;border-color:var(--v)}
+#cpan .cf{padding:0 22px 18px;font-size:12.5px;color:var(--mute)}
+@media(max-width:560px){#cfab span.t{display:none}#cfab{padding:0 12px 0 8px}}
+
+.gos{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}.gos .go{margin-top:0}.go2{color:#fff;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.l2{display:none}@media(max-width:560px){#backfab .l1{display:none}#backfab .l2{display:inline}}
 </style>
 </head>
-<body>
+<body data-topic="digital marketing">
 <div id="bar"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="halo"></div>
 <div id="cur"><svg viewBox="0 0 24 24"><path d="M3.5 2.8 21 10.2l-8 2.3-3 8.2z" style="fill:rgba(var(--a),.45);stroke:var(--glow)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-<div id="fabs"><a id="homefab" href="index.html#home" aria-label="Home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a id="backfab" href="index.html#digital-marketing"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to buying portal</a></div>
+<button id="cfab" type="button" data-consult aria-label="Consult now"><span class="av3"><i>BN</i><i>AL</i><i>SC</i></span><span class="t">Consult now</span><span class="live"></span></button>
+<div id="cscrim" data-cclose></div>
+<div id="cpan" role="dialog" aria-modal="true" aria-label="Consult a Digital Marketing specialist"><div class="ch"><div><b>Your Digital Marketing specialists</b><small>Talk now on WhatsApp, or book an online meeting.</small></div><button class="cx" type="button" data-cclose aria-label="Close">×</button></div><div class="cl" id="cl"></div><p class="cf">Free and no obligation. Usually replies within minutes in working hours.</p></div>
+<div id="fabs"><a id="homefab" href="index.html#home" aria-label="Home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></a><a id="backfab" href="index.html#digital-marketing"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="l1">Back to buying portal</span><span class="l2">Buying portal</span></a></div>
 
 
 
@@ -209,7 +236,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
     <p class="lead rv">Not every business needs SEO, ads, influencers and video. We find what will work for yours, then run it, and report every month.</p>
     <div class="row rv">
       <a href="index.html#digital-marketing?product=strat" class="btn amber">Get my free strategy <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#channels" class="btn ghost">Explore channels</a>
+      <a href="#channels" class="btn ghost">Explore channels</a><a href="#" class="btn ghost" data-consult>Consult now</a>
     </div>
     <div class="stats rv">
       <div><b>Free</b><span>Strategy session</span></div>
@@ -255,7 +282,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
   <div class="wrap">
     <h2 class="rv">Not every business needs every channel.</h2>
     <p class="rv">Answer 6 quick questions and get a suggested channel mix right away, then a free strategy session with our team.</p>
-    <div class="row rv"><a href="index.html#digital-marketing?product=strat" class="btn amber">Get my free strategy <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="index.html#digital-marketing" class="btn ghost">Back to buying portal</a></div>
+    <div class="row rv"><a href="index.html#digital-marketing?product=strat" class="btn amber">Get my free strategy <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#" class="btn ghost" data-consult>Consult now</a></div>
   </div>
 </section>
 </main>
@@ -274,7 +301,7 @@ footer::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-260px;h
         <li><a href="index.html#home">Home</a></li><li><a href="index.html#digital-marketing">Buying portal</a></li><li><a href="index.html#about">About us</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="index.html#business-setup">Company Formation</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
-        <li><a href="https://wa.me/971585851360">WhatsApp</a></li><li><a href="tel:+97144580144">+971 4 458 0144</a></li><li><span style="color:var(--mute)">Gulf Towers, B2 Block, Office 704, Oud Metha, Dubai</span></li>
+        <li><a href="https://wa.me/971585851360">WhatsApp</a></li><li><a href="#" data-consult>Consult now</a></li><li><a href="tel:+97144580144">+971 4 458 0144</a></li><li><span style="color:var(--mute)">Gulf Towers, B2 Block, Office 704, Oud Metha, Dubai</span></li>
       </ul></div>
     </div>
     <div class="legal"><span>© 2026 360 Business Solutions FZC · ISO 9001:2015 certified</span><span>360bsn.com</span></div>
@@ -290,16 +317,16 @@ const P=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ARR='M7 17L17 7M9 7h8v8';
 const BUY='index.html#';
 const CH=[
- {n:'Strategy',h:'A plan before any spend.',p:'We look at your market, competitors, website and budget, then pick the channels that will pay off.',shape:'target',items:['Goals & audience','Competitor review','Website & social audit','Channel mix & budget'],price:'Free strategy session',go:'digital-marketing?product=strat',gl:'Get my strategy'},
- {n:'SEO & AI search',h:'Found on Google and in AI answers.',p:'Technical SEO, content and local search, plus answers built for ChatGPT, Gemini and other AI tools.',shape:'search',items:['Keyword research','On-page & technical SEO','Google Business Profile','AEO & GEO for AI search'],price:'AED 2,500/month',go:'digital-marketing?product=seo',gl:'Buy SEO'},
- {n:'Google & Meta ads',h:'Customers, the moment they search.',p:'Google Search, Shopping and YouTube, plus Facebook and Instagram campaigns, managed and optimised every week.',shape:'chart',items:['Campaign setup','Audience targeting','Landing page advice','Weekly optimisation'],price:'AED 1,500/month + ad spend',go:'digital-marketing?product=ads',gl:'Buy ads management'},
- {n:'Social media',h:'Visible, every week.',p:'Posts, stories and reels planned, designed and published, with comments and messages handled.',shape:'heart',items:['Content calendar','Design & captions','Community management','Monthly report'],price:'From AED 599/month',go:'digital-marketing?product=social',gl:'See plans'},
- {n:'Content marketing',h:'Show what you know.',p:'Blogs, articles, newsletters and LinkedIn posts that answer customer questions, build trust and feed your SEO.',shape:'doc',items:['Content plan','Blogs & articles','Newsletters','LinkedIn posts'],price:'AED 2,500/month',go:'digital-marketing?product=content',gl:'Buy content marketing'},
- {n:'Influencer marketing',h:'Trusted voices, real reach.',p:'UAE creators with the required advertiser permit, matched to your audience, briefed, managed and measured.',shape:'people',items:['Creator shortlist','Briefs & approvals','Campaign management','Reach & sales report'],price:'From AED 5,000 per campaign',go:'digital-marketing?product=influencer',gl:'Get a quote'},
- {n:'AI video creation',h:'Video at the speed of ideas.',p:'Product, explainer and presenter videos made with AI and finished by our editors, in English and Arabic.',shape:'spark',items:['Script & storyboard','AI presenter videos','Product & explainer videos','Arabic & English voiceover'],price:'From AED 1,500',go:'digital-marketing?product=aivideo',gl:'Get a quote'},
- {n:'Video & photo shoots',h:'Visuals that sell.',p:'Photo and video shoots in Dubai for social media, websites and ads, edited and ready to post.',shape:'play',items:['Product & team photos','Reels & short video','Brand films','Editing & captions'],price:'From AED 2,500',go:'digital-marketing?product=video',gl:'Get a quote'},
- {n:'Branding & logo',h:'A brand people remember.',p:'Logo, colours, fonts and brand guidelines, so everything you publish looks like you.',shape:'star',items:['Logo design','Colour & type','Brand guidelines','Social templates'],price:'AED 2,500',go:'digital-marketing?product=brand',gl:'Buy branding'},
- {n:'Websites & landing pages',h:'Pages that turn visits into leads.',p:'Fast, mobile-ready websites and landing pages built to convert the traffic your marketing brings.',shape:'code',items:['Landing pages','Business websites','E-commerce','Tracking & analytics'],price:'From AED 3,500',go:'technology?product=web',gl:'View website plans'}
+ {n:'Strategy',h:'A plan before any spend.',p:'We look at your market, competitors, website and budget, then pick the channels that will pay off.',shape:'target',items:['Goals & audience','Competitor review','Website & social audit','Channel mix & budget'],price:'Free strategy session',go:'digital-marketing?product=strat',gl:'Get my strategy',pg:'dm-strategy.html'},
+ {n:'SEO & AI search',h:'Found on Google and in AI answers.',p:'Technical SEO, content and local search, plus answers built for ChatGPT, Gemini and other AI tools.',shape:'search',items:['Keyword research','On-page & technical SEO','Google Business Profile','AEO & GEO for AI search'],price:'AED 2,500/month',go:'digital-marketing?product=seo',gl:'Buy SEO',pg:'dm-seo.html'},
+ {n:'Google & Meta ads',h:'Customers, the moment they search.',p:'Google Search, Shopping and YouTube, plus Facebook and Instagram campaigns, managed and optimised every week.',shape:'chart',items:['Campaign setup','Audience targeting','Landing page advice','Weekly optimisation'],price:'AED 1,500/month + ad spend',go:'digital-marketing?product=ads',gl:'Buy ads management',pg:'dm-ads.html'},
+ {n:'Social media',h:'Visible, every week.',p:'Posts, stories and reels planned, designed and published, with comments and messages handled.',shape:'heart',items:['Content calendar','Design & captions','Community management','Monthly report'],price:'From AED 599/month',go:'digital-marketing?product=social',gl:'See plans',pg:'dm-social.html'},
+ {n:'Content marketing',h:'Show what you know.',p:'Blogs, articles, newsletters and LinkedIn posts that answer customer questions, build trust and feed your SEO.',shape:'doc',items:['Content plan','Blogs & articles','Newsletters','LinkedIn posts'],price:'AED 2,500/month',go:'digital-marketing?product=content',gl:'Buy content marketing',pg:'dm-content.html'},
+ {n:'Influencer marketing',h:'Trusted voices, real reach.',p:'UAE creators with the required advertiser permit, matched to your audience, briefed, managed and measured.',shape:'people',items:['Creator shortlist','Briefs & approvals','Campaign management','Reach & sales report'],price:'From AED 5,000 per campaign',go:'digital-marketing?product=influencer',gl:'Get a quote',pg:'dm-influencer.html'},
+ {n:'AI video creation',h:'Video at the speed of ideas.',p:'Product, explainer and presenter videos made with AI and finished by our editors, in English and Arabic.',shape:'spark',items:['Script & storyboard','AI presenter videos','Product & explainer videos','Arabic & English voiceover'],price:'From AED 1,500',go:'digital-marketing?product=aivideo',gl:'Get a quote',pg:'dm-aivideo.html'},
+ {n:'Video & photo shoots',h:'Visuals that sell.',p:'Photo and video shoots in Dubai for social media, websites and ads, edited and ready to post.',shape:'play',items:['Product & team photos','Reels & short video','Brand films','Editing & captions'],price:'From AED 2,500',go:'digital-marketing?product=video',gl:'Get a quote',pg:'dm-video.html'},
+ {n:'Branding & logo',h:'A brand people remember.',p:'Logo, colours, fonts and brand guidelines, so everything you publish looks like you.',shape:'star',items:['Logo design','Colour & type','Brand guidelines','Social templates'],price:'AED 2,500',go:'digital-marketing?product=brand',gl:'Buy branding',pg:'dm-branding.html'},
+ {n:'Websites & landing pages',h:'Pages that turn visits into leads.',p:'Fast, mobile-ready websites and landing pages built to convert the traffic your marketing brings.',shape:'code',items:['Landing pages','Business websites','E-commerce','Tracking & analytics'],price:'From AED 3,500',go:'technology?product=web',gl:'View website plans',pg:'dm-websites.html'}
 ];
 const PLANS=[
  {n:'Social media — Starter',l:'1 platform, 12 posts a month, monthly report.',amt:'599',per:'/month',go:'digital-marketing?product=social',d:'M3 10v4h4l8 5V5L7 10zM18 9a3 3 0 010 6'},
@@ -317,11 +344,11 @@ const pad=i=>String(i+1).padStart(2,'0');
 $('#track').innerHTML=CH.map((s,i)=>`<article class="card" data-i="${i}" tabindex="0" aria-label="${s.n}">
  <div class="top"><span class="num">${pad(i)}</span>${P(ARR)}</div><span class="nm">${s.n}</span>
  <div class="body"><h3>${s.h}</h3><p>${s.p}</p><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>
- <span class="price">${s.price}</span><a href="${BUY+s.go}" class="go">${s.gl} ${P('M5 12h14M13 6l6 6-6 6')}</a></div></article>`).join('');
+ <span class="price">${s.price}</span><div class="gos"><a href="${BUY+s.go}" class="go">${s.gl} ${P('M5 12h14M13 6l6 6-6 6')}</a><a href="${s.pg}" class="go2">Learn more</a></div></div></article>`).join('');
 $('#dots').innerHTML=CH.map(()=>'<i></i>').join('');
 $('#plist').innerHTML=PLANS.map((p,i)=>`<a href="${BUY+p.go}" data-i="${i}"><small>${pad(i)}</small><b>${p.n}</b><em>AED ${p.amt}${p.per==='one-time'?'':p.per}</em></a>`).join('');
 $('#flow').innerHTML=FLOW.map((f,i)=>`<div class="rv"><em>${pad(i)}</em><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
-$('#fs').innerHTML=CH.map(s=>`<li><a href="${BUY+s.go}">${s.n}</a></li>`).join('');
+$('#fs').innerHTML=CH.map(s=>`<li><a href="${s.pg}">${s.n}</a></li>`).join('');
 
 const scr=$('#pscr');
 function showPop(i){const p=PLANS[i];$$('#plist a').forEach((a,j)=>a.classList.toggle('on',i===j));
@@ -425,6 +452,18 @@ if(window.THREE){
  requestAnimationFrame(frame);
 }
 }
+</script>
+<script>
+(function(){
+ var TEAM=[['Biju Narayanan','Digital Marketing · Technology · Company Formation'],['Abdul Lathiff','Digital Marketing · Technology · Real Estate'],['Swetha Chokalingam','Digital Marketing · Technology']];
+ var topic=document.body.getAttribute('data-topic')||'digital marketing';
+ var cl=document.getElementById('cl');
+ cl.innerHTML=TEAM.map(function(m){var ini=m[0].split(' ').map(function(x){return x[0]}).join('');var wa='https://wa.me/971585851360?text='+encodeURIComponent('Hi 360, I would like to talk to '+m[0]+' about '+topic+'.');
+  return '<div class="cc"><span class="ph">'+ini+'</span><div><b>'+m[0]+'</b><small>'+m[1]+'</small><div class="ca"><a class="p" href="'+wa+'" target="_blank" rel="noopener">WhatsApp now</a><a href="index.html#digital-marketing?product=strat">Book online meeting</a></div></div></div>'}).join('');
+ function op(o){document.body.classList.toggle('cop',o);if(o){var x=document.querySelector('#cpan .cx');x&&x.focus()}}
+ document.addEventListener('click',function(e){if(e.target.closest('[data-consult]')){e.preventDefault();op(true)}else if(e.target.closest('[data-cclose]'))op(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')op(false)});
+})();
 </script>
 </body>
 </html>
