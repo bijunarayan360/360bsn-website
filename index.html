@@ -4511,7 +4511,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  var stage=root.querySelector('.i3-stage'), run=root.querySelector('.i3-run'), txt=root.querySelector('.i3-txt'), sub=root.querySelector('.i3-sub'),
      logo=root.querySelector('.i3-logo'), hint=root.querySelector('.i3-hint'), bar=root.querySelector('.i3-bar'), cv=root.querySelector('canvas'), ctx=cv.getContext('2d'), cv2=root.querySelector('.i3-fg'), ctx2=cv2.getContext('2d');
  /* split letters */
- var chars=[];[].forEach.call(txt.querySelectorAll('.w'),function(w){var t=w.textContent;w.textContent='';t.split('').forEach(function(ch){var s=document.createElement('span');s.className='c';s.textContent=ch;w.appendChild(s);chars.push(s)})});
+ var chars=[],N1=0;[].forEach.call(txt.querySelectorAll('.w'),function(w,wi){if(wi===2)N1=chars.length;var t=w.textContent;w.textContent='';t.split('').forEach(function(ch){var s=document.createElement('span');s.className='c';s.textContent=ch;w.appendChild(s);chars.push(s)})});
  var W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
  function size(){W=stage.clientWidth;H=stage.clientHeight;[cv,cv2].forEach(function(c){c.width=W*DPR;c.height=H*DPR});ctx.setTransform(DPR,0,0,DPR,0,0);ctx2.setTransform(DPR,0,0,DPR,0,0);seed()}
  size(); addEventListener('resize',size);
@@ -4563,7 +4563,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    for(j=0;j<MH;j++)for(i=0;i<MW;i++){if(!raw[j*MW+i])continue;for(k=-2;k<=2;k++)for(var l=-2;l<=2;l++){var a=i+l,b=j+k;if(a>=0&&a<MW&&b>=0&&b<MH)mk[b*MW+a]=1}}
   }catch(e){mk=false}}
  function mAt(i,j){return (i<0||i>=MW||j<0||j>=MH)?0:mk[j*MW+i]}
- var p=0.1,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
+ var p=0.42,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
  function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
  function seg(a,b){return ease((p-a)/(b-a))}
  function frame(now){
@@ -4571,7 +4571,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   var t=(now-t0)/1000;
   var top=root.scrollTop, max=root.scrollHeight-root.clientHeight; tp=max>0?top/max:0;
   vel=vel*0.88+Math.abs(top-lastTop)*0.12; lastTop=top;
-  var auto=Math.min(1,t/1.3),tgt=Math.min(1,0.1+0.32*auto+tp*0.58);
+  var tgt=Math.min(1,0.42+tp*0.58);
   p+= (tgt-p)*(innerWidth<700?0.24:0.16);
   var boost=Math.min(4,vel/14)+p*2.2;
   /* runner: floats always, dashes off with scroll */
@@ -4582,10 +4582,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   run.style.filter='blur('+(dash*6)+'px) drop-shadow(0 0 '+(10+boost*8)+'px rgba(103,149,255,'+(0.25+Math.min(.4,boost*.08))+'))';
   run.style.opacity=String(1-seg(0.66,0.76));
   /* text */
-  var tin=seg(0.1,0.42), tout=seg(0.56,0.7);
-  for(var i=0;i<chars.length;i++){var k=ease(tin*(chars.length*0.5+2)-i*0.5);var c=chars[i];
+  /* "Passion for" writes on its own; "excellence" writes as you scroll */
+  var tout=seg(0.57,0.7), a1=Math.min(1,t/1.1), ts=Math.max(0,Math.min(1,(p-0.425)/0.12)), n2=chars.length-N1;
+  for(var i=0;i<chars.length;i++){var k=i<N1?ease(a1*(N1*0.5+1.5)-i*0.5):ease(ts*(n2*0.5+1)-(i-N1)*0.5);var c=chars[i];
    c.style.opacity=String(k*(1-tout));c.style.transform='translateX('+((1-k)*60-tout*120)+'px) skewX('+((1-k)*-18)+'deg)'}
-  sub.style.opacity=String(seg(0.36,0.46)*(1-tout)); sub.style.transform='translateX('+(-tout*80)+'px)';
+  sub.style.opacity=String(ease((ts-0.75)/0.25)*(1-tout)); sub.style.transform='translateX('+(-tout*80)+'px)';
   /* logo */
   var li=seg(0.64,0.84);
   logo.style.opacity=String(li); logo.style.transform='translate(-50%,-50%) scale('+(0.6+li*0.4)+')';
