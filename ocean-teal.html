@@ -4517,7 +4517,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  size(); addEventListener('resize',size);
  var P=[],L=[],G=[];
  /* sand: tiny irregular grains filling the screen, carried by a wind field */
- function grain(x,y,front){var a=Math.random()*6.283,r=front?0.8+Math.random()*1.1:0.55+Math.random()*0.9;
+ function grain(x,y,front){var a=(Math.random()-.5)*0.5,r=front?0.8+Math.random()*1.1:0.55+Math.random()*0.9;
   return {x:x,y:y,vy:0,f:front,r:r,a:a,sp:0.6+Math.random()*0.9,ph:Math.random()*6.283,k:(Math.random()*3)|0,
    q:[0.6+Math.random()*0.8,0.5+Math.random()*0.9,0.6+Math.random()*0.8,0.4+Math.random()*0.9]}}
  function seed(){G=[];var n=Math.min(2200,Math.round(W*H/560));
@@ -4583,10 +4583,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     if(mAt(mi,mj)||mAt(mi-3,mj)){var up=0,dn=0;for(var z=1;z<=6;z++){up+=mAt(mi,mj-z);dn+=mAt(mi,mj+z)}
      o2.vy+=(up<=dn?-1:1)*(1.1+boost*0.4);o2.x-=wv*0.4}}
    o2.vy*=0.9;o2.y+=o2.vy;
-   var gust=Math.sin(o2.y*0.012+t*1.3+o2.ph*0.3)*0.5+Math.sin(o2.x*0.004-t*0.8)*0.4;
-   o2.x-=wv*o2.sp*(o2.f?1.5:1)*(1+gust*0.35);
-   o2.y+=Math.sin(o2.x*0.009+t*1.1+o2.ph)*0.45*o2.sp+Math.cos(t*0.5+o2.y*0.01)*0.15;
-   o2.a+=0.03*o2.sp;
+   
+   o2.x-=wv*o2.sp*(o2.f?1.5:1);
+   o2.y+=0.12*o2.sp;
    if(o2.x<-6){o2.x=W+Math.random()*30;o2.y=Math.random()*H}
    if(o2.y<-6)o2.y=H+4; else if(o2.y>H+6)o2.y=-4}
   if(!RM){
@@ -4594,9 +4593,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    if(Math.random()<0.12+boost*0.2) line(boost);
    for(var j=L.length-1;j>=0;j--){var l=L[j];l.x-=l.v;var lg=ctx.createLinearGradient(l.x,0,l.x+l.len,0);lg.addColorStop(0,'rgba(33,80,190,0)');lg.addColorStop(1,'rgba(33,80,190,'+l.a+')');ctx.strokeStyle=lg;ctx.lineWidth=l.w;ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(l.x+l.len,l.y);ctx.stroke();if(l.x+l.len<0)L.splice(j,1)}
    ctx.beginPath();
-   for(var q=P.length-1;q>=0;q--){var o=P[q];o.x+=o.vx*(1+boost*0.6);o.y+=o.vy+Math.sin(o.x*0.01+t)*0.3;o.a-=0.01+boost*0.002;o.rot+=0.08;
+   for(var q=P.length-1;q>=0;q--){var o=P[q];o.x+=o.vx*(1+boost*0.6);o.y+=o.vy*0.3;o.a-=0.01+boost*0.002;
     if(o.a<=0||o.x<-20){P.splice(q,1);continue}
-    shard(ctx,o.x,o.y,o.r,o.rot,[1,0.7,1,0.6])}
+    shard(ctx,o.x,o.y,o.r,0.1,[1,0.7,1,0.6])}
    ctx.fillStyle='rgba(33,80,190,.55)';ctx.fill();
    if(P.length>700)P.splice(0,P.length-700);
   }
