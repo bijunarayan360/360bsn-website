@@ -4517,10 +4517,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  size(); addEventListener('resize',size);
  var P=[],L=[],G=[];
  /* sand: tiny irregular grains filling the screen, carried by a wind field */
- function grain(x,y,front){var a=(Math.random()-.5)*0.16,r=front?0.8+Math.random()*1.1:0.55+Math.random()*0.9;
+ function grain(x,y,front){var a=(Math.random()-.5)*0.16,r=front?0.6+Math.random()*0.9:0.45+Math.random()*0.7;
   return {x:x,y:y,vy:0,f:front,r:r,a:a,sp:0.6+Math.random()*0.9,ph:Math.random()*6.283,k:(Math.random()*3)|0,
    q:[0.6+Math.random()*0.8,0.5+Math.random()*0.9,0.6+Math.random()*0.8,0.4+Math.random()*0.9]}}
- function seed(){G=[];var n=Math.min(2200,Math.round(W*H/560));
+ function seed(){G=[];var n=Math.min(2200,Math.round(W*H/1400));
   for(var i=0;i<n;i++)G.push(grain(Math.random()*W,Math.random()*H,Math.random()<0.3))}
  function spawn(n,boost){var r=run.getBoundingClientRect(),sr=stage.getBoundingClientRect();
   for(var i=0;i<n;i++){P.push({x:r.left-sr.left+r.width*(0.45+Math.random()*0.2),y:r.top-sr.top+r.height*(0.12+Math.random()*0.72),vx:-(1.4+Math.random()*2.6)*(1+boost),vy:(Math.random()-.5)*0.8,r:0.6+Math.random()*1.4,a:1,rot:Math.random()*6})}}
@@ -4530,6 +4530,28 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  function shard(c,x,y,r,a,q){var s1=Math.sin(a),c1=Math.cos(a),k=STR,h=1/Math.sqrt(STR);
   c.moveTo(x+c1*r*q[0]*1.6*k,y+s1*r*q[0]*1.6);c.lineTo(x-s1*r*q[1],y+c1*r*q[1]*h);c.lineTo(x-c1*r*q[2]*1.3*k,y-s1*r*q[2]*1.3);c.lineTo(x+s1*r*q[3]*0.7,y-c1*r*q[3]*0.7*h);c.closePath()}
  seed();
+ /* sand sheets: pre-drawn seamless tiles of fine specks, scrolled at three depths */
+ var T=512,SAND=[],HAZE=null,OX=[0,0,0],HX=0;
+ var SC=['12,44,120','33,80,190','33,80,190','103,149,255','166,193,255'];
+ function dens(x,y){var u=x/T*6.283,v=y/T*6.283;return 0.35+0.65*Math.pow(0.5+0.5*Math.sin(v*3+Math.sin(u*2+v)*1.3),2)}
+ function tile(n,r0,r1,a0,a1,tail){var c=document.createElement('canvas');c.width=c.height=T*DPR;var x=c.getContext('2d');x.scale(DPR,DPR);
+  for(var i=0;i<n;i++){var px=Math.random()*T,py=Math.random()*T;if(Math.random()>dens(px,py))continue;
+   var r=r0+Math.random()*(r1-r0),al=a0+Math.random()*(a1-a0),col=SC[(Math.random()*SC.length)|0];
+   for(var ox=-1;ox<=1;ox++)for(var oy=-1;oy<=1;oy++){var X=px+ox*T,Y=py+oy*T;if(X<-8||X>T+8||Y<-8||Y>T+8)continue;
+    if(tail){var g=x.createLinearGradient(X,0,X+r*tail,0);g.addColorStop(0,'rgba('+col+','+al*0.5+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.fillRect(X,Y-r*0.35,r*tail,r*0.7)}
+    x.fillStyle='rgba('+col+','+al+')';x.beginPath();
+    var k=3+((Math.random()*3)|0),a=Math.random()*6.283;
+    for(var j=0;j<k;j++){var aa=a+j*6.283/k,rr=r*(0.6+Math.random()*0.6);x[j?'lineTo':'moveTo'](X+Math.cos(aa)*rr,Y+Math.sin(aa)*rr*0.8)}
+    x.closePath();x.fill()}}
+  return c}
+ function hazeTile(){var c=document.createElement('canvas');c.width=c.height=T*DPR;var x=c.getContext('2d');x.scale(DPR,DPR);
+  for(var i=0;i<26;i++){var px=Math.random()*T,py=Math.random()*T,w=60+Math.random()*160,h=14+Math.random()*40,al=0.05+Math.random()*0.09;
+   for(var ox=-1;ox<=1;ox++)for(var oy=-1;oy<=1;oy++){var X=px+ox*T,Y=py+oy*T;x.save();x.translate(X,Y);x.scale(w/h,1);
+    var g=x.createRadialGradient(0,0,0,0,0,h);g.addColorStop(0,'rgba(103,149,255,'+al+')');g.addColorStop(1,'rgba(103,149,255,0)');x.fillStyle=g;x.fillRect(-h,-h,h*2,h*2);x.restore()}}
+  return c}
+ try{SAND=[tile(9000,0.35,0.7,0.25,0.5,0),tile(5200,0.5,1.0,0.35,0.7,5),tile(1600,0.8,1.5,0.45,0.85,7)];HAZE=hazeTile()}catch(e){SAND=[]}
+ function layer(c,img,ox,oy,al){if(!img)return;c.globalAlpha=al;var x0=((ox%T)+T)%T-T,y0=((oy%T)+T)%T-T;
+  for(var yy=y0;yy<H;yy+=T)for(var xx=x0;xx<W;xx+=T)c.drawImage(img,xx,yy,T,T);c.globalAlpha=1}
  function wind(t,boost){return 8.5+Math.sin(t*0.9)*2.2+boost*5}
  /* runner outline (from the photo's transparency) so the sand can part around him */
  var MW=120,MH=68,mk=null;
@@ -4570,7 +4592,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   bar.style.transform='scaleX('+tp+')';
   /* sand */
   ctx.clearRect(0,0,W,H); ctx2.clearRect(0,0,W,H);
-  var fade=1-seg(0.8,0.95)*0.6, wv=RM?0.25:wind(t,boost); STR=RM?1:1+wv*0.3;
+  var fade=1-seg(0.8,0.95)*0.6, wv=RM?0.25:wind(t,boost); STR=RM?1:1+wv*0.07;
+  if(SAND.length){var SP=[0.45,0.8,1.25];
+   for(var li=0;li<3;li++){OX[li]-=wv*SP[li];layer(ctx,SAND[li],OX[li],Math.sin(t*0.4+li)*6+li*137,fade)}
+   HX-=wv*1.6;layer(ctx,HAZE,HX,Math.sin(t*0.3)*10,fade)}
   for(var b=0;b<3;b++){
    var al=[0.78,0.7,0.85][b]*fade;
    for(var side=0;side<2;side++){var c=side?ctx2:ctx;c.beginPath();
