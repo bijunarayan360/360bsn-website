@@ -4449,8 +4449,8 @@ DC.page('become-partner', Component);
 #i3{position:fixed;inset:0;z-index:2147483000;background:#FAFBFE;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;transition:opacity .7s ease,visibility .7s}
 #i3::-webkit-scrollbar{display:none}
 #i3.done{opacity:0;visibility:hidden;pointer-events:none}
-#i3 .i3-track{position:relative;height:420vh}
-@media (max-width:700px){#i3 .i3-track{height:210vh}}
+#i3 .i3-track{position:relative;height:240vh}
+@media (max-width:700px){#i3 .i3-track{height:150vh}}
 #i3 .i3-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 62% 48%,#FFFFFF 0,#F1F5FE 55%,#E6EDFC 100%)}
 #i3 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #i3 .i3-floor{position:absolute;left:-10%;right:-10%;top:78%;height:2px;background:linear-gradient(90deg,transparent,#6795FF 30%,#2150BE 60%,transparent);opacity:.55;filter:blur(.5px)}
@@ -4563,7 +4563,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    for(j=0;j<MH;j++)for(i=0;i<MW;i++){if(!raw[j*MW+i])continue;for(k=-2;k<=2;k++)for(var l=-2;l<=2;l++){var a=i+l,b=j+k;if(a>=0&&a<MW&&b>=0&&b<MH)mk[b*MW+a]=1}}
   }catch(e){mk=false}}
  function mAt(i,j){return (i<0||i>=MW||j<0||j>=MH)?0:mk[j*MW+i]}
- var p=0,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
+ var p=0.1,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
  function ease(x){return x<0?0:x>1?1:x*x*(3-2*x)}
  function seg(a,b){return ease((p-a)/(b-a))}
  function frame(now){
@@ -4571,7 +4571,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   var t=(now-t0)/1000;
   var top=root.scrollTop, max=root.scrollHeight-root.clientHeight; tp=max>0?top/max:0;
   vel=vel*0.88+Math.abs(top-lastTop)*0.12; lastTop=top;
-  p+= (tp-p)*(innerWidth<700?0.24:0.14);
+  var auto=Math.min(1,t/1.3),tgt=Math.min(1,0.1+0.32*auto+tp*0.58);
+  p+= (tgt-p)*(innerWidth<700?0.24:0.16);
   var boost=Math.min(4,vel/14)+p*2.2;
   /* runner: floats always, dashes off with scroll */
   var bob=Math.sin(t*3.2)*7, tilt=Math.sin(t*3.2+1)*0.8;
@@ -4586,9 +4587,9 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    c.style.opacity=String(k*(1-tout));c.style.transform='translateX('+((1-k)*60-tout*120)+'px) skewX('+((1-k)*-18)+'deg)'}
   sub.style.opacity=String(seg(0.36,0.46)*(1-tout)); sub.style.transform='translateX('+(-tout*80)+'px)';
   /* logo */
-  var li=seg(0.74,0.9);
+  var li=seg(0.64,0.84);
   logo.style.opacity=String(li); logo.style.transform='translate(-50%,-50%) scale('+(0.6+li*0.4)+')';
-  hint.style.opacity=String(1-seg(0.02,0.1));
+  hint.style.opacity=String(Math.max(0,1-tp*12));
   bar.style.transform='scaleX('+tp+')';
   /* sand */
   ctx.clearRect(0,0,W,H); ctx2.clearRect(0,0,W,H);
