@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Set up your UAE company and business bank account | 360 Business Solutions</title>
+<title>Set up your Dubai / UAE company and business bank account | 360 Business Solutions</title>
 <meta name="description" content="Start a Dubai or UAE company from abroad, with business bank account assistance. Free consultation with a 360 Business Solutions setup consultant in Dubai.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0C2C78">
-<link rel="icon" href="logo-360.webp">
+<link rel="icon" href="logo-360-full.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -26,8 +26,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 header.sc{border-color:var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:62px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{height:26px;width:auto}
-.brand span{font:600 13px/1.1 Outfit,sans-serif;letter-spacing:.08em;color:var(--deep)}
+.brand img{height:40px;width:auto}
 .hd .tel{font-weight:600;font-size:14px;text-decoration:none;color:var(--deep);display:flex;align-items:center;gap:6px}
 .hd .tel svg{width:16px;height:16px}
 /* hero */
@@ -48,7 +47,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .price b span{font:500 12px Inter,sans-serif;color:var(--muted)}
 .fine{font-size:12px;color:var(--muted);margin-top:10px}
 /* form card */
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(12,44,120,.14);padding:24px}
+.card{min-width:0;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(12,44,120,.14);padding:24px}
 .card h2{font-size:22px;margin-bottom:4px}
 .card .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .who{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:14px;padding:10px 12px;margin-bottom:16px}
@@ -66,7 +65,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .chip span{display:inline-block;border:1px solid #C9D4EE;border-radius:99px;padding:9px 13px;font-size:13.5px;font-weight:500;background:#fff;transition:.15s}
 .chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
 .chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(33,80,190,.25)}
-fieldset{border:0}
+fieldset{border:0;min-width:0}
 legend{font-size:12.5px;font-weight:600;color:#33405F;margin-bottom:6px}
 .agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);font-weight:400}
 .agree input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:var(--blue)}
@@ -76,6 +75,16 @@ legend{font-size:12.5px;font-weight:600;color:#33405F;margin-bottom:6px}
 .f .btn{width:100%}
 .err{color:#B42318;font-size:12.5px;margin-top:4px;display:none}
 .bad .err{display:block}.bad input,.bad select{border-color:#E5484D}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bk .chips{margin-bottom:10px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 64px;border:1px solid #C9D4EE;border-radius:12px;background:#fff;padding:7px 4px;text-align:center;cursor:pointer;font:500 12px Inter,sans-serif;color:var(--muted);transition:.15s}
+.day b{display:block;font:700 17px/1.2 Outfit,sans-serif;color:var(--ink)}
+.day[aria-checked=true]{background:var(--deep);border-color:var(--deep);color:#C9D7FF}.day[aria-checked=true] b{color:#fff}
+.day:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(33,80,190,.25)}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+.bk.bad .days,.bk.bad select{border-color:#E5484D}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .secure{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
 .secure svg{width:14px;height:14px}
@@ -171,7 +180,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
 
 <header id="top">
  <div class="wrap hd">
-  <a class="brand" href="#top" aria-label="360 Business Solutions"><img src="logo-360.webp" alt="360" width="48" height="26"><span>BUSINESS<br>SOLUTIONS</span></a>
+  <a class="brand" href="#top"><img src="logo-360-full.webp" alt="360 Business Solutions" width="131" height="40"></a>
   <a class="tel" href="tel:+97144580144"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span>+971 4 458 0144</span></a>
  </div>
 </header>
@@ -182,7 +191,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
   <div class="hl">
    <div class="top">
    <span class="eyebrow"><i></i><span id="eb">Dubai-based setup consultants</span></span>
-   <h1><span id="h1a">Start your UAE company</span> <em id="h1b">from abroad.</em></h1>
+   <h1><span id="h1a">Start your Dubai / UAE company</span> <em id="h1b">from abroad.</em></h1>
    <p class="lead" id="lead-txt">Company licence, residence visa and business bank account assistance, handled by one team in Dubai. Start remotely and keep your business moving while we do the paperwork.</p>
    </div>
    <div class="more">
@@ -190,7 +199,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free zone or mainland, compared side by side for your activity</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Business bank account assistance: bank shortlist, KYC file and follow-up</li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Authorized channel partner of the free zones we recommend</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Calls arranged in <span id="tzname">your time zone</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Calls arranged in <span id="tzname">your time zone</span></span></li>
    </ul>
    <div class="price">
     <div><small>Free zone company</small><b>from AED 4,888 <span>year 1</span></b></div>
@@ -202,8 +211,8 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
 
   <div class="card" id="lead" aria-live="polite">
    <h2>Get your free setup plan</h2>
-   <p class="sub">Tell us a little about your plans. A consultant will call you with the right zone, costs and timeline.</p>
-   <div class="who"><img src="consultant.webp" alt="" width="44" height="44"><div><b>Speak to a setup consultant</b><small>Usually within one working day</small></div></div>
+   <p class="sub">Tell us about your plans and pick a time. A consultant will meet you with the right zone, costs and timeline.</p>
+   <div class="who"><img src="consultant.webp" alt="" width="44" height="44"><div><b>Free 30-minute consultation</b><small>Video, phone or at our Dubai office</small></div></div>
    <form class="f" id="f" novalidate>
     <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="fld"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>
@@ -222,15 +231,27 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
       <label class="chip"><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label>
      </div>
     </fieldset>
+    <fieldset class="fld bk"><legend>Book your free consultation</legend>
+     <div class="chips" role="radiogroup" aria-label="Meeting type">
+      <label class="chip"><input type="radio" name="mtype" value="Video call" checked><span>Video call</span></label>
+      <label class="chip"><input type="radio" name="mtype" value="Phone / WhatsApp call"><span>Phone / WhatsApp call</span></label>
+      <label class="chip"><input type="radio" name="mtype" value="Office visit in Dubai"><span>Office visit</span></label>
+     </div>
+     <div class="days" id="days" role="radiogroup" aria-label="Day"></div>
+     <label for="slot" class="vh">Time</label><select id="slot" name="slot" aria-describedby="slotnote"></select>
+     <p class="note" id="slotnote">Times shown in your time zone.</p>
+     <p class="err">Please choose a day and time.</p>
+    </fieldset>
     <div class="fld"><label for="activity">Business activity <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="activity" name="activity" placeholder="e.g. IT consulting, trading, e-commerce"></div>
     <div class="fld"><label class="agree"><input type="checkbox" id="agree" name="agree" required><span>I agree to be contacted by 360 Business Solutions about my enquiry and accept the <a href="#privacy" data-privacy>privacy notice</a>.</span></label><p class="err">Please tick to continue.</p></div>
-    <button class="btn" type="submit" id="sb">Get my free setup plan</button>
+    <button class="btn" type="submit" id="sb">Book my free consultation</button>
     <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 018 0v4"/></svg>No obligation. We never share your details.</p>
    </form>
    <div class="done" role="status">
     <div class="tk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Thank you, <span id="dn">we have your details</span>.</h2>
-    <p>A setup consultant will contact you within one working day, at a time that suits your time zone. Keep an eye on your phone and email.</p>
+    <p id="dmsg">A setup consultant will contact you within one working day.</p>
+    <p class="note" style="margin-top:10px">We will confirm your appointment by email. Need to change it? Call +971 4 458 0144.</p>
    </div>
   </div>
  </div>
@@ -251,7 +272,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
   <div class="incl">
    <div class="box">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5h6v2M3 13h18"/></svg></span>
-    <h3>UAE company formation</h3>
+    <h3>Dubai / UAE company formation</h3>
     <p>We compare free zones and mainland for your activity and budget, then handle the application end to end.</p>
     <ul><li>Free zone and mainland comparison</li><li>Trade name, activity and licence application</li><li>Investor and employee visas, medical and Emirates ID</li><li>Office or flexi-desk options</li></ul>
     <span class="tag">Free zone from AED 4,888</span>
@@ -293,7 +314,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
 <section>
  <div class="wrap faq">
   <div class="sh"><span class="k">Questions</span><h2>Before you start</h2></div>
-  <details><summary>Can I set up a UAE company without living in the UAE?</summary><p>Yes. Most of the process is done remotely. You will usually need to visit for your residence visa medical, Emirates ID biometrics and your bank meeting. We plan these so one short trip is normally enough.</p></details>
+  <details><summary>Can I set up a Dubai / UAE company without living in the UAE?</summary><p>Yes. Most of the process is done remotely. You will usually need to visit for your residence visa medical, Emirates ID biometrics and your bank meeting. We plan these so one short trip is normally enough.</p></details>
   <details><summary>Is the bank account guaranteed?</summary><p>No. Every UAE bank makes its own decision based on its checks. 360 Business Solutions is a consulting firm, not a bank. We improve your chances by matching you to suitable banks and preparing a complete, well-documented application.</p></details>
   <details><summary>Free zone or mainland: which is right for me?</summary><p>Free zones are usually the fastest and most cost-effective for consulting, online and international trading businesses. Mainland suits businesses that sell directly to the UAE market or to government. We compare both for your activity on the first call.</p></details>
   <details><summary>How long does it take?</summary><p>A free zone licence can be issued within days to a few weeks once documents are complete. Visas and the bank account follow after that. Your consultant gives you a timeline with your plan.</p></details>
@@ -302,14 +323,14 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
 </section>
 
 <section style="padding-top:0">
- <div class="wrap"><div class="cta"><h2>Ready to plan your UAE company?</h2><p>Get a free plan with the right zone, costs and timeline for your business.</p><a class="btn" href="#lead">Get my free setup plan</a></div></div>
+ <div class="wrap"><div class="cta"><h2>Ready to plan your Dubai / UAE company?</h2><p>Get a free plan with the right zone, costs and timeline for your business.</p><a class="btn" href="#lead">Book my free consultation</a></div></div>
 </section>
 </main>
 
 <footer>
  <div class="wrap">
   <div class="fg">
-   <div><b>360 Business Solutions</b>Business setup, banking consultancy, accounting and PRO services in Dubai since 2021.</div>
+   <div><img src="logo-360-full-white.webp" alt="360 Business Solutions" width="157" height="48" style="height:48px;width:auto;margin-bottom:12px">Business setup, banking consultancy, accounting and PRO services in Dubai since 2021.</div>
    <div><b>Visit us</b>Gulf Towers, B2 Block, Office 704<br>Oud Metha, Dubai, UAE<br>PO Box 123654</div>
    <div><b>Contact</b><a href="tel:+97144580144">+971 4 458 0144</a><br><a href="#privacy" data-privacy>Privacy notice</a></div>
   </div>
@@ -317,7 +338,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
  </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn" href="#lead">Get my free setup plan</a></div>
+<div class="mbar" id="mbar"><a class="btn" href="#lead">Book my free consultation</a></div>
 
 <dialog id="privacy" aria-labelledby="pvh">
  <div class="in">
@@ -340,10 +361,10 @@ var GOOGLE_ADS_SEND_TO = "";   // e.g. "AW-123456789/AbCdEfGh" for the lead conv
 
 (function(){
  var C={
-  uk:{name:"United Kingdom",cc:"+44",eb:"For UK founders",a:"Start your UAE company",b:"from the UK.",from:"the UK",tz:"UK time"},
-  ca:{name:"Canada",cc:"+1",eb:"For Canadian founders",a:"Start your UAE company",b:"from Canada.",from:"Canada",tz:"Canadian time"},
-  lk:{name:"Sri Lanka",cc:"+94",eb:"For Sri Lankan founders",a:"Start your UAE company",b:"from Sri Lanka.",from:"Sri Lanka",tz:"Sri Lanka time"},
-  in:{name:"India",cc:"+91",eb:"For Indian founders",a:"Start your UAE company",b:"from India.",from:"India",tz:"India time"}
+  uk:{name:"United Kingdom",cc:"+44",eb:"For UK founders",a:"Start your Dubai / UAE company",b:"from the UK.",from:"the UK",tz:"UK time"},
+  ca:{name:"Canada",cc:"+1",eb:"For Canadian founders",a:"Start your Dubai / UAE company",b:"from Canada.",from:"Canada",tz:"Canadian time"},
+  lk:{name:"Sri Lanka",cc:"+94",eb:"For Sri Lankan founders",a:"Start your Dubai / UAE company",b:"from Sri Lanka.",from:"Sri Lanka",tz:"Sri Lanka time"},
+  in:{name:"India",cc:"+91",eb:"For Indian founders",a:"Start your Dubai / UAE company",b:"from India.",from:"India",tz:"India time"}
  };
  var q=new URLSearchParams(location.search), key=(q.get("c")||"").toLowerCase();
  if(!C[key]){
@@ -379,6 +400,38 @@ var GOOGLE_ADS_SEND_TO = "";   // e.g. "AW-123456789/AbCdEfGh" for the lead conv
  document.querySelectorAll("[data-privacy]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")})});
  dlg.querySelector("[data-close]").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open")});
 
+ /* consultation slots: Mon to Sat, 10:00 to 18:00 Dubai time (UTC+4, no daylight saving) */
+ var OPEN=10,CLOSE=18,STEP=30,LEAD_H=3,DAYS=8;
+ var daysEl=document.getElementById("days"),slotEl=document.getElementById("slot"),picked=null,LTZ="";
+ try{LTZ=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ function dubai(d){return new Date(d.getTime()+4*3600e3)}            // shift so getUTC* reads Dubai clock
+ function fromDubai(y,m,dd,h,mi){return new Date(Date.UTC(y,m,dd,h-4,mi))}
+ var fmtD=new Intl.DateTimeFormat(undefined,{weekday:"short"}),fmtM=new Intl.DateTimeFormat(undefined,{month:"short"}),fmtN=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"});
+ var fmtT=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}),fmtL=new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"});
+ var fmtDxb=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+ function buildDays(){
+  var now=new Date(),earliest=now.getTime()+LEAD_H*3600e3,list=[],dx=dubai(now);
+  for(var i=0;list.length<DAYS&&i<14;i++){
+   var y=dx.getUTCFullYear(),m=dx.getUTCMonth(),d=dx.getUTCDate()+i,probe=new Date(Date.UTC(y,m,d));
+   if(probe.getUTCDay()===0)continue;                                  // Sunday closed
+   var slots=[];for(var t=OPEN*60;t<CLOSE*60;t+=STEP){var at=fromDubai(y,m,d,Math.floor(t/60),t%60);if(at.getTime()>=earliest)slots.push(at)}
+   if(slots.length)list.push({slots:slots});
+  }
+  daysEl.innerHTML="";
+  list.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className="day";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");
+   var f=x.slots[0];b.innerHTML=fmtD.format(f)+"<b>"+f.getDate()+"</b>"+fmtM.format(f);
+   b.addEventListener("click",function(){pick(i)});daysEl.appendChild(b)});
+  daysEl._list=list;pick(0);
+ }
+ function pick(i){var list=daysEl._list;[].forEach.call(daysEl.children,function(b,j){b.setAttribute("aria-checked",String(j===i));b.tabIndex=j===i?0:-1});
+  slotEl.innerHTML='<option value="">Choose a time</option>'+list[i].slots.map(function(s){return '<option value="'+s.toISOString()+'">'+fmtT.format(s)+'</option>'}).join("");
+  picked=null;}
+ daysEl.addEventListener("keydown",function(e){var list=daysEl._list,cur=[].findIndex.call(daysEl.children,function(b){return b.getAttribute("aria-checked")==="true"});
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=Math.max(0,Math.min(list.length-1,cur+(e.key==="ArrowRight"?1:-1)));pick(n);daysEl.children[n].focus()}});
+ slotEl.addEventListener("change",function(){picked=slotEl.value?new Date(slotEl.value):null;document.querySelector(".bk").classList.remove("bad")});
+ document.getElementById("slotnote").textContent=(/^Asia\/Dubai$/.test(LTZ)?"Times shown in Dubai time.":"Times shown in your time zone. We are open Mon to Sat, 10am to 6pm Dubai time.");
+ buildDays();
+
  /* form */
  var f=document.getElementById("f"),sb=document.getElementById("sb");
  function fld(el){return el.closest(".fld")}
@@ -386,6 +439,7 @@ var GOOGLE_ADS_SEND_TO = "";   // e.g. "AW-123456789/AbCdEfGh" for the lead conv
   var ok=true;
   [["name",function(v){return v.trim().length>1}],["email",function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}],["phone",function(v){return v.replace(/\D/g,"").length>=6}]].forEach(function(p){
    var el=document.getElementById(p[0]),good=p[1](el.value);fld(el).classList.toggle("bad",!good);el.setAttribute("aria-invalid",good?"false":"true");if(!good&&ok){el.focus();ok=false}});
+  var bk=document.querySelector(".bk");bk.classList.toggle("bad",!picked);if(!picked&&ok){slotEl.focus();ok=false}
   var ag=document.getElementById("agree");fld(ag).classList.toggle("bad",!ag.checked);if(!ag.checked&&ok){ag.focus();ok=false}
   return ok}
  f.addEventListener("input",function(e){var x=fld(e.target);if(x&&x.classList.contains("bad"))check()});
@@ -400,18 +454,21 @@ var GOOGLE_ADS_SEND_TO = "";   // e.g. "AW-123456789/AbCdEfGh" for the lead conv
    phone:(f.cc.value==="other"?"":f.cc.value+" ")+f.phone.value.trim(),
    country:f.country.value,start:f.when.value,need:(f.querySelector("input[name=need]:checked")||{}).value||"",
    activity:f.activity.value.trim(),page_country:window.__LP_COUNTRY,
+   meeting_type:(f.querySelector("input[name=mtype]:checked")||{}).value||"",
+   meeting_dubai:picked?fmtDxb.format(picked)+" (Dubai)":"",meeting_local:picked?fmtL.format(picked)+(LTZ?" ("+LTZ+")":""):"",meeting_iso:picked?picked.toISOString():"",
    page:location.origin+location.pathname,referrer:document.referrer||""
   };
   for(var k in track)d[k]=track[k];
   function finish(){
    document.getElementById("dn").textContent=d.name.split(" ")[0];
+   document.getElementById("dmsg").textContent="Your "+d.meeting_type.toLowerCase()+" is requested for "+fmtL.format(picked)+(LTZ&&LTZ!=="Asia/Dubai"?" your time ("+fmtDxb.format(picked)+" in Dubai)":"")+".";
    card.classList.add("sent");card.scrollIntoView({behavior:"smooth",block:"center"});
    if(GOOGLE_ADS_SEND_TO&&window.gtag)gtag("event","conversion",{send_to:GOOGLE_ADS_SEND_TO});
    if(window.dataLayer)dataLayer.push({event:"lead_submitted",lead_need:d.need,lead_country:d.country});
   }
   if(!SHEET_URL){console.warn("SHEET_URL is not set: lead not saved",d);finish();return}
   fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).then(finish,function(){
-   sb.disabled=false;sb.textContent="Get my free setup plan";
+   sb.disabled=false;sb.textContent="Book my free consultation";
    alert("Sorry, we could not send your details. Please call +971 4 458 0144.");
   });
  });
