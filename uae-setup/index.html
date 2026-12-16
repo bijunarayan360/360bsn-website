@@ -36,6 +36,7 @@ header.sc{border-color:var(--line)}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(18,128,92,.15)}
 h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;margin:18px 0 14px;color:var(--ink)}
 h1 em{font-style:normal;color:var(--blue)}
+h1 .hl{color:#0891B2;white-space:nowrap;background:linear-gradient(transparent 70%,rgba(6,182,212,.2) 70%,rgba(6,182,212,.2) 92%,transparent 92%);padding:0 .04em}
 .lead{font-size:17px;color:var(--muted);max-width:560px}
 .ticks{list-style:none;margin:22px 0 0;display:grid;gap:10px}
 .ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
@@ -191,7 +192,7 @@ dialog .x button{height:40px;padding:0 18px;border-radius:10px;border:1px solid 
   <div class="hl">
    <div class="top">
    <span class="eyebrow"><i></i><span id="eb">Dubai-based setup consultants</span></span>
-   <h1><span id="h1a">Start your Dubai / UAE company</span> <em id="h1b">from abroad.</em></h1>
+   <h1><span id="h1a">Start your <span class="hl">Dubai / UAE</span> company</span> <em id="h1b">from abroad.</em></h1>
    <p class="lead" id="lead-txt">Company licence, residence visa and business bank account assistance, handled by one team in Dubai. Start remotely and keep your business moving while we do the paperwork.</p>
    </div>
    <div class="more">
@@ -377,7 +378,6 @@ var GOOGLE_ADS_SEND_TO = "";   // e.g. "AW-123456789/AbCdEfGh" for the lead conv
  var c=C[key];
  if(c){
   document.getElementById("eb").textContent=c.eb;
-  document.getElementById("h1a").textContent=c.a;
   document.getElementById("h1b").textContent=c.b;
   document.getElementById("from-c").textContent=c.from;
   document.getElementById("tzname").textContent=c.tz;
