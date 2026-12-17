@@ -39,7 +39,7 @@ a{color:#151923;text-decoration:none}a:hover{color:#1A46AE}
 .r .mnav{display:block}
 .r .apps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
 .r .tabbar{display:flex}
-.r #top a[href="#services"]{padding:9px 16px!important;font-size:13px!important}
+.r #top a[href="#solutions"]{padding:9px 16px!important;font-size:13px!important}
 .r #top a[aria-label="WhatsApp"],.r #top a[aria-label="Call"]{width:38px!important;height:38px!important}
 .r .enq{grid-template-columns:minmax(0,1fr)!important}
 .r .shop{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin:0 -18px;padding:0 18px 6px}
@@ -837,6 +837,13 @@ html:not(.is-member) .co-paynote{display:block}
  #cn-toast{padding:12px 12px 12px 14px!important}
 }
 
+/* All solutions link on solution pages */
+.svc-back{max-width:1560px;margin:0 auto;padding:2px 40px 6px;display:flex;align-items:center;gap:10px;font:500 14px Inter,system-ui,sans-serif;color:#606A80;position:relative;z-index:2}
+.svc-back a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #DAE4FB;color:#0C2C78;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(12,44,120,.08)}
+.svc-back a:hover{border-color:#0C2C78}
+.svc-back a:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(12,44,120,.22)}
+@media (max-width:700px){.svc-back{padding:2px 16px 6px;font-size:13px}}
+
 /* ===== Scroll motion on every page (same feel as the home page) ===== */
 /* buy pages: the headline stays, the order builder slides up over it */
 .r .bx .top .head{position:sticky;top:0;z-index:0;transform-origin:50% 0;will-change:transform,opacity}
@@ -993,7 +1000,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <nav aria-label="Main" style="max-width: 1560px; margin: 0 auto; padding: 18px 40px; display: flex; gap: 20px; align-items: center; justify-content: space-between">
 <a href="#top" style="display: flex; align-items: center"><img src="__LOGO__" alt="360 Business Solutions" style="height: 36px; width: auto; display: block"></a>
 <div style="display: flex; gap: 28px; align-items: center; font-size: 14px; font-weight: 500">
-<a href="#services">Solutions</a>
+<a href="#solutions">Solutions</a>
 <a href="#why">About</a>
 <a href="#contact">Contact</a>
 </div>
@@ -1001,7 +1008,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #DEE4F3; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 18px; right: 18px; top: 66px; z-index: 20; padding: 8px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E8ECF7; display: flex; flex-direction: column">
-<a href="#services" style="padding: 12px 14px; border-radius: 10px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 12px 14px; border-radius: 10px; font-weight: 500">Solutions</a>
 <a href="#why" style="padding: 12px 14px; border-radius: 10px; font-weight: 500">About</a>
 <a href="#contact" style="padding: 12px 14px; border-radius: 10px; font-weight: 500">Contact</a>
 </div>
@@ -1041,7 +1048,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 </div>
 </div>
 <div class="hero-btns" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<a href="#services" class="hero-cta" style="padding: 12px 20px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 24px -14px rgba(12,44,120,0.7)">Explore solutions</a>
+<a href="#solutions" class="hero-cta" style="padding: 12px 20px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 12px 24px -14px rgba(12,44,120,0.7)">Explore solutions</a>
 <button type="button" class="cn-btn" data-consult=""><span class="cn-stack" aria-hidden="true"><i class="cn-av a1"></i><i class="cn-av a2"></i><i class="cn-av a3"></i></span>Consult now<i class="cn-live" aria-hidden="true"></i></button>
 </div>
 </div>
@@ -1064,9 +1071,9 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 </section>
 
 <div class="stack-over">
-<section id="services" style="max-width: 1560px; margin: 0 auto; padding: 12px 40px 8px">
+<section id="solutions" style="max-width: 1560px; margin: 0 auto; padding: 12px 40px 8px">
 <div class="sol-hl">
-<div class="sol-top"><span><b>Our solutions</b><small>Eight specialist teams. One partner for your business.</small></span><a href="#services" data-open-menu="">Explore all</a></div>
+<div class="sol-top"><span><b>Our solutions</b><small>Eight specialist teams. One partner for your business.</small></span><a href="#solutions" data-open-menu="">Explore all</a></div>
 <div class="apps">
 <template data-sc="for" list="{{services}}" as="s" hint-placeholder-count="8">
 <a href="{{s.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 2px; text-align: center">
@@ -1201,7 +1208,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1237,7 +1244,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1273,7 +1280,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1309,7 +1316,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1345,7 +1352,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1381,7 +1388,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1417,7 +1424,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1453,7 +1460,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1489,7 +1496,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1525,7 +1532,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1561,7 +1568,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1597,7 +1604,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1631,7 +1638,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1688,7 +1695,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1746,7 +1753,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -1802,7 +1809,7 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
 <details class="mnav">
 <summary aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D3DBEE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
 <div style="position: absolute; left: 20px; right: 20px; top: 76px; z-index: 20; padding: 10px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 48px -20px rgba(12,44,120,0.45); display: flex; flex-direction: column">
-<a href="#services" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
+<a href="#solutions" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">Solutions</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About</a>
 <a href="#about" style="padding: 14px 16px; border-radius: 12px; font-weight: 500">About us</a>
 <a href="#contact" style="margin-top: 6px; padding: 14px 16px; border-radius: 999px; background: #0C2C78; color: #FFFFFF; font-weight: 600; text-align: center">Get in Touch</a>
@@ -2223,6 +2230,13 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
     document.title = t.getAttribute('data-title') || document.title;
     if (c.componentDidMount) c.componentDidMount();
     enhance(root);
+    var SVC = { 'business-setup': 'Company Formation', 'banking-finance': 'Banking', 'accounting-tax': 'Accounting', 'digital-marketing': 'Digital Marketing', 'technology': 'Technology', 'real-estate': 'Real Estate', 'corporate-services': 'PRO Services', 'business-advisory': 'Business Advisory' };
+    if (SVC[name]) {
+      var nv = document.createElement('nav'); nv.className = 'svc-back'; nv.setAttribute('aria-label', 'Breadcrumb');
+      nv.innerHTML = '<a href="#solutions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All solutions</a><span aria-hidden="true">/</span><span aria-current="page">' + SVC[name] + '</span>';
+      var hd = root.querySelector('header');
+      if (hd && hd.parentNode) hd.parentNode.insertBefore(nv, hd.nextSibling); else root.insertBefore(nv, root.firstChild);
+    }
     var el = anchor && document.getElementById(anchor);
     if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
@@ -2234,7 +2248,8 @@ input,textarea,#app input,#app textarea,[contenteditable]{cursor:text!important}
     if (PAGES[h]) { if (h !== currentName || window.__q) show(h); else window.scrollTo(0, 0); return; }
     var el = document.getElementById(h);
     if (el && currentName) { el.scrollIntoView({ behavior: 'smooth' }); return; }
-    show(currentName || 'home', h);
+    var th = document.getElementById('tpl-home'), onHome = th && th.content && th.content.querySelector('[id="' + h.replace(/"/g, '') + '"]');
+    show(onHome ? 'home' : (currentName || 'home'), h);
   }
   window.DC = {
     page: function (name, Component) { PAGES[name] = Component; },
@@ -3353,7 +3368,7 @@ window.WY_MOUNT=function(ROOT){
  var S=[['Tell us what you need','A free call, online or at our Dubai office.'],['Get a clear plan','Options, prices and timelines in writing.'],['We handle it','Our specialists do the work and keep you posted.'],['We stay with you','Renewals, tax, banking and growth, year after year.']];
  var SV=[['Company Formation','business-setup'],['Banking Services','banking-finance'],['Accounting & Bookkeeping','accounting-tax'],['Digital Marketing','digital-marketing'],['Technology','technology'],['Real Estate','real-estate'],['PRO Services','corporate-services'],['Business Advisory','business-advisory']];
  ROOT.innerHTML=
- '<section class="wy-hero"><div class="wy-w wy-hg"><div><span class="wy-k">Why 360</span><h1 data-split="1">Your growth, <span>our solutions.</span></h1><p>One partner for company setup, banking, tax, property, marketing and technology in the UAE. Serving businesses since 2021.</p><div class="wy-row"><button type="button" class="wy-btn" data-consult>Consult now</button><a class="wy-btn2" href="#services" data-open-menu>Explore our services</a></div></div>'+
+ '<section class="wy-hero"><div class="wy-w wy-hg"><div><span class="wy-k">Why 360</span><h1 data-split="1">Your growth, <span>our solutions.</span></h1><p>One partner for company setup, banking, tax, property, marketing and technology in the UAE. Serving businesses since 2021.</p><div class="wy-row"><button type="button" class="wy-btn" data-consult>Consult now</button><a class="wy-btn2" href="#solutions" data-open-menu>Explore our services</a></div></div>'+
  '<div class="wy-orb" aria-hidden="true"><div class="wy-ring"></div><div class="wy-core">360</div>'+['Company Setup','Banking','Accounting','Marketing','Technology','Real Estate','PRO','Advisory'].map(function(t,i){return '<span class="wy-sat" style="--a:'+(i*45)+'deg">'+t+'</span>'}).join('')+'</div></div></section>'+
  '<section class="wy-nums"><div class="wy-w"><div><b>2021</b><span>Serving businesses since</span></div><div><b>8</b><span>Specialist teams</span></div><div><b>13</b><span>Specialists</span></div><div><b>ISO</b><span>9001:2015 certified</span></div></div></section>'+
  '<section class="wy-sec"><div class="wy-w"><h2>Six reasons businesses choose 360</h2><div class="wy-grid">'+R.map(function(r){return '<div class="wy-card"><span class="wy-ic">'+I(r[0])+'</span><b>'+r[1]+'</b><p>'+r[2]+'</p></div>'}).join('')+'</div></div></section>'+
@@ -3423,7 +3438,7 @@ contacts: [
 ],
 tabs: [
 { label: 'Home', href: '#top', color: accent, bg: '#EEF2FC', d: 'M3 11l9-7 9 7M5 10v10h14V10' },
-{ label: 'Solutions', bg: 'transparent', href: '#services', color: '#606A80', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+{ label: 'Solutions', bg: 'transparent', href: '#solutions', color: '#606A80', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
 { label: 'Book', bg: 'transparent', href: '#business-advisory', color: '#606A80', d: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
 { label: 'Contact', bg: 'transparent', href: '#contact', color: '#606A80', d: 'M3 21l1.7-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z' }
 ]
@@ -4487,10 +4502,16 @@ DC.page('become-partner', Component);
  </div></div>
 </div>
 <script id="intro360-js">
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-replay-intro]");if(!a)return;e.preventDefault();location.hash="#home";location.reload()});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-replay-intro]");if(!a)return;e.preventDefault();try{sessionStorage.setItem("i3force","1")}catch(x){}location.hash="#home";location.reload()});
 (function(){
  var root=document.getElementById('i3'); if(!root) return;
  var h=(location.hash||'').replace('#','');
+ /* play only on a fresh arrival or a refresh; coming back from another page of the site goes straight to the home page */
+ var force=false,nav='navigate',inside=false;
+ try{force=sessionStorage.getItem('i3force')==='1';sessionStorage.removeItem('i3force')}catch(x){}
+ try{var ne=performance.getEntriesByType('navigation')[0];if(ne)nav=ne.type}catch(x){}
+ try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin&&document.referrer.split('#')[0]!==location.href.split('#')[0]}catch(x){}
+ if(!force&&(nav==='back_forward'||(nav==='navigate'&&inside))){root.parentNode.removeChild(root);return}
  if(h&&h!=='home'&&h!=='/'){root.parentNode.removeChild(root);return}
  root.hidden=false;
  var html=document.documentElement, prevOv=html.style.overflow; html.style.overflow='hidden';
