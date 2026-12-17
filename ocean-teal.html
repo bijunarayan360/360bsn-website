@@ -2907,7 +2907,7 @@ function addConsult(){var app=$('#gx-app')||$('#app');if(!app)return;var t=CTOP[
     var f=app.querySelector('.sec.faq'),bd=app.querySelector('.band');
     if(f)f.insertAdjacentHTML('beforebegin',st);else if(bd)bd.insertAdjacentHTML('beforebegin',st)}
 }
-if(!window.__gxNav){window.__gxNav=1;document.addEventListener('click',function(e){var gb=e.target.closest&&e.target.closest('[data-gback]');if(gb){e.preventDefault();if(history.length>1)history.back();else location.hash=window.__SITE?'#home':'#/';return}var c=e.target.closest&&e.target.closest('[data-consult]');if(c&&c.tagName==='A'&&c.getAttribute('href')==='#')e.preventDefault()},true);}
+if(!window.__gxNav){window.__gxNav=1;window.__navStack=[location.hash||'#home'];addEventListener('hashchange',function(){var st=window.__navStack,h=location.hash||'#home';if(st[st.length-1]!==h)st.push(h);if(st.length>60)st.shift()});document.addEventListener('click',function(e){var gb=e.target.closest&&e.target.closest('[data-gback]');if(gb){e.preventDefault();var st=window.__navStack||[];st.pop();var prev=st.pop();if(!prev){var m=(location.hash||'').match(/^#\/([a-z-]+)/),P={'banking':'#banking-finance','business-setup':'#business-setup','pro-services':'#corporate-services','tax-accounting':'#accounting-tax','business-guide':'#solutions'};prev=window.__SITE?((m&&P[m[1]])||'#home'):'#/'}window.__navStack=st;location.hash=prev;return}var c=e.target.closest&&e.target.closest('[data-consult]');if(c&&c.tagName==='A'&&c.getAttribute('href')==='#')e.preventDefault()},true);}
 function route(){
   var h=(window.__gpath||'/').slice(1).split('/').filter(Boolean),html='';MB=null;window.__ctopic=h[0]==='business-setup'?'business-setup':null;
   if(!h.length||h[0]==='solutions')html=pHub();
@@ -4502,16 +4502,19 @@ DC.page('become-partner', Component);
  </div></div>
 </div>
 <script id="intro360-js">
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-replay-intro]");if(!a)return;e.preventDefault();try{sessionStorage.setItem("i3force","1")}catch(x){}location.hash="#home";location.reload()});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-replay-intro]");if(!a)return;e.preventDefault();try{sessionStorage.setItem("i3force","1")}catch(x){}try{window.name=(window.name||"").split(";").filter(function(v){return v&&v!=="i3seen"}).concat(["i3force"]).join(";")}catch(x){}location.hash="#home";location.reload()});
 (function(){
  var root=document.getElementById('i3'); if(!root) return;
  var h=(location.hash||'').replace('#','');
  /* play only on a fresh arrival or a refresh; coming back from another page of the site goes straight to the home page */
  var force=false,nav='navigate',inside=false;
- try{force=sessionStorage.getItem('i3force')==='1';sessionStorage.removeItem('i3force')}catch(x){}
+ try{force=sessionStorage.getItem('i3force')==='1';sessionStorage.removeItem('i3force')}catch(x){}try{if(/(^|;)i3force(;|$)/.test(window.name||'')){force=true;window.name=window.name.split(';').filter(function(v){return v&&v!=='i3force'}).join(';')}}catch(x){}
  try{var ne=performance.getEntriesByType('navigation')[0];if(ne)nav=ne.type}catch(x){}
  try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin&&document.referrer.split('#')[0]!==location.href.split('#')[0]}catch(x){}
- if(!force&&(nav==='back_forward'||(nav==='navigate'&&inside))){root.parentNode.removeChild(root);return}
+ var seen=false;try{seen=sessionStorage.getItem('i3seen')==='1'}catch(x){}if(!seen)seen=/(^|;)i3seen(;|$)/.test(window.name||'');
+ function markSeen(){try{sessionStorage.setItem('i3seen','1')}catch(x){}try{if(!/(^|;)i3seen(;|$)/.test(window.name||''))window.name=(window.name?window.name+';':'')+'i3seen'}catch(x){}}
+ markSeen();
+ if(!force&&(seen||nav==='back_forward'||(nav==='navigate'&&inside))){root.parentNode.removeChild(root);return}
  if(h&&h!=='home'&&h!=='/'){root.parentNode.removeChild(root);return}
  root.hidden=false;
  var html=document.documentElement, prevOv=html.style.overflow; html.style.overflow='hidden';
