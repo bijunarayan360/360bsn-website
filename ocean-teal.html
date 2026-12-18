@@ -4529,7 +4529,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  /* headline letters: "Passion for" writes itself, "excellence." follows the scroll */
  var chars=[],N1=0;[].forEach.call(copy.querySelectorAll('.w'),function(w,wi){if(wi===2)N1=chars.length;var t=w.textContent;w.textContent='';for(var i=0;i<t.length;i++){var s=document.createElement('span');s.className='c';s.textContent=t[i];w.appendChild(s);chars.push(s)}});
 
- var P=[],AMB=[];
+ var P=[],AMB=[],TRAIL=[],DUST=[],lastF=0;
  var COL=['#0c2c78','#163a99','#2150be','#3a66d4','#5584ec','#7aa2fb','#a6c1ff'];
  function layout(){
   W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -4542,6 +4542,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   var sw=MOB?360:520,sh=Math.round(sw*img.height/img.width),oc=document.createElement('canvas');oc.width=sw;oc.height=sh;var ox=oc.getContext('2d');ox.drawImage(img,0,0,sw,sh);
   var d=ox.getImageData(0,0,sw,sh).data,cand=[];
   for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){var k=(y*sw+x)*4;if(d[k+3]>70)cand.push([x/sw,y/sh,d[k],d[k+1],d[k+2],d[k+3]])}
+  TRAIL=[];for(var q=0;q<cand.length;q+=3){var cq=cand[q];if(cq[0]<0.62&&cq[1]<0.9)TRAIL.push([cq[0],cq[1]])}
   var N=Math.min(cand.length,MOB?6500:14000);
   for(var i=cand.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,tt=cand[i];cand[i]=cand[j];cand[j]=tt}
   var mw=MOB?220:300,mh=Math.round(mw*mark.height/mark.width),mc=document.createElement('canvas');mc.width=mw;mc.height=mh;var mx=mc.getContext('2d');mx.drawImage(mark,0,0,mw,mh);
@@ -4556,6 +4557,16 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  img.onload=mark.onload=logo.onload=function(){if(++loaded<3)return;try{build()}catch(err){layout();P=[]}ready=true};
  addEventListener('resize',function(){if(!ready)return;var o=MOB;layout();if(o!==MOB){try{build()}catch(err){P=[]}}});
 
+ /* drifting dust: fine particles keep blowing off the trail and drift left, like sand in the wind */
+ function dust(x,y,al,t){
+  var dt=Math.min(0.05,Math.max(0,t-lastF));lastF=t;
+  if(RM||!TRAIL.length)return;
+  if(al>0.05){var n=Math.round((MOB?7:14)*al);for(var k=0;k<n;k++){var q=TRAIL[(Math.random()*TRAIL.length)|0],e=1-q[0]/0.62;
+   DUST.push({x:x+q[0]*R.w,y:y+q[1]*R.h,vx:-(40+Math.random()*90)*(0.6+e)*(R.w/900),vy:(Math.random()-.6)*18*(R.h/500),l:0,m:1.2+Math.random()*1.6,s:Math.random()<.25?2.8:1.8,c:Math.random()<.5?'#2150BE':'#4C7BEA'})}}
+  for(var i=DUST.length-1;i>=0;i--){var d=DUST[i];d.l+=dt;if(d.l>d.m){DUST.splice(i,1);continue}d.vx*=0.995;d.vy+=Math.sin(t*2+d.x*.01)*6*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;
+   ctx.globalAlpha=Math.sin(Math.PI*d.l/d.m)*Math.max(al,0.25*(1-Math.min(1,d.l/d.m)));ctx.fillStyle=d.c;ctx.fillRect(d.x,d.y,d.s,d.s)}
+  ctx.globalAlpha=1;
+ }
  function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
  var p=0,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
  function frame(now){
@@ -4579,6 +4590,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    var crisp=P.length?1-sm(.03,.24,p):1;
    var rx=R.x+run*W*(MOB?0.03:0.035)+Math.sin(t*6)*1.5*(1-dis),ry=R.y+Math.sin(t*6+1)*2*(1-dis);
    if(crisp>0.01){ctx.globalAlpha=crisp;ctx.drawImage(img,rx,ry,R.w,R.h);ctx.globalAlpha=1}
+   dust(rx,ry,crisp,t);
    /* splash keeps blowing off the runner's back */
    if(!RM&&con<0.5&&P.length){var emit=(MOB?2:4)+boost*10;for(var e=0;e<emit;e++){var src=P[(Math.random()*P.length)|0];if(!src||src.u>0.72)continue;
      AMB.push({x:rx+src.u*R.w,y:ry+src.v*R.h,vx:-(1.2+Math.random()*3)*(1+boost*2),vy:(Math.random()-.5)*0.8-0.2,l:1,b:src.b,s:Math.random()<.2?2:1.2})}}
