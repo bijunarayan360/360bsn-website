@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro effect options · 360 Business Solutions</title>
+<style>
+@font-face{font-family:'Advent Pro';src:url(mm/advent-pro-latin-700-normal.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;font-family:Inter,system-ui,sans-serif;color:#151923;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.copy{position:fixed;left:clamp(20px,6vw,96px);top:clamp(90px,14vh,150px);z-index:2;pointer-events:none}
+.copy h2{margin:0;font-family:Outfit,Inter,sans-serif;font-weight:600;font-size:clamp(40px,6.4vw,92px);letter-spacing:-2px;line-height:.98}
+.copy h2 span{background:linear-gradient(90deg,#2150BE,#6795FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid #DFE7FA;box-shadow:0 20px 40px -20px rgba(12,44,120,.4);backdrop-filter:blur(10px);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none;border:0;background:transparent;padding:10px 16px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;color:#363E50;cursor:pointer;white-space:nowrap}
+.bar button.on{background:linear-gradient(140deg,#2150BE,#0C2C78);color:#fff}
+.note{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:3;font-size:13.5px;color:#545A68;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:999px;text-align:center;max-width:calc(100vw - 24px)}
+.tag{position:fixed;top:16px;left:16px;z-index:3;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#2150BE;background:#EEF2FC;padding:6px 12px;border-radius:999px}
+@media (max-width:700px){.copy{top:110px}.note{bottom:80px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<span class="tag">Intro effect options · preview</span>
+<div class="copy"><h2>Passion for<br><span>excellence.</span></h2></div>
+<canvas id="c"></canvas>
+<p class="note" id="note"></p>
+<div class="bar" id="bar">
+ <button data-k="dust" class="on">1 · Drifting dust</button>
+ <button data-k="sweep">2 · Light sweep</button>
+ <button data-k="sparkle">3 · Sparkle</button>
+ <button data-k="ripple">4 · Ground ripples</button>
+ <button data-k="none">Still (current)</button>
+</div>
+<script>
+(function(){
+var NOTES={dust:'Fine particles keep blowing off the trail and drift away to the left, like sand in the wind.',sweep:'A soft band of light passes over the athlete every few seconds.',sparkle:'Points across the body and trail twinkle on and off.',ripple:'Each stride sends soft ripples across the ground line under the athlete.',none:'The image as it is on the site now, with no extra effect.'};
+var cv=document.getElementById('c'),ctx=cv.getContext('2d'),img=new Image(),W=1,H=1,DPR=Math.min(2,devicePixelRatio||1),MOB=false,R={x:0,y:0,w:0,h:0},mode='dust',ready=false;
+var OPA=[],TRAIL=[],LIVE=[],SPK=[],RINGS=[],lastStep=0,tint=null,SW=null;
+function layout(){W=innerWidth;H=innerHeight;MOB=W<700;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);if(!img.width)return;var ar=img.width/img.height;
+ if(!MOB){R.h=Math.min(H*0.62,W*0.72/ar);R.w=R.h*ar;R.x=W-R.w;R.y=H-R.h-H*0.05}else{R.h=H*0.36;R.w=R.h*ar;R.x=W*0.62-R.w*0.78;R.y=H*0.42}}
+function sample(){var sw=520,sh=Math.round(sw*img.height/img.width),oc=document.createElement('canvas');oc.width=sw;oc.height=sh;var ox=oc.getContext('2d');ox.drawImage(img,0,0,sw,sh);var d;try{d=ox.getImageData(0,0,sw,sh).data}catch(e){return}
+ for(var y=0;y<sh;y+=2)for(var x=0;x<sw;x+=2){var i=(y*sw+x)*4;if(d[i+3]>90){var u=x/sw,v=y/sh;OPA.push([u,v]);if(u<0.62&&v<0.9)TRAIL.push([u,v])}}
+ for(var k=0;k<(MOB?380:760);k++){var q=OPA[(Math.random()*OPA.length)|0];SPK.push({u:q[0],v:q[1],ph:Math.random()*6.28,sp:1.4+Math.random()*2.4,s:Math.random()<.25?4:2.6})}
+ /* highlight copy for the sweep: same shape, lighter colour */
+ tint=document.createElement('canvas');tint.width=img.width;tint.height=img.height;var tx=tint.getContext('2d');tx.drawImage(img,0,0);tx.globalCompositeOperation='source-atop';tx.fillStyle='#E5ECFC';tx.fillRect(0,0,img.width,img.height)}
+function spawnDust(n){for(var k=0;k<n&&TRAIL.length;k++){var q=TRAIL[(Math.random()*TRAIL.length)|0];var edge=1-q[0]/0.62;LIVE.push({x:R.x+q[0]*R.w,y:R.y+q[1]*R.h,vx:-(40+Math.random()*90)*(0.6+edge),vy:(Math.random()-.6)*18,life:0,max:1.2+Math.random()*1.6,s:Math.random()<.25?2.8:1.8,c:Math.random()<.5?'#2150BE':'#4C7BEA'})}}
+var t0=performance.now(),last=t0;
+function frame(now){var t=(now-t0)/1000,dt=Math.min(0.05,(now-last)/1000);last=now;ctx.clearRect(0,0,W,H);
+ if(ready){var rx=R.x+Math.sin(t*6)*1.5,ry=R.y+Math.sin(t*6+1)*2;
+  ctx.drawImage(img,rx,ry,R.w,R.h);
+  if(mode==='dust'){spawnDust(MOB?7:14);for(var i=LIVE.length-1;i>=0;i--){var p=LIVE[i];p.life+=dt;if(p.life>p.max){LIVE.splice(i,1);continue}p.vx*=0.995;p.vy+=Math.sin(t*2+p.x*.01)*6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;var a=Math.sin(Math.PI*p.life/p.max);ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s)}ctx.globalAlpha=1}
+  if(mode==='sweep'&&tint){var cyc=3.4,ph=(t%cyc)/cyc;if(ph<0.7){var k=ph/0.7,band=R.w*0.28,bx=-band+k*(R.w+band*2);
+   if(!SW||SW.width!==Math.ceil(R.w)||SW.height!==Math.ceil(R.h)){SW=document.createElement('canvas');SW.width=Math.ceil(R.w);SW.height=Math.ceil(R.h)}var sx=SW.getContext('2d');
+   sx.globalCompositeOperation='source-over';sx.clearRect(0,0,SW.width,SW.height);sx.drawImage(tint,0,0,R.w,R.h);sx.globalCompositeOperation='destination-in';
+   var g=sx.createLinearGradient(bx-band/2,0,bx+band/2,R.h*0.35);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.5,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=g;sx.fillRect(0,0,SW.width,SW.height);
+   ctx.globalAlpha=0.9*Math.sin(Math.PI*k);ctx.drawImage(SW,rx,ry);ctx.globalAlpha=1}}
+  if(mode==='sparkle'){for(var j=0;j<SPK.length;j++){var s1=SPK[j],v=Math.sin(t*s1.sp+s1.ph);if(v<0.5)continue;var a2=(v-0.5)/0.5,x=rx+s1.u*R.w,y=ry+s1.v*R.h,sz=s1.s*(0.6+a2*0.8);
+   ctx.globalAlpha=a2*0.35;ctx.fillStyle='#A6C1FF';ctx.beginPath();ctx.arc(x,y,sz*1.8,0,6.283);ctx.fill();
+   ctx.globalAlpha=a2;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,sz*0.55,0,6.283);ctx.fill();
+   if(s1.s>3){ctx.globalAlpha=a2*0.8;ctx.fillRect(x-sz*2.4,y-0.6,sz*4.8,1.2);ctx.fillRect(x-0.6,y-sz*2.4,1.2,sz*4.8)}}ctx.globalAlpha=1}
+  if(mode==='ripple'){var step=0.62;if(t-lastStep>step){lastStep=t;RINGS.push({t:t,x:rx+R.w*(0.47+Math.random()*0.04),y:ry+R.h*0.9})}
+   for(var r=RINGS.length-1;r>=0;r--){var g2=RINGS[r],age=t-g2.t,L=2.2;if(age>L){RINGS.splice(r,1);continue}var k2=age/L,rad=R.w*0.05+k2*R.w*0.55;ctx.globalAlpha=(1-k2)*0.55;ctx.strokeStyle='#2150BE';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(g2.x,g2.y,rad,rad*0.12,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=(1-k2)*0.3;ctx.beginPath();ctx.ellipse(g2.x,g2.y,rad*0.7,rad*0.085,0,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1}
+ }
+ requestAnimationFrame(frame)}
+document.getElementById('bar').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.dataset.k;LIVE=[];RINGS=[];document.querySelectorAll('.bar button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('note').textContent=NOTES[mode]});
+document.getElementById('note').textContent=NOTES.dust;
+addEventListener('resize',layout);
+img.onload=function(){layout();sample();ready=true};img.src='intro-hero.webp';
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

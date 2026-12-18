@@ -4557,20 +4557,6 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  addEventListener('resize',function(){if(!ready)return;var o=MOB;layout();if(o!==MOB){try{build()}catch(err){P=[]}}});
 
  function sm(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
- /* the splash trail behind the runner ripples like it is caught in the wind; the body stays still */
- function waves(x,y,al,t){
-  if(RM){ctx.globalAlpha=al;ctx.drawImage(img,x,y,R.w,R.h);ctx.globalAlpha=1;return}
-  var sw=MOB?2:3,n=Math.ceil(R.w/sw),iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,A=R.h*(MOB?0.028:0.034);
-  for(var i=0;i<n;i++){
-   var u=i/n,dx=i*sw,w=Math.min(sw,R.w-dx);
-   var tail=1-sm(.4,.64,u),amp=A*tail*tail*(0.55+0.45*(1-u));
-   var off=amp*(Math.sin(u*13-t*2.6)*0.7+Math.sin(u*29-t*4.1+1.3)*0.3);
-   var sh=tail>0.02?0.9+0.1*Math.sin(u*6-t*1.8):1;
-   ctx.globalAlpha=al*(1-tail*(1-sh));
-   ctx.drawImage(img,(dx/R.w)*iw,0,(w/R.w)*iw,ih,Math.round(x)+dx,y+off,w,R.h);
-  }
-  ctx.globalAlpha=1;
- }
  var p=0,tp=0,lastTop=0,vel=0,t0=performance.now(),finished=false,endTimer=null;
  function frame(now){
   if(finished) return;
@@ -4592,7 +4578,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
    var run=sm(0,.35,p),dis=sm(.1,.6,p),con=sm(.58,.8,p),boost=Math.min(1,vel/40);
    var crisp=P.length?1-sm(.03,.24,p):1;
    var rx=R.x+run*W*(MOB?0.03:0.035)+Math.sin(t*6)*1.5*(1-dis),ry=R.y+Math.sin(t*6+1)*2*(1-dis);
-   if(crisp>0.01){waves(rx,ry,crisp,t)}
+   if(crisp>0.01){ctx.globalAlpha=crisp;ctx.drawImage(img,rx,ry,R.w,R.h);ctx.globalAlpha=1}
    /* splash keeps blowing off the runner's back */
    if(!RM&&con<0.5&&P.length){var emit=(MOB?2:4)+boost*10;for(var e=0;e<emit;e++){var src=P[(Math.random()*P.length)|0];if(!src||src.u>0.72)continue;
      AMB.push({x:rx+src.u*R.w,y:ry+src.v*R.h,vx:-(1.2+Math.random()*3)*(1+boost*2),vy:(Math.random()-.5)*0.8-0.2,l:1,b:src.b,s:Math.random()<.2?2:1.2})}}
