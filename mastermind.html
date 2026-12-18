@@ -301,10 +301,99 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
 @media (max-width:1060px){.hero .wrap{grid-template-columns:1fr}.stage{height:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.body,.two{grid-template-columns:1fr}.side,.tips{position:static}.lessons{grid-template-columns:1fr 1fr}}
 @media (max-width:820px){.hd nav{display:none}.burger{display:flex}.hd .back span{display:none}}
 @media (max-width:700px){.wrap{padding:0 18px}.hero .wrap{padding-top:36px;padding-bottom:64px}.stage{display:none}.grid,.duo,.cta2,.ins,.lessons,.tiles,.frow,.dir .rows{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.feat .cv{min-height:220px}.feat .tx,.panel,.form,.band{padding:24px}.sec{padding-top:48px}.sh2{flex-direction:column;align-items:flex-start}.rail .sc{flex-basis:84%}.qs,.steps{grid-template-columns:1fr}.adm{grid-template-columns:1fr}.adm aside{flex-direction:row;overflow-x:auto}.adm aside .t{display:none}.hero2{padding:26px;min-height:300px}.ft .wrap{grid-template-columns:1fr 1fr}.ft .wrap>div:first-child{grid-column:1/-1}.tb{font-size:12.5px}.hide-m{display:none}.pillars{grid-template-columns:1fr}.hd .btn.sm{display:none}}
+
+/* complete build: images, members, profiles, admin editor, modal */
+.cv img.art{width:100%;height:100%;object-fit:cover;display:block}
+.mechip{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,var(--blue2),var(--deep));color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 18px -10px rgba(12,44,120,.6)}
+.mechip[hidden]{display:none}
+.sel{height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:14px;outline:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mcard{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line2);transition:border-color .2s,transform .2s,box-shadow .2s;position:relative}
+.mcard:hover{border-color:var(--blue3);transform:translateY(-3px);box-shadow:0 20px 40px -30px rgba(12,44,120,.45)}
+.mcard .av{width:48px;height:48px;font-size:15px}
+.mcard b{display:block;font-family:Outfit,sans-serif;font-size:16.5px;font-weight:600}
+.mcard div>span{display:block;font-size:13px;color:var(--muted)}
+.mcard em{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:2px}
+.mcard .pill{position:absolute;top:12px;right:12px;font-size:11px}
+.reqs{padding:18px;border-radius:22px;background:var(--tint);margin-bottom:20px;display:flex;flex-direction:column;gap:10px}
+.reqs>b{font-family:Outfit,sans-serif;font-size:17px;font-weight:600}
+.req{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#fff;flex-wrap:wrap}
+.who2{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.who2 b{display:block;color:var(--ink);font-weight:600}
+.prof{margin-top:18px;border-radius:28px;background:#fff;border:1px solid var(--line2);overflow:hidden}
+.prof-h{display:flex;gap:22px;align-items:center;padding:30px;background:radial-gradient(600px 300px at 100% 0%,#E7EDFC,rgba(231,237,252,0) 70%);flex-wrap:wrap}
+.prof-h h1{font-size:clamp(28px,3.4vw,40px)}
+.prof-h p{color:var(--muted);margin-top:6px}
+.prof-a{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.av.xl{width:88px;height:88px;font-size:28px}
+.prof-b{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:0 30px 30px}
+.prof-b h3{font-size:18px}
+.prof-b p{color:var(--ink2);margin-top:8px}
+.prof-b dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px}
+.prof-b dt{color:var(--soft)}
+.prof-b dd{margin:0;font-weight:500;word-break:break-word}
+.prof-b dd a{color:var(--blue)}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:12.5px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
+.pvbar{text-align:center;font-size:13.5px;padding:10px 16px}
+.pvbar{background:var(--tint);color:var(--deep)}
+.pvbar a{font-weight:600;text-decoration:underline}
+.prose ul{margin:0 0 18px;padding-left:22px}
+.prose li{margin-bottom:6px}
+.adm-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.adm aside button em.q{background:rgba(255,255,255,.14)}
+.smp{display:inline-block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.acts .ab{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--deep)}
+.tb a{color:var(--ink)}
+.tb a:hover{color:var(--blue)}
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.edside{display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
+.edside .pcard{padding:18px}
+.imgdrop{aspect-ratio:16/9;border-radius:16px;border:1.5px dashed var(--blue3);background:#FBFCFF;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13.5px;cursor:pointer;overflow:hidden;transition:background .2s,border-color .2s}
+.imgdrop.over{background:var(--tint);border-color:var(--blue)}
+.imgdrop img{width:100%;height:100%;object-fit:cover}
+.imgdrop small{color:var(--soft)}
+.hint{font-size:12.5px;color:var(--soft)}
+.hint.warn{color:#B42318}
+.fmt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.fmt button{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--deep)}
+.fmt button:hover{background:var(--tint)}
+.seo{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;background:#fff}
+.seo summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2)}
+.gprev{padding:14px;border-radius:12px;background:#FBFCFF;border:1px solid var(--line2);font-family:Arial,sans-serif}
+.gprev .u{font-size:12px;color:#4D5156}
+.gprev b{display:block;color:#1A0DAB;font-size:18px;font-weight:400;margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gprev p{font-size:13px;color:#4D5156}
+.seg{display:flex;background:var(--tint);border-radius:999px;padding:4px;margin-top:10px}
+.seg label{flex:1}
+.seg input{display:none}
+.seg span{display:block;text-align:center;padding:8px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.seg input:checked+span{background:#fff;color:var(--deep);box-shadow:0 4px 10px -6px rgba(12,44,120,.4)}
+.chk{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.chk input{width:17px;height:17px;accent-color:var(--blue)}
+.edbtns{display:flex;gap:8px;flex-wrap:wrap}
+.edbtns .btn{flex:1}
+.btn2.danger{color:#B42318}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(11,16,32,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex;animation:pageIn .25s ease}
+.modal .mbody{width:min(680px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;padding:26px;box-shadow:0 40px 80px -30px rgba(11,16,32,.5)}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mh h3{font-size:24px;margin-top:10px}
+.mdl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13.5px;margin:18px 0}
+.mdl dt{color:var(--soft)}
+.mdl dd{margin:0;font-weight:500;word-break:break-word}
+.modal h4{font-family:Outfit,sans-serif;font-size:15px;margin:16px 0 6px}
+.modal p{color:var(--ink2);font-size:14px}
+.mstory{font-size:14px;color:var(--ink2);padding:14px;border-radius:14px;background:#FBFCFF;border:1px solid var(--line2);max-height:240px;overflow:auto}
+.macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.rj{margin-top:16px}
+.rj textarea{width:100%;min-height:80px;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);outline:0}
+@media (max-width:1060px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.edgrid,.prof-b{grid-template-columns:1fr}.edside{position:static}}
+@media (max-width:700px){.mgrid{grid-template-columns:1fr}.prof-h,.prof-b{padding-left:20px;padding-right:20px}.prof-a{margin-left:0;width:100%}.av.xl{width:64px;height:64px;font-size:22px}.tools .sel{flex:1}.modal .mbody{padding:20px}.adm main{padding:16px}}
 </style>
 </head>
 <body>
-<div class="dflag"><b>Preview:</b> sample stories are placeholders. Real stories and interviews replace them before launch.</div>
+<div class="dflag"><b>Preview:</b> sample stories and members are placeholders. Anything you add is kept only in this browser.</div>
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="#/" aria-label="360 Mastermind home"><img src="mm/logo-dark.webp" alt="360 Business Solutions"></a>
@@ -318,6 +407,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
     <div class="right">
       <a class="back" href="index.html#home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>360bsn.com</span></a>
       <a class="btn sm" href="#/share">Share your story</a>
+      <a class="mechip" id="mechip" href="#/me" hidden aria-label="My profile"><span></span></a>
       <button class="burger" aria-label="Open menu" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151923" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -335,64 +425,100 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
   <div class="bot"><div class="wrap"><span>© 2026 360 Business Solutions. All rights reserved.</span><span>Connect. Share. Grow Together.</span></div></div>
 </footer>
 <div class="toast" id="toast"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbody"></div></div>
 <script>
 (function(){
 var CATS=[
  {k:'success',n:'Success Stories'},{k:'failure',n:'Failure Stories & Lessons'},{k:'journey',n:'Entrepreneur Journeys'},
  {k:'conversation',n:'Business Conversations'},{k:'insight',n:'Expert Insights'},{k:'industry',n:'Industry Experiences'},{k:'member',n:'Member Stories'}];
 function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i].n;return k}
-/* Sample content. Every name below is a placeholder, clearly marked, to be replaced with real stories. */
-var S=[
- {id:'first-office-in-dubai',cat:'success',t:'From a laptop in a café to a 40-person office',d:'How a logistics founder grew a one-person consultancy into a regional operator in five years.',who:'Sample Founder',co:'Logistics company',ds:'Founder & CEO',ind:'Logistics',date:'2026-12-10',video:true,len:'18 min',feat:true,hue:0,
-  q:'We said yes to the first big contract before we had the trucks. That was the moment everything changed.'},
- {id:'the-partner-who-left',cat:'failure',t:'The partnership that almost ended the company',d:'A co-founder walked away in year two. What went wrong, and the agreement that would have saved months.',who:'Sample Founder',co:'Food & beverage group',ds:'Managing Partner',ind:'Food & Beverage',date:'2026-12-04',video:false,len:'7 min read',hue:1,
-  lesson:'Put the exit terms in writing on day one, while everyone still agrees.'},
- {id:'cash-runs-out',cat:'failure',t:'When the cash ran out in month nine',d:'Growing too fast on paper and too slow in the bank. A founder on cash flow, late payers and the recovery plan.',who:'Sample Founder',co:'Interior fit-out firm',ds:'Founder',ind:'Construction',date:'2026-11-27',video:true,len:'22 min',hue:2,
-  lesson:'Revenue is not cash. Track receivables every week, not every quarter.'},
- {id:'wrong-free-zone',cat:'failure',t:'We picked the wrong licence, and paid for it twice',d:'Choosing a free zone for price alone, and what it cost when the business model changed.',who:'Sample Founder',co:'E-commerce brand',ds:'Co-founder',ind:'Retail',date:'2026-11-20',video:false,len:'5 min read',hue:3,
-  lesson:'Choose the licence for the business you plan to be in three years.'},
- {id:'from-engineer-to-owner',cat:'journey',t:'From site engineer to business owner',d:'Leaving a stable job, the first year without a salary, and learning to sell.',who:'Sample Founder',co:'MEP contracting company',ds:'Owner',ind:'Construction',date:'2026-11-15',video:true,len:'26 min',hue:4},
+function catKey(n){for(var i=0;i<CATS.length;i++)if(CATS[i].n===n||CATS[i].k===n)return CATS[i].k;return 'member'}
+var INDS=['Banking & Finance','Construction','Consulting','Education','Food & Beverage','Healthcare','Logistics','Manufacturing','Real Estate','Retail','Technology','Trading','Tourism & Hospitality','Other'];
+var QUESTIONS=['How did you start your business?','What was your biggest challenge?','What was your biggest business mistake?','What decisions changed your journey?','How did you overcome difficult periods?','What would you do differently?','What advice would you give aspiring entrepreneurs?'];
+function today(){var d=new Date(),z=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+
+/* ---------- sample content (placeholders, clearly marked) ---------- */
+var SAMPLE=[
+ {id:'first-office-in-dubai',cat:'success',t:'From a laptop in a café to a 40-person office',d:'How a logistics founder grew a one-person consultancy into a regional operator in five years.',who:'Sample Founder',co:'Logistics company',ds:'Founder & CEO',ind:'Logistics',date:'2026-12-10',video:true,len:'18 min',feat:true,fi:true,hue:0,q:'We said yes to the first big contract before we had the trucks. That was the moment everything changed.'},
+ {id:'the-partner-who-left',cat:'failure',t:'The partnership that almost ended the company',d:'A co-founder walked away in year two. What went wrong, and the agreement that would have saved months.',who:'Sample Founder',co:'Food & beverage group',ds:'Managing Partner',ind:'Food & Beverage',date:'2026-12-04',len:'7 min read',hue:1,lesson:'Put the exit terms in writing on day one, while everyone still agrees.'},
+ {id:'cash-runs-out',cat:'failure',t:'When the cash ran out in month nine',d:'Growing too fast on paper and too slow in the bank. A founder on cash flow, late payers and the recovery plan.',who:'Sample Founder',co:'Interior fit-out firm',ds:'Founder',ind:'Construction',date:'2026-11-27',video:true,len:'22 min',hue:2,lesson:'Revenue is not cash. Track receivables every week, not every quarter.'},
+ {id:'wrong-free-zone',cat:'failure',t:'We picked the wrong licence, and paid for it twice',d:'Choosing a free zone for price alone, and what it cost when the business model changed.',who:'Sample Founder',co:'E-commerce brand',ds:'Co-founder',ind:'Retail',date:'2026-11-20',len:'5 min read',hue:3,lesson:'Choose the licence for the business you plan to be in three years.'},
+ {id:'from-engineer-to-owner',cat:'journey',t:'From site engineer to business owner',d:'Leaving a stable job, the first year without a salary, and learning to sell.',who:'Sample Founder',co:'MEP contracting company',ds:'Owner',ind:'Construction',date:'2026-11-15',video:true,len:'26 min',fi:true,hue:4},
  {id:'banks-and-small-business',cat:'conversation',t:'What banks look for before they say yes',d:'A conversation about account opening, business loans and the documents that make the difference.',who:'360 Banking team',co:'360 Business Solutions',ds:'Banking consultants',ind:'Banking & Finance',date:'2026-11-08',video:true,len:'31 min',hue:5},
- {id:'hiring-first-ten',cat:'conversation',t:'Hiring your first ten people',d:'Two founders compare notes on hiring, culture and the hires they would not repeat.',who:'Sample Founders',co:'Tech and services startups',ds:'Founders',ind:'Technology',date:'2026-10-30',video:true,len:'28 min',hue:6},
- {id:'pricing-for-value',cat:'insight',t:'Stop discounting: pricing for the value you deliver',d:'An expert view on why service businesses undercharge, and how to change it without losing clients.',who:'Sample Expert',co:'Strategy advisory',ds:'Business advisor',ind:'Consulting',date:'2026-10-22',video:false,len:'6 min read',hue:7},
- {id:'ai-in-small-business',cat:'insight',t:'Where AI actually saves time in a small business',d:'Practical uses in sales, accounts and customer service, and where it still needs a human.',who:'Sample Expert',co:'Technology consultancy',ds:'Digital transformation lead',ind:'Technology',date:'2026-10-14',video:false,len:'8 min read',hue:8},
- {id:'real-estate-cycles',cat:'industry',t:'Three property cycles in Dubai, seen from the inside',d:'What a broker learned about timing, trust and patience across fifteen years of the market.',who:'Sample Broker',co:'Real estate brokerage',ds:'Senior broker',ind:'Real Estate',date:'2026-10-06',video:true,len:'24 min',hue:9},
- {id:'restaurant-second-branch',cat:'industry',t:'Why our second restaurant almost failed',d:'Copying a winning concept to a new area, and the local details that turned it around.',who:'Sample Founder',co:'Restaurant group',ds:'Co-owner',ind:'Food & Beverage',date:'2026-09-28',video:false,len:'6 min read',hue:10},
- {id:'member-export-journey',cat:'member',t:'Our first export order to Africa',d:'A member on finding buyers, trade finance and getting paid across borders.',who:'Sample Member',co:'Trading company',ds:'Director',ind:'Trading',date:'2026-09-19',video:false,len:'5 min read',hue:11},
- {id:'member-clinic-growth',cat:'member',t:'Opening a second clinic without losing the first',d:'A member on hiring a manager, systems that travel, and letting go of daily control.',who:'Sample Member',co:'Healthcare clinic',ds:'Founder',ind:'Healthcare',date:'2026-09-10',video:false,len:'6 min read',hue:4},
+ {id:'hiring-first-ten',cat:'conversation',t:'Hiring your first ten people',d:'Two founders compare notes on hiring, culture and the hires they would not repeat.',who:'Sample Founders',co:'Tech and services startups',ds:'Founders',ind:'Technology',date:'2026-10-30',video:true,len:'28 min',fi:true,hue:6},
+ {id:'pricing-for-value',cat:'insight',t:'Stop discounting: pricing for the value you deliver',d:'An expert view on why service businesses undercharge, and how to change it without losing clients.',who:'Sample Expert',co:'Strategy advisory',ds:'Business advisor',ind:'Consulting',date:'2026-10-22',len:'6 min read',hue:7},
+ {id:'ai-in-small-business',cat:'insight',t:'Where AI actually saves time in a small business',d:'Practical uses in sales, accounts and customer service, and where it still needs a human.',who:'Sample Expert',co:'Technology consultancy',ds:'Digital transformation lead',ind:'Technology',date:'2026-10-14',len:'8 min read',hue:8},
+ {id:'real-estate-cycles',cat:'industry',t:'Three property cycles in Dubai, seen from the inside',d:'What a broker learned about timing, trust and patience across fifteen years of the market.',who:'Sample Broker',co:'Real estate brokerage',ds:'Senior broker',ind:'Real Estate',date:'2026-10-06',video:true,len:'24 min',fi:true,hue:9},
+ {id:'restaurant-second-branch',cat:'industry',t:'Why our second restaurant almost failed',d:'Copying a winning concept to a new area, and the local details that turned it around.',who:'Sample Founder',co:'Restaurant group',ds:'Co-owner',ind:'Food & Beverage',date:'2026-09-28',len:'6 min read',hue:10},
+ {id:'member-export-journey',cat:'member',t:'Our first export order to Africa',d:'A member on finding buyers, trade finance and getting paid across borders.',who:'Sample Member',co:'Trading company',ds:'Director',ind:'Trading',date:'2026-09-19',len:'5 min read',hue:11},
+ {id:'member-clinic-growth',cat:'member',t:'Opening a second clinic without losing the first',d:'A member on hiring a manager, systems that travel, and letting go of daily control.',who:'Sample Member',co:'Healthcare clinic',ds:'Founder',ind:'Healthcare',date:'2026-09-10',len:'6 min read',hue:4},
  {id:'member-family-business',cat:'member',t:'Taking over the family business at 29',d:'Modernising a 30-year-old trading firm while keeping the people who built it.',who:'Sample Member',co:'Family trading business',ds:'Second-generation owner',ind:'Trading',date:'2026-09-02',video:true,len:'19 min',hue:6}
 ];
-var QUESTIONS=['How did you start your business?','What was your biggest challenge?','What was your biggest business mistake?','What decisions changed your journey?','How did you overcome difficult periods?','What would you do differently?','What advice would you give aspiring entrepreneurs?'];
+function seed(){
+ var L='ABCDEFGHIJ';
+ var mem=[['Logistics company','Founder','Logistics','Dubai'],['Clinic group','Managing Director','Healthcare','Dubai'],['Software studio','Co-founder','Technology','Dubai'],['Trading company','Director','Trading','Sharjah'],['Interior design firm','Founder','Construction','Dubai'],['Restaurant group','Operations Head','Food & Beverage','Abu Dhabi'],['Real estate brokerage','Senior Broker','Real Estate','Dubai'],['Advisory practice','Business Advisor','Consulting','Dubai']].map(function(m,i){
+  return {id:'m'+(i+1),n:'Sample Member '+L[i],em:'member'+L[i].toLowerCase()+'@example.com',mb:'+971 50 000 00'+(10+i),co:m[0],ds:m[1],ind:m[2],cy:m[3],ln:'',bio:'Sample profile. Real members write a short bio about their business and what they are working on.',st:'Approved',d:'2026-11-'+(10+i)}});
+ mem.push({id:'m9',n:'Sample Applicant I',em:'applicanti@example.com',mb:'+971 50 000 0020',co:'E-commerce brand',ds:'Founder',ind:'Retail',cy:'Dubai',ln:'',bio:'Sample application waiting for review.',st:'Pending',d:'2026-12-16'});
+ mem.push({id:'m10',n:'Sample Applicant J',em:'applicantj@example.com',mb:'+971 50 000 0021',co:'Event agency',ds:'Owner',ind:'Tourism & Hospitality',cy:'Dubai',ln:'',bio:'Sample application waiting for review.',st:'Pending',d:'2026-12-15'});
+ return {v:1,
+  stories:SAMPLE.map(function(s){return Object.assign({status:'Published',vurl:'',body:'',img:'',seoT:'',seoD:'',sample:true,video:false,fi:false,feat:false},s)}),
+  subs:[
+   {id:'s1',n:'Sample Submitter A',em:'submittera@example.com',mb:'+971 50 000 0030',co:'Bakery chain',dg:'Founder',ind:'Food & Beverage',cat:'success',t:'Opening our second branch in Sharjah',intro:'Sample introduction for a submitted story.',story:'Sample story text. Real submissions arrive here from the Share Your Story form, exactly as the visitor wrote them.',vurl:'',ln:'',st:'Pending',d:'2026-12-16'},
+   {id:'s2',n:'Sample Submitter B',em:'submitterb@example.com',mb:'+971 50 000 0031',co:'Fit-out contractor',dg:'Managing Partner',ind:'Construction',cat:'failure',t:'The supplier contract I should not have signed',intro:'Sample introduction for a submitted story.',story:'Sample story text.',vurl:'',ln:'',st:'Pending',d:'2026-12-15'},
+   {id:'s3',n:'Sample Submitter C',em:'submitterc@example.com',mb:'+971 50 000 0032',co:'Creative agency',dg:'Owner',ind:'Technology',cat:'journey',t:'From freelancer to agency owner',intro:'Sample introduction for a submitted story.',story:'Sample story text.',vurl:'',ln:'',st:'Pending',d:'2026-12-12'}],
+  members:mem,
+  conns:[{a:'m2',b:'m1',st:'Connected'},{a:'m3',b:'m1',st:'Pending'},{a:'m1',b:'m5',st:'Pending'}],
+  notify:[],me:null,editor:false};
+}
+var KEY='mm360-demo-v1',DB;
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1&&d.stories)return d}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('This browser could not save the change. Try a smaller image.');return false}}
+DB=load();
+
+/* ---------- helpers ---------- */
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ini(n){var w=String(n||'?').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function fmt(d){if(!d)return '';var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return Number(d.slice(8))+' '+m[Number(d.slice(5,7))-1]+' '+d.slice(0,4)}
+function slug(t){var s=String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'story',b=s,i=2;while(DB.stories.some(function(x){return x.id===s}))s=b+'-'+(i++);return s}
+function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function hasVideo(s){return !!(s.vurl||s.video)}
+function pub(){var t=today();return DB.stories.filter(function(s){return s.status==='Published'&&(!s.date||s.date<=t)}).sort(function(a,b){return a.date<b.date?1:-1})}
+function byCat(k){return pub().filter(function(s){return s.cat===k})}
+function readLen(s){if(s.len)return s.len;var w=(s.body||'').split(/\s+/).length;return hasVideo(s)?'Video':Math.max(2,Math.round(w/200))+' min read'}
+function embedUrl(u){if(!u)return '';var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);if(m)return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0';m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1';return ''}
+function videoKind(u){return /youtu/.test(u)?'YouTube':/vimeo/.test(u)?'Vimeo':''}
+
 var PAL=[['#0C2C78','#2150BE','#6795FF'],['#0B1020','#13204A','#2150BE'],['#13204A','#0C2C78','#A6C1FF'],['#081C52','#2150BE','#C9D6F5'],['#0C2C78','#6795FF','#E5ECFC'],['#0B1020','#2150BE','#6795FF'],['#13204A','#6795FF','#A6C1FF'],['#0C2C78','#081C52','#6795FF'],['#081C52','#13204A','#A6C1FF'],['#0B1020','#0C2C78','#6795FF'],['#2150BE','#0C2C78','#E5ECFC'],['#13204A','#2150BE','#C9D6F5']];
-function art(h,label){var p=PAL[h%PAL.length],r=(h*37)%100,s=(h*53)%100;
+function hueOf(s){if(s.hue!=null)return s.hue;var h=0,t=s.id||s.t||'';for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%997;return h%12}
+function art(h){var p=PAL[h%PAL.length],r=(h*37)%100,s=(h*53)%100;
  return '<svg class="art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+h+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient><radialGradient id="r'+h+'" cx="'+(60+r/3)+'%" cy="'+(20+s/4)+'%" r="70%"><stop offset="0" stop-color="'+p[2]+'" stop-opacity=".75"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity="0"/></radialGradient></defs><rect width="400" height="225" fill="url(#g'+h+')"/><rect width="400" height="225" fill="url(#r'+h+')"/>'+
  '<g fill="none" stroke="#fff" stroke-opacity=".14"><path d="M-20 '+(170-s/2)+' C 120 '+(90+r/2)+', 240 '+(220-r/3)+', 420 '+(80+s/3)+'"/><path d="M-20 '+(190-s/2)+' C 120 '+(110+r/2)+', 240 '+(240-r/3)+', 420 '+(100+s/3)+'"/><path d="M-20 '+(210-s/2)+' C 120 '+(130+r/2)+', 240 '+(260-r/3)+', 420 '+(120+s/3)+'"/></g>'+
  '<circle cx="'+(300-r)+'" cy="'+(60+s/3)+'" r="'+(36+r/4)+'" fill="#fff" fill-opacity=".08"/><rect x="'+(40+s)+'" y="'+(120-r/3)+'" width="70" height="70" rx="18" transform="rotate('+(r-50)/3+' 80 150)" fill="#fff" fill-opacity=".06"/></svg>'}
-function ini(n){return n.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase()}
-function fmt(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return Number(d.slice(8))+' '+m[Number(d.slice(5,7))-1]+' '+d.slice(0,4)}
 var PLAY='<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>';
 var AR='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-function cover(s){return '<div class="cv">'+art(s.hue)+'<span class="initials">'+ini(s.co)+'</span>'+(s.video?'<span class="play"><i>'+PLAY+'</i>Watch · '+s.len+'</span>':'')+'</div>'}
-function card(s){return '<a class="sc rv" href="#/story/'+s.id+'">'+cover(s)+'<div class="tx"><span class="cat">'+catName(s.cat)+'</span><h3>'+s.t+'</h3><p class="ds">'+s.d+'</p><div class="by"><span class="av">'+ini(s.who)+'</span><span><b>'+s.who+'</b>'+s.ds+', '+s.co+'</span></div></div></a>'}
-function byCat(k){return S.filter(function(s){return s.cat===k})}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BACK='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
+function cover(s,noPlay){return '<div class="cv">'+(s.img?'<img class="art" src="'+esc(s.img)+'" alt="">':art(hueOf(s))+'<span class="initials">'+esc(ini(s.co))+'</span>')+(hasVideo(s)&&!noPlay?'<span class="play"><i>'+PLAY+'</i>Watch'+(s.len?' · '+esc(s.len):'')+'</span>':'')+'</div>'}
+function card(s){return '<a class="sc rv" href="#/story/'+esc(s.id)+'">'+cover(s)+'<div class="tx"><span class="cat">'+esc(catName(s.cat))+'</span><h3>'+esc(s.t)+'</h3><p class="ds">'+esc(s.d)+'</p><div class="by"><span class="av">'+esc(ini(s.who))+'</span><span><b>'+esc(s.who)+'</b>'+esc([s.ds,s.co].filter(Boolean).join(', '))+'</span></div></div></a>'}
 
+/* ---------- public pages ---------- */
 function home(){
- var f=S.filter(function(s){return s.feat})[0];
- var success=byCat('success').concat(byCat('journey')).slice(0,3);
+ var P=pub(),f=P.filter(function(s){return s.feat})[0]||P[0];
+ var top3=P.slice(0,3),fail=byCat('failure').slice(0,3),vids=P.filter(hasVideo).slice(0,8),ins=byCat('insight').concat(byCat('industry')).slice(0,4);
+ var grid=byCat('success').concat(byCat('journey')).concat(byCat('industry')).filter(function(s){return s!==f}).slice(0,3);
+ var mem=byCat('member').slice(0,3);
  return '<section class="hero"><svg class="shards" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6C1FF" stop-opacity=".55"/><stop offset="1" stop-color="#2150BE" stop-opacity=".08"/></linearGradient></defs><path d="M120 80 L520 40 L470 300 Z" fill="url(#hs)"/><path d="M260 260 L560 220 L420 520 Z" fill="url(#hs)" opacity=".7"/><path d="M60 300 L300 240 L210 470 Z" fill="url(#hs)" opacity=".5"/></svg>'+
  '<div class="wrap"><div><span class="eyebrow rv">360 Mastermind</span><h1 class="rv">360 <span class="sh">Mastermind</span></h1><p class="tag rv">Real People. Real Stories. Real Experiences.</p><p class="lead rv">Business is a journey filled with opportunities, challenges, successes and failures. At 360 Mastermind, we bring those experiences together to inspire, educate and connect people.</p><div class="cta rv"><a class="btn" href="#/stories">Explore stories '+AR+'</a><a class="btn2" href="#/share">Share your story</a></div><div class="philo rv"><i></i><span><b>Every business has a story.</b> Every experience has a lesson.</span></div></div>'+
- '<div class="stage" aria-hidden="true">'+[S[0],S[2],S[5]].map(function(s,i){var pos=[['top:0','left:0'],['top:110px','right:0'],['bottom:0','left:12%']][i];return '<div class="card3" style="'+pos.join(';')+'">'+cover(s)+'<div class="tx"><div class="k">'+catName(s.cat)+'</div><div class="t">'+s.t+'</div></div></div>'}).join('')+'</div></div></section>'+
+ '<div class="stage" aria-hidden="true">'+top3.map(function(s,i){var pos=[['top:0','left:0'],['top:110px','right:0'],['bottom:0','left:12%']][i];return '<div class="card3" style="'+pos.join(';')+'">'+cover(s)+'<div class="tx"><div class="k">'+esc(catName(s.cat))+'</div><div class="t">'+esc(s.t)+'</div></div></div>'}).join('')+'</div></div></section>'+
  '<div class="sheet"><div class="wrap">'+
  '<section class="sec" id="about"><div class="duo"><div class="panel rv"><span class="eyebrow">About 360 Mastermind</span><h3>A place for the stories business books leave out</h3><p>360 Mastermind is where entrepreneurs, business owners, investors, professionals and industry experts share their real business journeys: what worked, what failed and what they learned.</p><p>It is run by 360 Business Solutions, which has helped businesses set up and grow in the UAE since 2021.</p></div>'+
  '<div class="panel dark rv"><span class="eyebrow">Our vision</span><h3>Every business has a story. Every experience has a lesson.</h3><p>We want every founder in the region to learn from people who have already walked the road, and to find the right people to walk it with.</p><div class="pillars"><div><b>Inspire</b>Honest journeys, not highlight reels</div><div><b>Educate</b>Lessons you can use on Monday</div><div><b>Connect</b>Online and face to face</div></div></div></div></section>'+
- '<section class="sec"><div class="sh2"><div><span class="eyebrow">Success stories</span><h2 class="rv">How they built it</h2></div><a class="more" href="#/stories?c=success">All success stories '+AR+'</a></div>'+
- '<a class="feat rv" href="#/story/'+f.id+'">'+cover(f)+'<div class="tx"><span class="cat">Featured · '+catName(f.cat)+'</span><h3>'+f.t+'</h3><p style="color:var(--muted)">'+f.d+'</p><p class="q">“'+f.q+'”</p><div class="by" style="border:0;padding-top:4px"><span class="av">'+ini(f.who)+'</span><span><b>'+f.who+'</b>'+f.ds+', '+f.co+'</span></div></div></a>'+
- '<div class="grid" style="margin-top:18px">'+byCat('journey').concat(byCat('industry')).slice(0,3).map(card).join('')+'</div></section>'+
- '<section class="sec"><div class="band rv"><span class="eyebrow">Failure stories & lessons</span><h2>The mistakes that taught the most</h2><p>The most useful stories are often the hardest to tell. Founders share what went wrong, so you don’t have to learn it the expensive way.</p><div class="lessons">'+byCat('failure').map(function(s,i){return '<a class="ls" href="#/story/'+s.id+'"><span class="n">Lesson 0'+(i+1)+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="lesson"><span>The lesson:</span> '+s.lesson+'</div></a>'}).join('')+'</div><div style="margin-top:22px"><a class="btn2" href="#/stories?c=failure">Read all lessons '+AR+'</a></div></div></section>'+
- '<section class="sec"><div class="sh2"><div><span class="eyebrow">Business conversations</span><h2 class="rv">Watch the conversations</h2><p>Long-form video talks with founders, experts and the 360 team.</p></div><a class="more" href="#/stories?c=conversation">All conversations '+AR+'</a></div><div class="rail">'+S.filter(function(s){return s.video}).map(card).join('')+'</div></section>'+
- '<section class="sec"><div class="sh2"><div><span class="eyebrow">Knowledge & insights</span><h2 class="rv">Expert views and industry experience</h2></div><a class="more" href="#/stories?c=insight">All insights '+AR+'</a></div><div class="ins">'+byCat('insight').concat(byCat('industry')).map(function(s){return '<a class="ix rv" href="#/story/'+s.id+'">'+cover(s).replace('<span class="play">','<span class="play" style="display:none">')+'<div><span class="cat">'+catName(s.cat)+'</span><h3>'+s.t+'</h3><div class="m">'+s.who+' · '+(s.video?s.len+' video':s.len)+'</div></div></a>'}).join('')+'</div></section>'+
- '<section class="sec"><div class="sh2"><div><span class="eyebrow">Member stories</span><h2 class="rv">From our community</h2><p>Stories written by members of 360 Mastermind.</p></div><a class="more" href="#/stories?c=member">All member stories '+AR+'</a></div><div class="grid">'+byCat('member').slice(0,3).map(card).join('')+'</div></section>'+
+ (f?'<section class="sec"><div class="sh2"><div><span class="eyebrow">Success stories</span><h2 class="rv">How they built it</h2></div><a class="more" href="#/stories?c=success">All success stories '+AR+'</a></div>'+
+ '<a class="feat rv" href="#/story/'+esc(f.id)+'">'+cover(f)+'<div class="tx"><span class="cat">Featured · '+esc(catName(f.cat))+'</span><h3>'+esc(f.t)+'</h3><p style="color:var(--muted)">'+esc(f.d)+'</p>'+(f.q?'<p class="q">“'+esc(f.q)+'”</p>':'')+'<div class="by" style="border:0;padding-top:4px"><span class="av">'+esc(ini(f.who))+'</span><span><b>'+esc(f.who)+'</b>'+esc([f.ds,f.co].filter(Boolean).join(', '))+'</span></div></div></a>'+
+ (grid.length?'<div class="grid" style="margin-top:18px">'+grid.map(card).join('')+'</div>':'')+'</section>':'')+
+ (fail.length?'<section class="sec"><div class="band rv"><span class="eyebrow">Failure stories & lessons</span><h2>The mistakes that taught the most</h2><p>The most useful stories are often the hardest to tell. Founders share what went wrong, so you don’t have to learn it the expensive way.</p><div class="lessons">'+fail.map(function(s,i){return '<a class="ls" href="#/story/'+esc(s.id)+'"><span class="n">Lesson 0'+(i+1)+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+(s.lesson?'<div class="lesson"><span>The lesson:</span> '+esc(s.lesson)+'</div>':'')+'</a>'}).join('')+'</div><div style="margin-top:22px"><a class="btn2" href="#/stories?c=failure">Read all lessons '+AR+'</a></div></div></section>':'')+
+ (vids.length?'<section class="sec"><div class="sh2"><div><span class="eyebrow">Business conversations</span><h2 class="rv">Watch the conversations</h2><p>Long-form video talks with founders, experts and the 360 team.</p></div><a class="more" href="#/stories?v=1">All videos '+AR+'</a></div><div class="rail">'+vids.map(card).join('')+'</div></section>':'')+
+ (ins.length?'<section class="sec"><div class="sh2"><div><span class="eyebrow">Knowledge & insights</span><h2 class="rv">Expert views and industry experience</h2></div><a class="more" href="#/stories?c=insight">All insights '+AR+'</a></div><div class="ins">'+ins.map(function(s){return '<a class="ix rv" href="#/story/'+esc(s.id)+'">'+cover(s,1)+'<div><span class="cat">'+esc(catName(s.cat))+'</span><h3>'+esc(s.t)+'</h3><div class="m">'+esc(s.who)+' · '+esc(readLen(s))+'</div></div></a>'}).join('')+'</div></section>':'')+
+ (mem.length?'<section class="sec"><div class="sh2"><div><span class="eyebrow">Member stories</span><h2 class="rv">From our community</h2><p>Stories written by members of 360 Mastermind.</p></div><a class="more" href="#/stories?c=member">All member stories '+AR+'</a></div><div class="grid">'+mem.map(card).join('')+'</div></section>':'')+
  '<section class="sec"><div class="cta2"><div class="panel rv"><span class="eyebrow">Join our community</span><h3>Meet people who have been where you are</h3><p>Apply for a free membership to see the member directory, connect with founders and professionals, and hear about meetups first.</p><div class="chips"><span class="chip">Founders</span><span class="chip">Business owners</span><span class="chip">Investors</span><span class="chip">Professionals</span><span class="chip">Industry experts</span></div><a class="btn" href="#/join">Apply to join '+AR+'</a></div>'+
  '<div class="panel dark rv"><span class="eyebrow">Share your story</span><h3>Your experience could save someone a year</h3><p>Tell us about a win, a mistake or a turning point. Our editors review every story and work with you before anything is published.</p><a class="btn2" href="#/share">Share your story '+AR+'</a></div></div></section>'+
  '</div></div>'}
@@ -404,47 +530,89 @@ function stories(q){
  '<div class="wrap"><section class="sec" style="padding-top:28px;padding-bottom:80px"><p id="count" style="color:var(--soft);font-size:13px;margin-bottom:14px"></p><div class="grid" id="list"></div><div class="empty" id="empty" style="display:none">No stories match yet. Try another word or category, or <a href="#/share" style="color:var(--blue);font-weight:600">share your own story</a>.</div></section></div>'}
 function filterList(){
  var q=(document.getElementById('q').value||'').toLowerCase().trim(),c=(document.querySelector('.fc.on')||{}).dataset.c||'all',v=document.getElementById('vid').checked;
- var r=S.filter(function(s){return (c==='all'||s.cat===c)&&(!v||s.video)&&(!q||(s.t+' '+s.d+' '+s.who+' '+s.co+' '+s.ind+' '+catName(s.cat)).toLowerCase().indexOf(q)>=0)});
+ var r=pub().filter(function(s){return (c==='all'||s.cat===c)&&(!v||hasVideo(s))&&(!q||(s.t+' '+s.d+' '+s.who+' '+s.co+' '+s.ind+' '+catName(s.cat)+' '+(s.body||'')).toLowerCase().indexOf(q)>=0)});
  document.getElementById('list').innerHTML=r.map(card).join('');
  document.getElementById('empty').style.display=r.length?'none':'block';
  document.getElementById('count').textContent=r.length+(r.length===1?' story':' stories');
  reveal();
 }
-
-function story(id){
- var s=S.filter(function(x){return x.id===id})[0];if(!s)return '<div class="wrap"><div class="empty">Story not found. <a href="#/stories" style="color:var(--blue)">Back to stories</a></div></div>';
+function renderBody(t){
+ return String(t).replace(/\r/g,'').split(/\n\s*\n/).map(function(b){b=b.trim();if(!b)return '';
+  if(/^## /.test(b))return '<h2>'+esc(b.slice(3))+'</h2>';
+  if(/^> /.test(b))return '<blockquote>'+esc(b.replace(/^> ?/gm,''))+'</blockquote>';
+  if(/^Q: /.test(b)){var parts=b.split('\n');return '<div class="qa"><b>'+esc(parts[0].slice(3))+'</b>'+esc(parts.slice(1).join(' ').replace(/^A: /,''))+'</div>'}
+  if(/^- /.test(b))return '<ul>'+b.split('\n').map(function(l){return '<li>'+esc(l.replace(/^- /,''))+'</li>'}).join('')+'</ul>';
+  return '<p>'+esc(b).replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p>'}).join('')}
+function sampleBody(s){
+ if(hasVideo(s))return '<p>'+esc(s.d)+' In this conversation, '+esc(s.who.toLowerCase())+' talks through the journey in their own words.</p>'+QUESTIONS.slice(0,5).map(function(q){return '<div class="qa"><b>'+q+'</b>Sample answer. The interviewee’s real answer appears here, edited for length and clarity with their approval before publishing.</div>'}).join('')+(s.q?'<blockquote>“'+esc(s.q)+'”</blockquote>':'')+'<p>Sample closing paragraph. Real interviews end with the advice the guest would give someone starting out today.</p>';
+ return '<p>'+esc(s.d)+'</p><h2>How it started</h2><p>Sample paragraph. Each article tells the story in order: where the business was, what happened, and the decision that changed things. Real stories replace this text before launch.</p>'+(s.lesson?'<blockquote>“'+esc(s.lesson)+'”</blockquote>':'')+'<h2>What happened next</h2><p>Sample paragraph. The middle of the story covers the hard part: the numbers, the people and the options on the table.</p><h2>What I would do differently</h2><p>Sample paragraph. Every Mastermind story ends with something the reader can use: a lesson, a checklist or a question to ask.</p>'}
+function story(id,q){
+ var s=byId(DB.stories,id),live=s&&pub().indexOf(s)>=0;
+ if(!s||(!live&&!(q.preview&&DB.editor)))return '<div class="wrap"><div class="empty" style="padding:120px 20px">This story is not available. <a href="#/stories" style="color:var(--blue);font-weight:600">Back to stories</a></div></div>';
  var url=location.href.split('#')[0]+'#/story/'+s.id,enc=encodeURIComponent(url),et=encodeURIComponent(s.t+' | 360 Mastermind');
- var rel=S.filter(function(x){return x.cat===s.cat&&x.id!==s.id}).concat(S.filter(function(x){return x.cat!==s.cat})).slice(0,3);
- var interview=s.video;
- var bodyHtml=interview?
-  ('<p>'+s.d+' In this conversation, '+s.who.toLowerCase()+' talks through the journey in their own words.</p>'+QUESTIONS.slice(0,5).map(function(q,i){return '<div class="qa"><b>'+q+'</b>Sample answer. The interviewee’s real answer appears here, edited for length and clarity with their approval before publishing.</div>'}).join('')+(s.q?'<blockquote>“'+s.q+'”</blockquote>':'')+'<p>Sample closing paragraph. Real interviews end with the advice the guest would give someone starting out today.</p>')
-  :('<p>'+s.d+'</p><h2>How it started</h2><p>Sample paragraph. Each article tells the story in order: where the business was, what happened, and the decision that changed things. Real stories replace this text before launch.</p>'+(s.lesson?'<blockquote>“'+s.lesson+'”</blockquote>':'')+'<h2>What happened next</h2><p>Sample paragraph. The middle of the story covers the hard part: the numbers, the people and the options on the table.</p><h2>What I would do differently</h2><p>Sample paragraph. Every Mastermind story ends with something the reader can use: a lesson, a checklist or a question to ask.</p>');
- return '<div class="wrap"><section class="art-h"><span class="crumb"><a href="#/stories"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>All stories</a> / '+catName(s.cat)+'</span><h1 class="rv">'+s.t+'</h1><p class="ds rv">'+s.d+'</p><div class="meta rv"><span class="cat">'+catName(s.cat)+'</span><span>'+fmt(s.date)+'</span><span>'+(s.video?s.len+' video':s.len)+'</span><span>'+s.ind+'</span></div>'+
- (s.video?'<div class="player rv" id="player">'+cover(s).replace('<span class="play">','<span class="play" style="display:none">')+'<button class="big" id="playbtn" aria-label="Play video"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0C2C78"><path d="M7 4l13 8-13 8z"/></svg></button><div class="note">The YouTube or Vimeo video plays here. Videos stay on the owner’s channel and are embedded on this page.</div></div>':'<div class="player rv" style="aspect-ratio:21/8">'+cover(s)+'</div>')+
- '</section><div class="body"><article class="prose rv">'+bodyHtml+'</article><aside class="side"><div class="pcard rv"><div class="who"><span class="av">'+ini(s.who)+'</span><div><b style="font-family:Outfit,sans-serif;font-size:17px">'+s.who+'</b><div style="font-size:13px;color:var(--muted)">'+s.ds+'</div></div></div><dl><dt>Company</dt><dd>'+s.co+'</dd><dt>Industry</dt><dd>'+s.ind+'</dd><dt>Published</dt><dd>'+fmt(s.date)+'</dd></dl></div>'+
+ var P=pub().filter(function(x){return x.id!==s.id}),rel=P.filter(function(x){return x.cat===s.cat}).concat(P.filter(function(x){return x.cat!==s.cat})).slice(0,3);
+ var ev=embedUrl(s.vurl);
+ return (live?'':'<div class="pvbar">Preview of a '+esc(s.status.toLowerCase())+' story. Visitors cannot see it yet. <a href="#/admin/story/'+esc(s.id)+'">Back to the editor</a></div>')+
+ '<div class="wrap"><section class="art-h"><span class="crumb"><a href="#/stories">'+BACK+'All stories</a> / '+esc(catName(s.cat))+'</span><h1 class="rv">'+esc(s.t)+'</h1><p class="ds rv">'+esc(s.d)+'</p><div class="meta rv"><span class="cat">'+esc(catName(s.cat))+'</span><span>'+fmt(s.date)+'</span><span>'+esc(readLen(s))+'</span>'+(s.ind?'<span>'+esc(s.ind)+'</span>':'')+'</div>'+
+ (hasVideo(s)?'<div class="player rv" id="player" data-embed="'+esc(ev)+'">'+cover(s,1)+'<button class="big" id="playbtn" aria-label="Play video"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0C2C78"><path d="M7 4l13 8-13 8z"/></svg></button><div class="note">The YouTube or Vimeo video plays here. Videos stay on the owner’s channel and are embedded on this page.</div></div>':'<div class="player rv" style="aspect-ratio:21/8">'+cover(s)+'</div>')+
+ '</section><div class="body"><article class="prose rv">'+(s.body?renderBody(s.body):sampleBody(s))+'</article><aside class="side"><div class="pcard rv"><div class="who"><span class="av">'+esc(ini(s.who))+'</span><div><b style="font-family:Outfit,sans-serif;font-size:17px">'+esc(s.who)+'</b><div style="font-size:13px;color:var(--muted)">'+esc(s.ds)+'</div></div></div><dl>'+(s.co?'<dt>Company</dt><dd>'+esc(s.co)+'</dd>':'')+(s.ind?'<dt>Industry</dt><dd>'+esc(s.ind)+'</dd>':'')+'<dt>Published</dt><dd>'+fmt(s.date)+'</dd></dl></div>'+
  '<div class="pcard rv"><b style="font-size:13px;color:var(--ink2)">Share this story</b><div class="share"><a href="https://wa.me/?text='+et+'%20'+enc+'" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/></svg></a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'" target="_blank" rel="noopener" aria-label="Share on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a href="https://www.facebook.com/sharer/sharer.php?u='+enc+'" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.9.6-1 1-1h2V3h-3c-3 0-4 2-4 4v2H8v3h2v9h4v-9h2.6l.4-3z"/></svg></a><button type="button" id="copy" aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></button></div></div>'+
  '<div class="pcard rv" style="background:linear-gradient(150deg,#0C2C78,#081C52);color:#fff;border:0"><b style="font-family:Outfit,sans-serif;font-size:18px">Have a story like this?</b><p style="color:#C9D6F5;font-size:13.5px;margin-top:6px">Share your experience. Our editors will help you tell it.</p><a class="btn2 sm" href="#/share" style="margin-top:14px">Share your story</a></div></aside></div>'+
- '<section class="sec" style="padding-bottom:80px"><div class="sh2"><div><span class="eyebrow">Keep reading</span><h2>Related stories</h2></div></div><div class="grid">'+rel.map(card).join('')+'</div></section></div>'}
+ (rel.length?'<section class="sec" style="padding-bottom:80px"><div class="sh2"><div><span class="eyebrow">Keep reading</span><h2>Related stories</h2></div></div><div class="grid">'+rel.map(card).join('')+'</div></section>':'<div style="height:80px"></div>')+'</div>'}
 
 function interviews(){
- var iv=S.filter(function(s){return s.video});
+ var iv=pub().filter(function(s){return s.fi||hasVideo(s)});
  return '<section class="ph"><div class="wrap"><span class="eyebrow">Featured interviews</span><h1>Honest conversations with people who built something</h1><p>Every interview follows the same seven questions, so the answers are about real decisions, not polished success.</p><div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/share?f=1">Get featured '+AR+'</a><a class="btn2" href="#/stories?v=1">Watch all videos</a></div></div></section>'+
  '<div class="wrap"><section class="sec" style="padding-top:20px"><div class="sh2"><div><span class="eyebrow">The seven questions</span><h2 class="rv">What we ask every guest</h2></div></div><div class="qs">'+QUESTIONS.map(function(q,i){return '<div class="rv"><span>Question '+(i+1)+'</span>'+q+'</div>'}).join('')+'<div class="rv" style="background:linear-gradient(150deg,#0C2C78,#081C52);color:#fff;border:0"><span style="color:#A6C1FF">Your turn</span>Have an answer worth sharing? <a href="#/share?f=1" style="display:block;margin-top:12px;font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;color:#fff">Get featured →</a></div></div></section>'+
  '<section class="sec" style="padding-bottom:80px"><div class="sh2"><div><span class="eyebrow">Latest interviews</span><h2 class="rv">Watch and read</h2></div></div><div class="grid">'+iv.map(card).join('')+'</div></section></div>'}
 
+/* ---------- community ---------- */
+function me(){return DB.me?byId(DB.members,DB.me):null}
+function conn(a,b){for(var i=0;i<DB.conns.length;i++){var c=DB.conns[i];if((c.a===a&&c.b===b)||(c.a===b&&c.b===a))return c}return null}
+function relState(other){var m=me();if(!m)return 'none';var c=conn(m.id,other);if(!c)return 'none';if(c.st==='Connected')return 'connected';return c.a===m.id?'sent':'incoming'}
+function mcard(m){return '<a class="mcard rv" href="#/member/'+esc(m.id)+'"><span class="av">'+esc(ini(m.n))+'</span><div><b>'+esc(m.n)+'</b><span>'+esc(m.ds)+', '+esc(m.co)+'</span><em>'+esc(m.ind)+' · '+esc(m.cy)+'</em></div>'+connPill(m.id)+'</a>'}
+function connPill(id){var r=relState(id);return r==='connected'?'<span class="pill pub">Connected</span>':r==='sent'?'<span class="pill pe">Request sent</span>':r==='incoming'?'<span class="pill pe">Wants to connect</span>':''}
 function community(){
- return '<section class="ph"><div class="wrap"><span class="eyebrow">Online community</span><h1>A directory of people worth knowing</h1><p>Approved members can find each other by name, company or industry, see professional details and send connection requests.</p><div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/join">Apply to join '+AR+'</a><button class="btn2" data-signin>Member sign in</button></div></div></section>'+
- '<div class="wrap"><section class="sec" style="padding-top:20px"><div class="steps">'+[['Apply','Tell us about you and your business. It takes about three minutes.'],['Review','A 360 editor reviews every application, usually within two working days.'],['Profile','Once approved, complete your profile with your company, role and interests.'],['Connect','Search the directory and send connection requests to other members.']].map(function(x,i){return '<div class="rv"><span class="n">'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></section>'+
- '<section class="sec" style="padding-bottom:80px"><div class="sh2"><div><span class="eyebrow">Member directory</span><h2 class="rv">Members only</h2><p>Contact details are shared only after both members accept a connection.</p></div></div><div class="dir rv"><div class="rows">'+Array.apply(null,Array(9)).map(function(_,i){return '<div class="mc"><span class="av">'+'ABCDEFGHI'[i]+'</span><div><div class="l1"></div><div class="l2"></div></div></div>'}).join('')+'</div><div class="lock"><div class="box"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Sign in to see the directory</h3><p>The member directory is visible to approved members only.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/join">Apply to join</a><button class="btn2" data-signin>Member sign in</button></div></div></div></div></section></div>'}
+ var m=me();
+ var head='<section class="ph"><div class="wrap"><span class="eyebrow">Online community</span><h1>'+(m?'Member directory':'A directory of people worth knowing')+'</h1><p>'+(m?'Find members by name, company or industry. Contact details are shared only after both members accept a connection.':'Approved members can find each other by name, company or industry, see professional details and send connection requests.')+'</p>'+(m?'':'<div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/join">Apply to join '+AR+'</a><a class="btn2" href="#/signin">Member sign in</a></div>')+'</div></section>';
+ if(!m)return head+'<div class="wrap"><section class="sec" style="padding-top:20px"><div class="steps">'+[['Apply','Tell us about you and your business. It takes about three minutes.'],['Review','A 360 editor reviews every application, usually within two working days.'],['Profile','Once approved, complete your profile with your company, role and interests.'],['Connect','Search the directory and send connection requests to other members.']].map(function(x,i){return '<div class="rv"><span class="n">'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div></section>'+
+ '<section class="sec" style="padding-bottom:80px"><div class="sh2"><div><span class="eyebrow">Member directory</span><h2 class="rv">Members only</h2><p>Contact details are shared only after both members accept a connection.</p></div></div><div class="dir rv"><div class="rows">'+Array.apply(null,Array(9)).map(function(_,i){return '<div class="mc"><span class="av">'+'ABCDEFGHI'[i]+'</span><div><div class="l1"></div><div class="l2"></div></div></div>'}).join('')+'</div><div class="lock"><div class="box"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Sign in to see the directory</h3><p>The member directory is visible to approved members only.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/join">Apply to join</a><a class="btn2" href="#/signin">Member sign in</a></div></div></div></div></section></div>';
+ var inc=DB.conns.filter(function(c){return c.b===m.id&&c.st==='Pending'});
+ return head+'<div class="tools"><div class="wrap"><label class="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#838CA0" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Search name, company or industry" aria-label="Search members"></label><select id="mind" class="sel" aria-label="Industry"><option value="">All industries</option>'+INDS.map(function(i){return '<option>'+i+'</option>'}).join('')+'</select><label class="tog"><input type="checkbox" id="mcon"><span class="sw"></span>My connections</label></div></div>'+
+ '<div class="wrap"><section class="sec" style="padding-top:24px;padding-bottom:80px">'+
+ (inc.length?'<div class="reqs rv"><b>Connection requests</b>'+inc.map(function(c){var o=byId(DB.members,c.a);return o?'<div class="req"><a href="#/member/'+esc(o.id)+'" class="who2"><span class="av">'+esc(ini(o.n))+'</span><span><b>'+esc(o.n)+'</b>'+esc(o.ds)+', '+esc(o.co)+'</span></a><div class="acts"><button class="p" data-acc="'+esc(o.id)+'">Accept</button><button data-dec="'+esc(o.id)+'">Decline</button></div></div>':''}).join('')+'</div>':'')+
+ '<p id="mcount" style="color:var(--soft);font-size:13px;margin-bottom:14px"></p><div class="mgrid" id="mlist"></div><div class="empty" id="mempty" style="display:none">No members match this search.</div></section></div>'}
+function filterMembers(){
+ var m=me(),q=(document.getElementById('mq').value||'').toLowerCase().trim(),ind=document.getElementById('mind').value,onlyC=document.getElementById('mcon').checked;
+ var r=DB.members.filter(function(x){return x.st==='Approved'&&x.id!==m.id&&(!ind||x.ind===ind)&&(!onlyC||relState(x.id)==='connected')&&(!q||(x.n+' '+x.co+' '+x.ind+' '+x.ds+' '+x.cy).toLowerCase().indexOf(q)>=0)});
+ document.getElementById('mlist').innerHTML=r.map(mcard).join('');
+ document.getElementById('mempty').style.display=r.length?'none':'block';
+ document.getElementById('mcount').textContent=r.length+(r.length===1?' member':' members');reveal()}
+function member(id){
+ var m=me();if(!m)return '<div class="wrap"><div class="empty" style="padding:120px 20px">Member profiles are visible to approved members only. <a href="#/signin" style="color:var(--blue);font-weight:600">Sign in</a> or <a href="#/join" style="color:var(--blue);font-weight:600">apply to join</a>.</div></div>';
+ var o=byId(DB.members,id);if(!o||o.st!=='Approved')return '<div class="wrap"><div class="empty" style="padding:120px 20px">This profile is not available. <a href="#/community" style="color:var(--blue);font-weight:600">Back to the directory</a></div></div>';
+ if(o.id===m.id){location.replace('#/me');return ''}
+ var r=relState(o.id),btn=r==='connected'?'<span class="pill pub" style="padding:8px 14px">Connected</span>':r==='sent'?'<button class="btn2" data-cancel="'+esc(o.id)+'">Request sent · Cancel</button>':r==='incoming'?'<button class="btn" data-acc="'+esc(o.id)+'">Accept request</button> <button class="btn2" data-dec="'+esc(o.id)+'">Decline</button>':'<button class="btn" data-connect="'+esc(o.id)+'">Connect '+AR+'</button>';
+ return '<div class="wrap" style="padding-top:28px;padding-bottom:80px"><span class="crumb"><a href="#/community">'+BACK+'Directory</a></span><div class="prof rv"><div class="prof-h"><span class="av xl">'+esc(ini(o.n))+'</span><div><h1>'+esc(o.n)+'</h1><p>'+esc(o.ds)+', '+esc(o.co)+'</p><div class="meta" style="margin-top:10px"><span>'+esc(o.ind)+'</span><span>'+esc(o.cy)+'</span><span>Member since '+fmt(o.d)+'</span></div></div><div class="prof-a">'+btn+'</div></div>'+
+ '<div class="prof-b"><div><h3>About</h3><p>'+esc(o.bio)+'</p></div><div class="pcard"><h3 style="font-size:17px">Contact</h3>'+(r==='connected'?'<dl><dt>Email</dt><dd><a href="mailto:'+esc(o.em)+'">'+esc(o.em)+'</a></dd><dt>Mobile</dt><dd>'+esc(o.mb)+'</dd>'+(o.ln?'<dt>LinkedIn</dt><dd><a href="'+esc(o.ln)+'" target="_blank" rel="noopener">Profile</a></dd>':'')+'</dl>':'<p style="color:var(--muted);font-size:13.5px;margin-top:8px">Contact details appear once you are connected.</p>')+'</div></div></div></div>'}
+function myProfile(){
+ var m=me();if(!m){location.replace('#/signin');return ''}
+ var cnt=DB.conns.filter(function(c){return c.st==='Connected'&&(c.a===m.id||c.b===m.id)}).length;
+ return '<section class="ph"><div class="wrap"><span class="eyebrow">My profile</span><h1>'+esc(m.n)+'</h1><p>'+cnt+' connection'+(cnt===1?'':'s')+'. This is how other members see you in the directory.</p></div></section><div class="wrap"><section class="sec" style="padding-top:20px;padding-bottom:80px"><div class="two"><form class="form rv" id="meForm" novalidate>'+
+ '<div class="frow">'+fld('dg','Designation','text',0,1,'',' value="'+esc(m.ds)+'"')+fld('co','Company','text',0,1,'',' value="'+esc(m.co)+'"')+'</div><div class="frow">'+fld('in','Industry','select',INDS,1)+fld('cy','City','text',0,1,'',' value="'+esc(m.cy)+'"')+'</div>'+fld('ln','LinkedIn profile','url',0,0,'https://linkedin.com/in/…',' value="'+esc(m.ln)+'"')+fld('bio','Short bio','textarea',0,1,'',' maxlength="400" data-count')+
+ '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Save profile</button><button class="btn2" type="button" data-signout>Sign out</button></div></form><div class="tips"><div class="pcard rv"><h3>Your account</h3><ul><li>'+esc(m.em)+'</li><li>Member since '+fmt(m.d)+'</li></ul></div><div class="pcard rv"><h3>Privacy</h3><ul><li>Your email and mobile are shown only to members you have connected with</li></ul></div></div></div></section></div>'}
+function signin(){
+ if(me()){location.replace('#/community');return ''}
+ return '<section class="ph"><div class="wrap"><span class="eyebrow">Member sign in</span><h1>Welcome back</h1><p>Sign in to see the member directory and your connections.</p></div></section><div class="wrap"><section class="sec" style="padding-top:20px;padding-bottom:80px"><div class="two"><form class="form rv" id="siForm" novalidate>'+fld('em','Email','email',0,1,'name@company.com')+fld('pw','Password','password',0,1,'Your password')+'<p class="err" id="sierr" style="margin:-4px 0 12px"></p><button class="btn" type="submit" style="width:100%">Sign in</button><div class="or"><span>or</span></div><button class="btn2" type="button" id="demoMember" style="width:100%">Try it as a sample member</button><p class="demo">Preview only: any password works for an approved member’s email. Real sign-in arrives with the web app.</p></form>'+
+ '<div class="tips"><div class="pcard rv"><h3>Not a member yet?</h3><ul><li>Membership is free and reviewed by our team</li></ul><a class="btn sm" href="#/join" style="margin-top:12px">Apply to join</a></div></div></div></section></div>'}
 
+/* ---------- forms ---------- */
 function fld(id,label,type,opts,req,ph,extra){
  var r=req?'':' <small>(optional)</small>',inp;
- if(type==='select')inp='<select id="'+id+'"'+(req?' required':'')+'><option value="">Choose…</option>'+opts.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>';
- else if(type==='textarea')inp='<textarea id="'+id+'"'+(req?' required':'')+' placeholder="'+(ph||'')+'"'+(extra||'')+'></textarea>';
- else inp='<input id="'+id+'" type="'+type+'"'+(req?' required':'')+' placeholder="'+(ph||'')+'"'+(extra||'')+'>';
+ if(type==='select')inp='<select id="'+id+'"'+(req?' required':'')+'><option value="">Choose…</option>'+opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>';
+ else if(type==='textarea')inp='<textarea id="'+id+'"'+(req?' required':'')+' placeholder="'+esc(ph||'')+'"'+(extra||'')+'></textarea>';
+ else inp='<input id="'+id+'" type="'+type+'"'+(req?' required':'')+' placeholder="'+esc(ph||'')+'"'+(extra||'')+'>';
  return '<div class="fld"><label for="'+id+'">'+label+r+'</label>'+inp+'<span class="err">Please fill this in.</span></div>'}
-var INDS=['Banking & Finance','Construction','Consulting','Education','Food & Beverage','Healthcare','Logistics','Manufacturing','Real Estate','Retail','Technology','Trading','Tourism & Hospitality','Other'];
-
 function share(q){
  return '<section class="ph"><div class="wrap"><span class="eyebrow">'+(q.f?'Get featured':'Share your story')+'</span><h1>'+(q.f?'Be a guest on a Mastermind interview':'Every business has a story. Tell us yours.')+'</h1><p>Our editors read every submission and contact you before anything is published. Nothing goes live without your approval.</p></div></section>'+
  '<div class="wrap"><section class="sec" style="padding-top:20px;padding-bottom:80px"><div class="two"><form class="form rv" id="shareForm" novalidate><div id="fwrap">'+
@@ -456,10 +624,9 @@ function share(q){
  fld('st','Detailed story or experience','textarea',0,1,'What happened, what you decided, and what you learned',' style="min-height:200px"')+
  '<div class="frow">'+fld('vu','Video URL','url',0,0,'YouTube or Vimeo link')+fld('ln','LinkedIn or website','url',0,0,'https://')+'</div>'+
  '<label class="consent"><input type="checkbox" id="cs"><span>I agree that 360 Business Solutions may review, edit and publish my story on 360 Mastermind and share it on its channels. I confirm the story is my own and I have the right to share it. <span class="err" id="cserr">Please agree to continue.</span></span></label>'+
- '<button class="btn" type="submit" style="width:100%">Submit for review '+AR+'</button><p class="demo">Preview only: this form does not send anything yet.</p></div>'+
+ '<button class="btn" type="submit" style="width:100%">Submit for review '+AR+'</button><p class="demo">Preview only: your submission is kept in this browser and appears in the Admin preview.</p></div>'+
  '<div class="done" id="done"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h3>Thank you. Your story is with our editors.</h3><p>We review every submission and will contact you before anything is published.</p><div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn2" href="#/stories">Read stories</a><a class="btn" href="#/">Mastermind home</a></div></div></form>'+
  '<div class="tips"><div class="pcard rv"><h3>What makes a good story</h3><ul><li>One clear moment: a decision, a mistake or a turning point</li><li>Real numbers where you are comfortable sharing them</li><li>What you would tell someone facing the same situation</li></ul></div><div class="pcard rv"><h3>What happens next</h3><ul><li>An editor reads your submission</li><li>We may call you for a short interview</li><li>You approve the final version before it goes live</li></ul></div></div></div></section></div>'}
-
 function join(){
  return '<section class="ph"><div class="wrap"><span class="eyebrow">Apply to join</span><h1>Join the 360 Mastermind community</h1><p>Membership is free. Every application is reviewed by our team before it is activated.</p></div></section>'+
  '<div class="wrap"><section class="sec" style="padding-top:20px;padding-bottom:80px"><div class="two"><form class="form rv" id="joinForm" novalidate><div id="fwrap">'+
@@ -469,84 +636,187 @@ function join(){
  '<div class="frow">'+fld('cy','City','text',0,1,'Dubai, Sharjah…')+fld('ln','LinkedIn profile','url',0,0,'https://linkedin.com/in/…')+'</div>'+
  fld('bio','Short bio','textarea',0,1,'Who you are and what you are working on',' maxlength="400" data-count')+
  '<label class="consent"><input type="checkbox" id="cs"><span>I agree to the community guidelines and to my profile being visible to approved members. <span class="err" id="cserr">Please agree to continue.</span></span></label>'+
- '<button class="btn" type="submit" style="width:100%">Send application '+AR+'</button><p class="demo">Preview only: this form does not send anything yet.</p></div>'+
+ '<button class="btn" type="submit" style="width:100%">Send application '+AR+'</button><p class="demo">Preview only: your application is kept in this browser and appears in the Admin preview for approval.</p></div>'+
  '<div class="done" id="done"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h3>Application received</h3><p>Our team reviews every application, usually within two working days. We will email you once your membership is active.</p><div style="margin-top:20px"><a class="btn" href="#/">Mastermind home</a></div></div></form>'+
  '<div class="tips"><div class="pcard rv"><h3>Who can join</h3><ul><li>Founders and business owners</li><li>Investors</li><li>Professionals and industry experts</li></ul></div><div class="pcard rv"><h3>What members get</h3><ul><li>The member directory and search</li><li>Connection requests with other members</li><li>First access to meetups and mastermind sessions</li></ul></div></div></div></section></div>'}
-
 function offline(){
  return '<div class="wrap" style="padding-top:28px"><div class="hero2 rv"><div class="cv">'+art(3)+'</div><div class="in2"><span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Offline community</span><h2 style="margin-top:12px">The best connections still happen face to face</h2><p>We believe meaningful relationships are also built across a table, not only on a screen. 360 Mastermind will bring members together in person.</p></div></div>'+
  '<section class="sec"><div class="sh2"><div><span class="eyebrow">Coming up</span><h2 class="rv">What we are planning</h2></div></div><div class="tiles">'+[['Business meetups','Relaxed evenings to meet founders, owners and professionals from across the UAE.','M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],['Mastermind conversations','Small round-table sessions where a few members work through one real business problem together.','M8 10h8M8 14h5M21 12a9 9 0 01-13.3 7.9L3 21l1.1-4.7A9 9 0 1121 12z'],['Networking gatherings','Larger events with guest speakers from the stories on this site.','M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z']].map(function(x){return '<div class="tile rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+x[2]+'"/></svg></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span class="soon">Coming soon</span></div>'}).join('')+'</div></section>'+
  '<section class="sec" style="padding-bottom:80px"><div class="panel rv"><span class="eyebrow">Keep me informed</span><h3>Be the first to hear about in-person events</h3><p>Leave your email and we will let you know when the first meetup is announced.</p><form class="notify" id="notify"><input type="email" required placeholder="name@company.com" aria-label="Email"><button class="btn" type="submit">Notify me</button></form></div></section></div>'}
 
-var ADM={tab:'stories',stories:S.slice(0,6).map(function(s,i){return {t:s.t,c:catName(s.cat),st:i===4?'Draft':'Published',d:fmt(s.date)}}),
- subs:[{n:'Sample submitter A',t:'Opening our second branch in Sharjah',c:'Success Stories',d:'16 Dec 2026',st:'Pending'},{n:'Sample submitter B',t:'The supplier contract I should not have signed',c:'Failure Stories & Lessons',d:'15 Dec 2026',st:'Pending'},{n:'Sample submitter C',t:'From freelancer to agency owner',c:'Entrepreneur Journeys',d:'12 Dec 2026',st:'Pending'}],
- mem:[{n:'Sample applicant A',co:'Trading company',ind:'Trading',d:'16 Dec 2026',st:'Pending'},{n:'Sample applicant B',co:'Clinic group',ind:'Healthcare',d:'14 Dec 2026',st:'Pending'},{n:'Sample applicant C',co:'Software studio',ind:'Technology',d:'11 Dec 2026',st:'Pending'}]};
-function pill(st){var m={Published:'pub',Draft:'dr',Pending:'pe',Approved:'pub',Rejected:'rj'};return '<span class="pill '+m[st]+'">'+st+'</span>'}
-function admin(){
+/* ---------- admin ---------- */
+var ATAB='stories',AFILT='all';
+function pill(st){var m={Published:'pub',Draft:'dr',Scheduled:'pe',Pending:'pe',Approved:'pub',Rejected:'rj',Suspended:'rj'};return '<span class="pill '+(m[st]||'dr')+'">'+st+'</span>'}
+function stStatus(s){return s.status==='Published'&&s.date>today()?'Scheduled':s.status}
+function admin(sub){
+ if(!DB.editor)return '<section class="ph"><div class="wrap"><span class="eyebrow">Admin</span><h1>Editor sign in</h1><p>Only named 360 editors can sign in here.</p></div></section><div class="wrap"><section class="sec" style="padding-top:20px;padding-bottom:80px"><div class="two"><form class="form rv" id="edForm" novalidate>'+fld('em','Work email','email',0,1,'name@360bsn.com')+fld('pw','Password','password',0,1,'')+'<button class="btn" type="submit" style="width:100%">Sign in</button><div class="or"><span>or</span></div><button class="btn2" type="button" id="demoEditor" style="width:100%">Continue as editor (preview)</button><p class="demo">Preview only: any email and password open the admin here. Real editor accounts arrive with the web app.</p></form></div></section></div>';
  var pend=function(a){return a.filter(function(x){return x.st==='Pending'}).length};
- return '<div class="wrap" style="padding-top:28px;padding-bottom:80px"><span class="eyebrow">Admin preview</span><h1 style="font-size:clamp(30px,3.6vw,44px);margin:12px 0 8px">Mastermind admin</h1><p style="color:var(--muted);margin-bottom:22px">A click-through mock-up of the editor area. In the real build only named 360 editors can sign in here, and every action is logged.</p><div class="adm rv"><aside><div class="t">360 Mastermind</div><button data-t="stories"'+(ADM.tab==='stories'?' class="on"':'')+'>Stories</button><button data-t="subs"'+(ADM.tab==='subs'?' class="on"':'')+'>Submissions <em>'+pend(ADM.subs)+'</em></button><button data-t="mem"'+(ADM.tab==='mem'?' class="on"':'')+'>Members <em>'+pend(ADM.mem)+'</em></button></aside><main>'+admTab()+'</main></div></div>'}
+ var main=sub&&sub[0]==='story'?editor(sub[1]):admTab();
+ return '<div class="wrap" style="padding-top:28px;padding-bottom:80px"><div class="adm-h"><div><span class="eyebrow">Admin</span><h1 style="font-size:clamp(28px,3.4vw,40px);margin:10px 0 4px">Mastermind admin</h1><p style="color:var(--muted)">Publish stories, review submissions and approve members.</p></div><div class="acts"><button data-reset>Reset preview data</button><button data-edout>Sign out</button></div></div><div class="adm rv"><aside><div class="t">360 Mastermind</div><button data-t="stories"'+(ATAB==='stories'?' class="on"':'')+'>Stories <em class="q">'+DB.stories.length+'</em></button><button data-t="subs"'+(ATAB==='subs'?' class="on"':'')+'>Submissions'+(pend(DB.subs)?' <em>'+pend(DB.subs)+'</em>':'')+'</button><button data-t="mem"'+(ATAB==='mem'?' class="on"':'')+'>Members'+(pend(DB.members)?' <em>'+pend(DB.members)+'</em>':'')+'</button><button data-t="notify"'+(ATAB==='notify'?' class="on"':'')+'>Event sign-ups'+(DB.notify.length?' <em class="q">'+DB.notify.length+'</em>':'')+'</button></aside><main>'+main+'</main></div></div>'}
 function admTab(){
- if(ADM.tab==='stories')return '<div class="top"><h3>Stories</h3><button class="btn sm" data-new>New story</button></div><table class="tb"><thead><tr><th>Title</th><th class="hide-m">Category</th><th>Status</th><th class="hide-m">Date</th><th></th></tr></thead><tbody>'+ADM.stories.map(function(r,i){return '<tr><td><b style="font-weight:600">'+r.t+'</b></td><td class="hide-m">'+r.c+'</td><td>'+pill(r.st)+'</td><td class="hide-m">'+r.d+'</td><td><div class="acts"><button data-ed="'+i+'">Edit</button><button class="p" data-pub="'+i+'">'+(r.st==='Published'?'Unpublish':'Publish')+'</button></div></td></tr>'}).join('')+'</tbody></table>';
- var a=ADM.tab==='subs'?ADM.subs:ADM.mem;
- return '<div class="top"><h3>'+(ADM.tab==='subs'?'Story submissions':'Member applications')+'</h3></div><table class="tb"><thead><tr><th>'+(ADM.tab==='subs'?'Submitted by':'Applicant')+'</th><th>'+(ADM.tab==='subs'?'Story':'Company')+'</th><th class="hide-m">'+(ADM.tab==='subs'?'Category':'Industry')+'</th><th class="hide-m">Received</th><th>Status</th><th></th></tr></thead><tbody>'+a.map(function(r,i){return '<tr><td><b style="font-weight:600">'+r.n+'</b></td><td>'+(r.t||r.co)+'</td><td class="hide-m">'+(r.c||r.ind)+'</td><td class="hide-m">'+r.d+'</td><td>'+pill(r.st)+'</td><td>'+(r.st==='Pending'?'<div class="acts"><button class="p" data-ok="'+i+'">Approve</button><button data-no="'+i+'">Reject</button></div>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
+ if(ATAB==='stories'){var list=DB.stories.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return '<div class="top"><h3>Stories</h3><a class="btn sm" href="#/admin/story/new">New story</a></div><div class="fchips" style="margin-bottom:12px">'+['all','Published','Draft','Scheduled'].map(function(k){return '<button class="fc'+(AFILT===k?' on':'')+'" data-af="'+k+'">'+(k==='all'?'All':k)+'</button>'}).join('')+'</div><table class="tb"><thead><tr><th>Title</th><th class="hide-m">Category</th><th>Status</th><th class="hide-m">Date</th><th></th></tr></thead><tbody>'+list.filter(function(s){return AFILT==='all'||stStatus(s)===AFILT}).map(function(s){var st=stStatus(s);return '<tr><td><a href="#/admin/story/'+esc(s.id)+'" style="font-weight:600">'+esc(s.t)+'</a>'+(s.sample?' <span class="smp">sample</span>':'')+'</td><td class="hide-m">'+esc(catName(s.cat))+'</td><td>'+pill(st)+'</td><td class="hide-m">'+fmt(s.date)+'</td><td><div class="acts"><a class="ab" href="#/admin/story/'+esc(s.id)+'">Edit</a><button class="p" data-pub="'+esc(s.id)+'">'+(s.status==='Published'?'Unpublish':'Publish')+'</button></div></td></tr>'}).join('')+'</tbody></table>'}
+ if(ATAB==='notify')return '<div class="top"><h3>Event sign-ups</h3></div>'+(DB.notify.length?'<table class="tb"><thead><tr><th>Email</th><th>Signed up</th></tr></thead><tbody>'+DB.notify.map(function(n){return '<tr><td>'+esc(n.em)+'</td><td>'+fmt(n.d)+'</td></tr>'}).join('')+'</tbody></table>':'<p style="color:var(--muted)">No sign-ups yet. Visitors join this list from the Meet in person page.</p>');
+ var isS=ATAB==='subs',a=isS?DB.subs:DB.members,opts=isS?['all','Pending','Approved','Rejected']:['all','Pending','Approved','Rejected','Suspended'];
+ var rows=a.filter(function(r){return AFILT==='all'||r.st===AFILT}).slice().sort(function(x,y){return x.d<y.d?1:-1});
+ return '<div class="top"><h3>'+(isS?'Story submissions':'Member applications')+'</h3></div><div class="fchips" style="margin-bottom:12px">'+opts.map(function(k){return '<button class="fc'+(AFILT===k?' on':'')+'" data-af="'+k+'">'+(k==='all'?'All':k)+'</button>'}).join('')+'</div>'+(rows.length?'<table class="tb"><thead><tr><th>'+(isS?'Submitted by':'Name')+'</th><th>'+(isS?'Story':'Company')+'</th><th class="hide-m">'+(isS?'Category':'Industry')+'</th><th class="hide-m">Received</th><th>Status</th><th></th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b style="font-weight:600">'+esc(r.n)+'</b></td><td>'+esc(isS?r.t:r.co)+'</td><td class="hide-m">'+esc(isS?catName(r.cat):r.ind)+'</td><td class="hide-m">'+fmt(r.d)+'</td><td>'+pill(r.st)+'</td><td><div class="acts"><button data-view="'+esc(r.id)+'">Review</button></div></td></tr>'}).join('')+'</tbody></table>':'<p style="color:var(--muted)">Nothing here.</p>')}
+function editor(id){
+ var isNew=id==='new',s=isNew?{id:'',t:'',d:'',cat:'success',ind:'',who:'',co:'',ds:'',date:today(),vurl:'',body:'',img:'',seoT:'',seoD:'',status:'Draft',fi:false,feat:false}:byId(DB.stories,id);
+ if(!s)return '<p>Story not found. <a href="#/admin" style="color:var(--blue)">Back to stories</a></p>';
+ function opt(list,v,lab){return list.map(function(o){var k=lab?o.k:o,n=lab?o.n:o;return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>'}).join('')}
+ return '<div class="top"><a class="crumb" href="#/admin" style="margin:0"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--deep);font-weight:600">'+BACK+'All stories</span></a><span>'+pill(isNew?'Draft':stStatus(s))+'</span></div>'+
+ '<form id="edStory" class="edgrid" novalidate data-id="'+esc(s.id)+'"><div class="edmain">'+
+ '<div class="fld"><label for="e_t">Title</label><input id="e_t" required maxlength="120" value="'+esc(s.t)+'" placeholder="A clear, honest headline"><span class="err">Add a title.</span></div>'+
+ '<div class="fld"><label for="e_d">Short description</label><textarea id="e_d" required maxlength="200" data-count style="min-height:80px" placeholder="One or two sentences for the story card">'+esc(s.d)+'</textarea><span class="err">Add a short description.</span></div>'+
+ '<div class="fld"><label>Featured image</label><div class="imgdrop" id="imgdrop">'+(s.img?'<img src="'+esc(s.img)+'" alt="">':'<span>Drop an image here or choose a file<br><small>JPG or PNG, landscape works best. It is resized automatically.</small></span>')+'</div><div style="display:flex;gap:8px;margin-top:8px"><label class="btn2 sm" style="cursor:pointer">Choose image<input type="file" id="e_img" accept="image/*" hidden></label><button type="button" class="btn2 sm" id="imgrm"'+(s.img?'':' hidden')+'>Remove</button></div></div>'+
+ '<div class="fld"><label for="e_v">Video URL <small>(optional)</small></label><input id="e_v" type="url" value="'+esc(s.vurl)+'" placeholder="https://www.youtube.com/watch?v=… or https://vimeo.com/…"><span class="hint" id="vhint"></span><span class="err">Use a YouTube or Vimeo link.</span></div>'+
+ '<div class="fld"><label for="e_b">Article</label><div class="fmt"><button type="button" data-ins="## ">Heading</button><button type="button" data-ins="> ">Quote</button><button type="button" data-ins="Q: ">Interview question</button><button type="button" data-ins="- ">List</button><button type="button" data-wrap="**">Bold</button></div><textarea id="e_b" style="min-height:320px" placeholder="Write the story. Leave a blank line between paragraphs.">'+esc(s.body)+'</textarea><span class="hint">Start a line with ## for a heading, > for a quote, Q: for an interview question (answer on the next line), - for a list.</span></div>'+
+ '<details class="seo"'+(s.seoT||s.seoD?' open':'')+'><summary>SEO title and description</summary><div class="fld" style="margin-top:12px"><label for="e_st">SEO title <small>(defaults to the title)</small></label><input id="e_st" maxlength="70" data-count value="'+esc(s.seoT)+'"></div><div class="fld"><label for="e_sd">SEO description <small>(defaults to the short description)</small></label><textarea id="e_sd" maxlength="160" data-count style="min-height:70px">'+esc(s.seoD)+'</textarea></div><div class="gprev"><span class="u">360bsn.com › mastermind › stories</span><b id="gp_t"></b><p id="gp_d"></p></div></details>'+
+ '</div><div class="edside"><div class="pcard"><h3 style="font-size:16px">Publishing</h3><div class="seg" role="radiogroup"><label><input type="radio" name="e_s" value="Draft"'+(s.status!=='Published'?' checked':'')+'><span>Draft</span></label><label><input type="radio" name="e_s" value="Published"'+(s.status==='Published'?' checked':'')+'><span>Published</span></label></div><div class="fld" style="margin-top:12px"><label for="e_date">Publication date</label><input id="e_date" type="date" value="'+esc(s.date)+'"><span class="hint">A future date schedules the story.</span></div><label class="chk"><input type="checkbox" id="e_fi"'+(s.fi?' checked':'')+'> Featured interview</label><label class="chk"><input type="checkbox" id="e_feat"'+(s.feat?' checked':'')+'> Feature on the Mastermind home page</label></div>'+
+ '<div class="pcard"><h3 style="font-size:16px">Category</h3><div class="fld" style="margin-top:10px"><select id="e_c">'+opt(CATS,s.cat,1)+'</select></div><div class="fld"><label for="e_i">Industry</label><select id="e_i"><option value="">Choose…</option>'+opt(INDS,s.ind)+'</select></div></div>'+
+ '<div class="pcard"><h3 style="font-size:16px">Author or interviewee</h3><div class="fld" style="margin-top:10px"><label for="e_w">Name</label><input id="e_w" required value="'+esc(s.who)+'"><span class="err">Add a name.</span></div><div class="fld"><label for="e_co">Company</label><input id="e_co" value="'+esc(s.co)+'"></div><div class="fld"><label for="e_ds">Designation</label><input id="e_ds" value="'+esc(s.ds)+'"></div></div>'+
+ '<div class="edbtns"><button class="btn" type="submit">Save</button>'+(isNew?'':'<a class="btn2" href="#/story/'+esc(s.id)+'?preview=1">Preview</a><button class="btn2 danger" type="button" id="edDel">Delete</button>')+'</div></div></form>'}
+function modal(html){var m=document.getElementById('modal');m.querySelector('.mbody').innerHTML=html;m.classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(){var m=document.getElementById('modal');m.classList.remove('on');document.body.style.overflow=''}
+function reviewHtml(r){
+ var isS=ATAB==='subs',rows=isS?[['Name',r.n],['Email',r.em],['Mobile',r.mb],['Company',r.co],['Designation',r.dg],['Industry',r.ind],['Category',catName(r.cat)],['Video',r.vurl],['LinkedIn or website',r.ln],['Received',fmt(r.d)]]:[['Name',r.n],['Email',r.em],['Mobile',r.mb],['Company',r.co],['Designation',r.ds],['Industry',r.ind],['City',r.cy],['LinkedIn',r.ln],['Applied',fmt(r.d)]];
+ var acts='';
+ if(r.st==='Pending')acts=isS?'<button class="btn" data-mok="'+esc(r.id)+'">Approve and open as draft</button><button class="btn2" data-mno="'+esc(r.id)+'">Reject</button>':'<button class="btn" data-mok="'+esc(r.id)+'">Approve membership</button><button class="btn2" data-mno="'+esc(r.id)+'">Reject</button>';
+ else if(!isS&&r.st==='Approved')acts='<button class="btn2" data-msus="'+esc(r.id)+'">Suspend member</button>';
+ else if(!isS&&r.st==='Suspended')acts='<button class="btn" data-mre="'+esc(r.id)+'">Reactivate</button>';
+ else if(isS&&r.st==='Approved'&&r.story)acts='<a class="btn" href="#/admin/story/'+esc(r.story)+'">Open the story</a>';
+ return '<div class="mh"><div><span class="eyebrow">'+(isS?'Story submission':'Member application')+'</span><h3>'+esc(isS?r.t:r.n)+'</h3></div>'+pill(r.st)+'</div><dl class="mdl">'+rows.filter(function(x){return x[1]}).map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl>'+
+ (isS?'<h4>Short introduction</h4><p>'+esc(r.intro)+'</p><h4>Story</h4><div class="mstory">'+esc(r.story).replace(/\n/g,'<br>')+'</div>':'<h4>Bio</h4><p>'+esc(r.bio)+'</p>')+(r.reason?'<h4>Reason given</h4><p>'+esc(r.reason)+'</p>':'')+
+ (r.st==='Pending'?'<div class="rj" id="rjbox" hidden><label for="rjr" style="font-size:13px;font-weight:600">Reason sent to the '+(isS?'submitter':'applicant')+'</label><textarea id="rjr" placeholder="A short, kind reason"></textarea><div class="acts" style="margin-top:8px"><button class="p" data-mrj="'+esc(r.id)+'">Confirm rejection</button></div></div>':'')+
+ '<div class="macts">'+acts+'<button class="btn2" data-close>Close</button></div>'}
+function resizeImg(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=1200,H=675,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);cb(c.toDataURL('image/jpeg',.78))};im.onerror=function(){toast('That file is not an image we can read.')};im.src=fr.result};fr.readAsDataURL(file)}
 
-/* router */
+/* ---------- router ---------- */
 var app=document.getElementById('app');
 function parse(){var h=location.hash.replace(/^#\/?/,''),qs={},p=h.split('?');(p[1]||'').split('&').forEach(function(kv){if(kv){var a=kv.split('=');qs[a[0]]=decodeURIComponent(a[1]||'')}});return {path:p[0].split('/'),q:qs}}
 var last='';
+function setMeta(t,d){document.title=t;var m=document.querySelector('meta[name=description]');if(m&&d)m.setAttribute('content',d)}
 function route(){
- var r=parse(),p=r.path[0]||'',html,nav=p||'home',title='360 Mastermind';
+ var r=parse(),p=r.path[0]||'',html,nav=p||'home',title='360 Mastermind',desc='360 Mastermind by 360 Business Solutions: real business stories, failures and lessons, interviews and a community of entrepreneurs in the UAE.';
  if(p==='stories'){html=stories(r.q);title='Stories | 360 Mastermind'}
- else if(p==='story'){html=story(r.path[1]);nav='stories';var s=S.filter(function(x){return x.id===r.path[1]})[0];if(s)title=s.t+' | 360 Mastermind'}
+ else if(p==='story'){html=story(r.path[1],r.q);nav='stories';var s=byId(DB.stories,r.path[1]);if(s){title=(s.seoT||s.t)+' | 360 Mastermind';desc=s.seoD||s.d}}
  else if(p==='interviews'){html=interviews();title='Featured interviews | 360 Mastermind'}
  else if(p==='community'){html=community();title='Community | 360 Mastermind'}
+ else if(p==='member'){html=member(r.path[1]);nav='community';title='Member profile | 360 Mastermind'}
+ else if(p==='me'){html=myProfile();nav='community';title='My profile | 360 Mastermind'}
+ else if(p==='signin'){html=signin();nav='community';title='Member sign in | 360 Mastermind'}
  else if(p==='join'){html=join();nav='community';title='Apply to join | 360 Mastermind'}
  else if(p==='offline'){html=offline();title='Meet in person | 360 Mastermind'}
  else if(p==='share'){html=share(r.q);nav='';title='Share your story | 360 Mastermind'}
- else if(p==='admin'){html=admin();nav='';title='Admin preview | 360 Mastermind'}
+ else if(p==='admin'){html=admin(r.path.slice(1));nav='';title='Admin | 360 Mastermind'}
  else {html=home();nav='home'}
+ if(html==='')return;
  var key=r.path.join('/');
  app.innerHTML='<div>'+html+'</div>';
- document.title=title;
+ setMeta(title,desc);
  document.querySelectorAll('.hd nav a').forEach(function(a){a.classList.toggle('on',a.dataset.nav===nav)});
+ var m=me(),mc=document.getElementById('mechip');mc.hidden=!m;if(m){mc.querySelector('span').textContent=ini(m.n);mc.title=m.n}
  document.getElementById('drawer').classList.remove('open');
  if(key!==last)window.scrollTo(0,0);last=key;
- wire(p,r.q);reveal();
+ wire(p,r);reveal();
 }
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(function(el,i){if(io)io.observe(el);else el.classList.add('in')})}
-function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
-function validate(form){var ok=true;form.querySelectorAll('[required]').forEach(function(el){var f=el.closest('.fld'),bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));f.classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
- form.querySelectorAll('input[type=url]').forEach(function(el){var f=el.closest('.fld'),bad=el.value&&!/^https?:\/\/\S+\.\S+/.test(el.value);f.classList.toggle('bad',bad);if(bad){f.querySelector('.err').textContent='Please enter a full link starting with https://';ok=false}});
- var cs=form.querySelector('#cs');if(cs&&!cs.checked){form.querySelector('#cserr').style.display='block';ok=false}else if(cs)form.querySelector('#cserr').style.display='none';return ok}
-function wire(p,q){
- if(p==='stories'){
-  var t;document.getElementById('q').addEventListener('input',function(){clearTimeout(t);t=setTimeout(filterList,120)});
-  document.getElementById('vid').addEventListener('change',filterList);
-  document.querySelectorAll('.fc').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.fc').forEach(function(x){x.classList.remove('on')});b.classList.add('on');b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});filterList()})});
-  filterList();
- }
- if(p==='story'){var pb=document.getElementById('playbtn');if(pb)pb.addEventListener('click',function(){document.getElementById('player').classList.add('on');pb.style.display='none'});
-  var cp=document.getElementById('copy');if(cp)cp.addEventListener('click',function(){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link copied')},function(){toast(u)})})}
- if(p==='share'||p==='join'){var f=document.querySelector('form.form');
-  f.querySelectorAll('[data-count]').forEach(function(el){var c=document.createElement('span');c.className='cnt';el.parentNode.appendChild(c);var m=el.getAttribute('maxlength');var u=function(){c.textContent=el.value.length+' / '+m};el.addEventListener('input',u);u()});
+function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')})}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2600)}
+function validate(form){var ok=true,first=null;form.querySelectorAll('[required]').forEach(function(el){var f=el.closest('.fld');if(!f)return;var bad=!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value));f.classList.toggle('bad',bad);if(bad&&!first)first=el;if(bad)ok=false});
+ form.querySelectorAll('input[type=url]').forEach(function(el){var f=el.closest('.fld'),bad=el.value&&!/^https?:\/\/\S+\.\S+/.test(el.value);if(bad){f.classList.add('bad');var e=f.querySelector('.err');if(e)e.textContent='Please enter a full link starting with https://';ok=false;if(!first)first=el}});
+ var cs=form.querySelector('#cs');if(cs&&!cs.checked){form.querySelector('#cserr').style.display='block';ok=false}else if(cs)form.querySelector('#cserr').style.display='none';
+ if(first)first.focus();return ok}
+function counters(root){root.querySelectorAll('[data-count]').forEach(function(el){var c=document.createElement('span');c.className='cnt';el.parentNode.insertBefore(c,el.nextSibling);var m=el.getAttribute('maxlength');var u=function(){c.textContent=el.value.length+' / '+m};el.addEventListener('input',u);u()})}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function connect(a,b){if(!conn(a,b))DB.conns.push({a:a,b:b,st:'Pending'});save()}
+function wire(p,r){
+ var q=r.q;
+ if(p==='stories'){var t;document.getElementById('q').addEventListener('input',function(){clearTimeout(t);t=setTimeout(filterList,120)});document.getElementById('vid').addEventListener('change',filterList);
+  document.querySelectorAll('.fc').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.fc').forEach(function(x){x.classList.remove('on')});b.classList.add('on');b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});filterList()})});filterList()}
+ if(p==='story'){var pb=document.getElementById('playbtn');if(pb)pb.addEventListener('click',function(){var pl=document.getElementById('player'),u=pl.getAttribute('data-embed');if(u){pl.innerHTML='<iframe src="'+u+'" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>'}else{pl.classList.add('on');pb.style.display='none'}});
+  var cp=document.getElementById('copy');if(cp)cp.addEventListener('click',function(){var u=location.href.replace(/\?preview=1$/,'');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link copied')},function(){toast(u)})})}
+ if(p==='share'||p==='join'){var f=document.querySelector('form.form');counters(f);
   f.addEventListener('input',function(e){var fl=e.target.closest('.fld');if(fl)fl.classList.remove('bad')});
   if(q.f){var ct=document.getElementById('ct');if(ct)ct.value='Business Conversations'}
-  f.addEventListener('submit',function(e){e.preventDefault();if(!validate(f))return;document.getElementById('fwrap').style.display='none';document.getElementById('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'})})}
- if(p==='offline'){document.getElementById('notify').addEventListener('submit',function(e){e.preventDefault();toast('Thanks, we will let you know');e.target.reset()})}
- if(p==='admin'){var m=document.querySelector('.adm');m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.dataset.t){ADM.tab=b.dataset.t;route();return}
-  if(b.dataset.pub!=null){var r=ADM.stories[b.dataset.pub];r.st=r.st==='Published'?'Draft':'Published';toast(r.st==='Published'?'Story published':'Story unpublished');route();return}
-  var a=ADM.tab==='subs'?ADM.subs:ADM.mem;
-  if(b.dataset.ok!=null){a[b.dataset.ok].st='Approved';toast(ADM.tab==='subs'?'Approved: saved as a draft story':'Membership approved');route();return}
-  if(b.dataset.no!=null){a[b.dataset.no].st='Rejected';toast('Rejected');route();return}
-  if(b.dataset.new!=null||b.dataset.ed!=null){toast('The story editor opens here in the real build')}})}
- document.querySelectorAll('[data-signin]').forEach(function(b){b.addEventListener('click',function(){toast('Member sign-in arrives with the web app build')})});
+  f.addEventListener('submit',function(e){e.preventDefault();if(!validate(f))return;
+   if(p==='share')DB.subs.push({id:'s'+Date.now(),n:val('fn'),em:val('em'),mb:val('mb'),co:val('co'),dg:val('dg'),ind:val('in'),cat:catKey(val('ct')),t:val('tt'),intro:val('ir'),story:val('st'),vurl:val('vu'),ln:val('ln'),st:'Pending',d:today()});
+   else{var em=val('em').toLowerCase(),ex=DB.members.filter(function(x){return x.em.toLowerCase()===em})[0];if(ex){var fl=document.getElementById('em').closest('.fld');fl.classList.add('bad');fl.querySelector('.err').textContent=ex.st==='Approved'?'This email is already a member. Please sign in.':'An application with this email is already under review.';return}
+    DB.members.push({id:'m'+Date.now(),n:val('fn'),em:val('em'),mb:val('mb'),co:val('co'),ds:val('dg'),ind:val('in'),cy:val('cy'),ln:val('ln'),bio:val('bio'),st:'Pending',d:today()})}
+   save();document.getElementById('fwrap').style.display='none';document.getElementById('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'})})}
+ if(p==='offline'){document.getElementById('notify').addEventListener('submit',function(e){e.preventDefault();var v=e.target.querySelector('input').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Please enter a valid email');return}if(!DB.notify.some(function(n){return n.em===v}))DB.notify.push({em:v,d:today()});save();toast('Thanks, we will let you know');e.target.reset()})}
+ if(p==='signin'&&document.getElementById('siForm')){var sf=document.getElementById('siForm');sf.addEventListener('submit',function(e){e.preventDefault();if(!validate(sf))return;var em=val('em').toLowerCase(),m=DB.members.filter(function(x){return x.em.toLowerCase()===em})[0],er=document.getElementById('sierr');er.style.display='block';
+   if(!m){er.textContent='We could not find a membership with this email.';return}if(m.st==='Pending'){er.textContent='Your application is still under review. We will email you once it is approved.';return}if(m.st!=='Approved'){er.textContent='This membership is not active. Please contact us.';return}
+   DB.me=m.id;save();toast('Welcome back, '+m.n.split(' ')[0]);location.hash='#/community'});
+  document.getElementById('demoMember').addEventListener('click',function(){DB.me='m1';save();toast('Signed in as Sample Member A');location.hash='#/community'})}
+ if(p==='community'&&me()){var tm;document.getElementById('mq').addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(filterMembers,120)});document.getElementById('mind').addEventListener('change',filterMembers);document.getElementById('mcon').addEventListener('change',filterMembers);filterMembers()}
+ if(p==='me'&&me()){var mf=document.getElementById('meForm'),m0=me();document.getElementById('in').value=m0.ind;document.getElementById('bio').value=m0.bio;counters(mf);
+  mf.addEventListener('submit',function(e){e.preventDefault();if(!validate(mf))return;m0.ds=val('dg');m0.co=val('co');m0.ind=val('in');m0.cy=val('cy');m0.ln=val('ln');m0.bio=val('bio');save();toast('Profile saved')})}
+ if(p==='admin'){wireAdmin(r)}
 }
+function wireAdmin(r){
+ var ef=document.getElementById('edForm');
+ if(ef){ef.addEventListener('submit',function(e){e.preventDefault();if(!validate(ef))return;DB.editor=true;save();route()});document.getElementById('demoEditor').addEventListener('click',function(){DB.editor=true;save();route()});return}
+ var wrap=app.querySelector('.adm').parentNode;
+ wrap.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){ATAB=b.dataset.t;AFILT='all';if(r.path[1])location.hash='#/admin';else route();return}
+  if(b.dataset.af){AFILT=b.dataset.af;route();return}
+  if(b.hasAttribute('data-edout')){DB.editor=false;save();location.hash='#/';return}
+  if(b.hasAttribute('data-reset')){if(confirmReset(b)){var ed=DB.editor;DB=seed();DB.editor=ed;save();toast('Preview data reset');location.hash='#/admin';route()}return}
+  if(b.dataset.pub){var s=byId(DB.stories,b.dataset.pub);s.status=s.status==='Published'?'Draft':'Published';save();toast(s.status==='Published'?'Story published':'Story moved to drafts');route();return}
+  if(b.dataset.view){var a=ATAB==='subs'?DB.subs:DB.members;modal(reviewHtml(byId(a,b.dataset.view)));return}
+ });
+ var es=document.getElementById('edStory');if(es)wireEditor(es);
+}
+function confirmReset(b){if(b.dataset.armed){return true}b.dataset.armed='1';b.textContent='Click again to reset';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent='Reset preview data'}},3000);return false}
+function wireEditor(f){
+ var id=f.dataset.id,img=(byId(DB.stories,id)||{}).img||'';
+ counters(f);
+ f.addEventListener('input',function(e){var fl=e.target.closest('.fld');if(fl)fl.classList.remove('bad');gp()});
+ function gp(){document.getElementById('gp_t').textContent=(val('e_st')||val('e_t')||'Story title')+' | 360 Mastermind';document.getElementById('gp_d').textContent=val('e_sd')||val('e_d')||'The short description shows here in Google results.';var v=val('e_v'),h=document.getElementById('vhint');h.textContent=v?(embedUrl(v)?videoKind(v)+' video found. It will play on the story page.':'This does not look like a YouTube or Vimeo link.'):'';h.className='hint'+(v&&!embedUrl(v)?' warn':'')}
+ gp();
+ var drop=document.getElementById('imgdrop'),fi=document.getElementById('e_img'),rm=document.getElementById('imgrm');
+ function setImg(u){img=u;drop.innerHTML=u?'<img src="'+u+'" alt="">':'<span>Drop an image here or choose a file<br><small>JPG or PNG, landscape works best. It is resized automatically.</small></span>';rm.hidden=!u}
+ fi.addEventListener('change',function(){if(fi.files[0])resizeImg(fi.files[0],setImg)});
+ rm.addEventListener('click',function(){setImg('')});
+ ['dragover','dragenter'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove('over')})});
+ drop.addEventListener('drop',function(e){e.preventDefault();var fl=e.dataTransfer.files[0];if(fl)resizeImg(fl,setImg)});
+ drop.addEventListener('click',function(){fi.click()});
+ var ta=document.getElementById('e_b');
+ f.querySelectorAll('.fmt button').forEach(function(b){b.addEventListener('click',function(){var s=ta.selectionStart,e=ta.selectionEnd,v=ta.value;if(b.dataset.wrap){var w=b.dataset.wrap;ta.value=v.slice(0,s)+w+v.slice(s,e)+w+v.slice(e);ta.setSelectionRange(s+w.length,e+w.length)}else{var ls=v.lastIndexOf('\n',s-1)+1,pre=(ls>0&&v[ls-1]!=='\n'&&v.slice(0,ls).trim()?'\n':'');ta.value=v.slice(0,ls)+pre+b.dataset.ins+v.slice(ls);ta.setSelectionRange(s+b.dataset.ins.length+pre.length,s+b.dataset.ins.length+pre.length)}ta.focus()})});
+ f.addEventListener('submit',function(e){e.preventDefault();if(!validate(f))return;var v=val('e_v');if(v&&!embedUrl(v)){var fl=document.getElementById('e_v').closest('.fld');fl.classList.add('bad');fl.querySelector('.err').textContent='Use a YouTube or Vimeo link.';return}
+  var s=id?byId(DB.stories,id):null,isNew=!s;if(isNew){s={id:slug(val('e_t')),hue:Math.floor(Math.random()*12)};DB.stories.push(s)}
+  var st=f.querySelector('input[name=e_s]:checked').value;
+  Object.assign(s,{t:val('e_t'),d:val('e_d'),cat:val('e_c'),ind:val('e_i'),who:val('e_w'),co:val('e_co'),ds:val('e_ds'),date:val('e_date')||today(),vurl:v,video:false,len:'',body:document.getElementById('e_b').value,img:img,seoT:val('e_st'),seoD:val('e_sd'),status:st,fi:document.getElementById('e_fi').checked,sample:false});
+  var ft=document.getElementById('e_feat').checked;if(ft)DB.stories.forEach(function(x){x.feat=false});s.feat=ft;
+  if(!save())return;toast(st==='Published'?(s.date>today()?'Saved and scheduled for '+fmt(s.date):'Saved and published'):'Saved as draft');
+  if(isNew)location.hash='#/admin/story/'+s.id;else route()});
+ var del=document.getElementById('edDel');if(del)del.addEventListener('click',function(){if(!del.dataset.armed){del.dataset.armed='1';del.textContent='Click again to delete';return}DB.stories=DB.stories.filter(function(x){return x.id!==id});save();toast('Story deleted');location.hash='#/admin'});
+}
+/* modal + global actions */
+document.getElementById('modal').addEventListener('click',function(e){
+ if(e.target.id==='modal'||e.target.closest('[data-close]')){closeModal();return}
+ var b=e.target.closest('button');if(!b)return;var isS=ATAB==='subs',a=isS?DB.subs:DB.members;
+ if(b.dataset.mok){var r=byId(a,b.dataset.mok);r.st='Approved';if(isS){var s={id:slug(r.t),hue:Math.floor(Math.random()*12),t:r.t,d:r.intro.slice(0,200),cat:r.cat,ind:r.ind,who:r.n,co:r.co,ds:r.dg,date:today(),vurl:embedUrl(r.vurl)?r.vurl:'',body:r.story,img:'',seoT:'',seoD:'',status:'Draft',fi:false,feat:false};DB.stories.push(s);r.story=s.id;save();closeModal();toast('Approved. Saved as a draft story to edit.');location.hash='#/admin/story/'+s.id}else{save();closeModal();toast('Membership approved. The member can now sign in.');route()}return}
+ if(b.dataset.mno){document.getElementById('rjbox').hidden=false;document.getElementById('rjr').focus();return}
+ if(b.dataset.mrj){var r2=byId(a,b.dataset.mrj);r2.st='Rejected';r2.reason=document.getElementById('rjr').value.trim();save();closeModal();toast('Rejected');route();return}
+ if(b.dataset.msus){var r3=byId(a,b.dataset.msus);r3.st='Suspended';if(DB.me===r3.id)DB.me=null;save();closeModal();toast('Member suspended');route();return}
+ if(b.dataset.mre){byId(a,b.dataset.mre).st='Approved';save();closeModal();toast('Member reactivated');route();return}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var m=me();
+ if(b.dataset.connect&&m){connect(m.id,b.dataset.connect);toast('Connection request sent');route();return}
+ if(b.dataset.cancel&&m){DB.conns=DB.conns.filter(function(c){return !(c.a===m.id&&c.b===b.dataset.cancel)});save();toast('Request cancelled');route();return}
+ if(b.dataset.acc&&m){var c=conn(m.id,b.dataset.acc);if(c){c.st='Connected';save();toast('You are now connected')}route();return}
+ if(b.dataset.dec&&m){DB.conns=DB.conns.filter(function(c){return !(c.a===b.dataset.dec&&c.b===m.id)});save();toast('Request declined');route();return}
+ if(b.hasAttribute('data-signout')){DB.me=null;save();toast('Signed out');location.hash='#/community';return}
+});
 document.getElementById('burger').addEventListener('click',function(){document.getElementById('drawer').classList.toggle('open')});
-addEventListener('hashchange',route);
+addEventListener('hashchange',function(){closeModal();route()});
 route();
 })();
+
 </script>
 </body>
 </html>
