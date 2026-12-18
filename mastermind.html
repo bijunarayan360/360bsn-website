@@ -314,7 +314,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
 .mcard b{display:block;font-family:Outfit,sans-serif;font-size:16.5px;font-weight:600}
 .mcard div>span{display:block;font-size:13px;color:var(--muted)}
 .mcard em{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:2px}
-.mcard .pill{position:absolute;top:12px;right:12px;font-size:11px}
+.mcard .pill{display:inline-block;font-size:11px;margin-bottom:4px}
 .reqs{padding:18px;border-radius:22px;background:var(--tint);margin-bottom:20px;display:flex;flex-direction:column;gap:10px}
 .reqs>b{font-family:Outfit,sans-serif;font-size:17px;font-weight:600}
 .req{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#fff;flex-wrap:wrap}
@@ -570,7 +570,7 @@ function interviews(){
 function me(){return DB.me?byId(DB.members,DB.me):null}
 function conn(a,b){for(var i=0;i<DB.conns.length;i++){var c=DB.conns[i];if((c.a===a&&c.b===b)||(c.a===b&&c.b===a))return c}return null}
 function relState(other){var m=me();if(!m)return 'none';var c=conn(m.id,other);if(!c)return 'none';if(c.st==='Connected')return 'connected';return c.a===m.id?'sent':'incoming'}
-function mcard(m){return '<a class="mcard rv" href="#/member/'+esc(m.id)+'"><span class="av">'+esc(ini(m.n))+'</span><div><b>'+esc(m.n)+'</b><span>'+esc(m.ds)+', '+esc(m.co)+'</span><em>'+esc(m.ind)+' · '+esc(m.cy)+'</em></div>'+connPill(m.id)+'</a>'}
+function mcard(m){return '<a class="mcard rv" href="#/member/'+esc(m.id)+'"><span class="av">'+esc(ini(m.n))+'</span><div>'+connPill(m.id)+'<b>'+esc(m.n)+'</b><span>'+esc(m.ds)+', '+esc(m.co)+'</span><em>'+esc(m.ind)+' · '+esc(m.cy)+'</em></div></a>'}
 function connPill(id){var r=relState(id);return r==='connected'?'<span class="pill pub">Connected</span>':r==='sent'?'<span class="pill pe">Request sent</span>':r==='incoming'?'<span class="pill pe">Wants to connect</span>':''}
 function community(){
  var m=me();
